@@ -33,7 +33,7 @@ REVIEWED_BINARY_SHA256 = {
     "docs/media/relative-valuation.png": "81ff0ff39bf5e83677a404ac8c05f9d4791c654a71d37657602f9868c8f64b10",
     "docs/media/data-spine.png": "39e51e33a7ccdc44d9764cfb04b2ee2e8e028d57a8ae72ee7307dfd6f9f6be09",
     "docs/media/market-evidence.png": "bb986d98d8fdc742ec5c50be051b84fde52dee619c420ec2c3f38a1aff2c6cb8",
-    "docs/media/mobile-preview.png": "7708f4e624603348050f00b536c38eca0c219452a09fc7284fee065674956859",
+    "docs/media/mobile-preview.png": "c406f77309a0795f1aaef076f477a1c450303a1b62a3a92a17c471a15dbfb294",
     "docs/media/moonlit-brand.png": "ff23087961650272152c89b4e2248346d9aae20af1ccebd3152f694258ad5884",
     "web/src/standalone/assets/fonts/manrope-latin-ext-variable.woff2": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
     "web/src/standalone/assets/fonts/manrope-latin-variable.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",

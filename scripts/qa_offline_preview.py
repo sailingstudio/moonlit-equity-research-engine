@@ -124,29 +124,35 @@ with tempfile.TemporaryDirectory() as home:
      assert not any(m!='GET' or '/api/research/' in u or '/api/moonlit/search' in u for m,u in requests),requests
      output[str(width)]={'api_requests':[(m,u.removeprefix(web_origin)) for m,u in requests if '/api/' in u],'no_provider_or_http_mutations':True,'no_visual_overflow_or_script_errors':True,'download_exact_fixture':True,'missing_abstention':True,'offline_deep_link_and_refresh_disabled':True,'frozen_mode_label':True,'grade_abstention_explanation':True,'fictional_snapshot_exact':True,'navigation_tabs_fit':True,'setup_link':True,'starter_watchlist_unassessed':True}
      ctx.close()
-    # Real authorization endpoint is exercised only after all offline cases.
-    # This isolated process never receives a provider request, even after opt-in.
-    ctx=browser.new_context(viewport={'width':390,'height':844});p=ctx.new_page();calls=[];errors=[];blocked=[]
+    # Real same-origin authorization endpoint; all provider paths are intercepted.
+    ctx=browser.new_context(viewport={'width':390,'height':844});p=ctx.new_page();calls=[];errors=[];blocked=[];mock_search=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('request',lambda r:calls.append((r.method,r.url)))
     def consent_route(r):
-     if not r.request.url.startswith(web_origin+'/') or '/api/research/' in r.request.url or '/api/moonlit/search' in r.request.url or (r.request.method!='GET' and not r.request.url.endswith('/api/preview/provider-authorization')):
+     if r.request.url.startswith(web_origin+'/api/moonlit/search?'):
+      mock_search.append(r.request.url)
+      r.fulfill(json={'query':'TSM','results':[]})
+     elif not r.request.url.startswith(web_origin+'/') or '/api/research/' in r.request.url or (r.request.method!='GET' and not r.request.url.endswith('/api/preview/provider-authorization')):
       blocked.append(r.request.url);r.abort()
      else:r.continue_()
-    ctx.route('**/*',consent_route);p.goto(web_origin+'/#/research/TSM',wait_until='networkidle')
-    p.get_by_role('heading',name='TSM · live research disabled').wait_for()
-    button=p.get_by_role('button',name='Enable Yahoo Finance for this session')
+    ctx.route('**/*',consent_route);p.goto(web_origin+'/#/research',wait_until='networkidle')
+    field=p.get_by_role('textbox',name='Company or ticker');field.fill('TSM');field.press('Enter')
+    button=p.get_by_role('button',name='Authorize and research TSM')
     assert button.is_disabled()
+    assert not mock_search
     p.get_by_role('checkbox',name='I have the applicable rights to use this data for my intended purpose.').check()
     assert button.is_enabled()
     button.click()
-    p.get_by_role('heading',name='Research TSM',exact=True).wait_for()
+    p.get_by_text('No US-listed security found.',exact=False).wait_for()
     p.get_by_text('Authorized for this running Workbench.',exact=False).wait_for()
-    assert not blocked and not errors,(blocked,errors)
+    assert len(mock_search)==1 and not blocked and not errors,(mock_search,blocked,errors)
     assert [(m,u.removeprefix(web_origin)) for m,u in calls if m!='GET']==[('POST','/api/preview/provider-authorization')]
-    assert not any('/api/research/' in u or '/api/moonlit/search' in u for _,u in calls),calls
+    before=len(calls)
+    p.goto(web_origin+'/#/research/TSM',wait_until='networkidle')
+    p.get_by_role('heading',name='Research TSM',exact=True).wait_for()
+    assert not any('/api/research/' in u or '/api/moonlit/search' in u for _,u in calls[before:]),calls
     p.screenshot(path=str(audit/'workbench-authorized-no-read.png'))
-    output['actual_session_authorization']={'success':True,'direct_url_not_researched':True,'only_authorization_post':True,'no_provider_calls':True}
+    output['actual_session_authorization']={'success':True,'direct_url_not_researched':True,'only_authorization_post':True,'no_provider_calls':True,'mock_search_after_consent_only':True}
     ctx.close()
     browser.close()
   finally:

@@ -532,3 +532,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .moonlit-source-access.source-active{padding:10px 14px;background:#f6fafc}
 .moonlit-source-access.source-active>svg{color:#297c73}
 @media(max-width:600px){.moonlit-source-access{margin:12px auto;padding:12px}.source-access-controls{align-items:stretch;flex-direction:column;gap:8px}.source-access-enable{width:100%;justify-content:center}.source-access-heading strong span{margin-left:3px}.moonlit-source-access small{font-size:11px}.moonlit-source-access p{font-size:11px}}
+.moonlit-search-source{grid-column:1/-1;min-width:0}
+.moonlit-search-source .moonlit-source-access,.moonlit-search-source .moonlit-offline-note{margin:0 auto}
+.moonlit-search-source .moonlit-offline-note{max-width:760px}
+.moonlit-landing-search>button:disabled{opacity:.55;cursor:not-allowed}

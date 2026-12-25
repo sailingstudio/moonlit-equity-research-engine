@@ -74,7 +74,7 @@ async def run():
                         if q in ("alpha","gamma","delta"):
                             old_seen.set()
                             await asyncio.wait_for(release.wait(),10)
-                        symbols={"alpha":"AAA","beta":"BBB","gamma":"CCC","delta":"DDD"}
+                        symbols={"alpha":"AAA","beta":"BBB","gamma":"CCC","delta":"DDD","tsm":"TSM"}
                         await r.fulfill(json={"query":q,"results":[{"symbol":symbols[q],"name":q,"exchange":"XNYS","quote_type":"EQUITY"}] if q in symbols else []})
                         if q in ("alpha","gamma","delta"):old_done.set()
                         return
@@ -88,7 +88,8 @@ async def run():
                 await ctx.route("**/*",route)
                 await p.goto(origin+"/#/research",wait_until="networkidle")
                 await p.get_by_text("Source configuration unavailable.",exact=True).wait_for()
-                assert await p.get_by_role("textbox",name="Company or ticker").count()==0
+                assert await p.get_by_role("textbox",name="Company or ticker").count()==1
+                assert await p.get_by_role("button",name="Research",exact=True).is_disabled()
                 assert await p.get_by_role("button",name="Check settings again").is_visible()
                 await p.screenshot(path=str(audit/f"configuration-unavailable-{width}.png"))
                 await p.goto(origin+"/#/research/MSFT",wait_until="networkidle")
@@ -147,38 +148,53 @@ async def run():
                 await expect(p.get_by_text("Research history is enabled",exact=False)).to_have_count(1)
                 items=STARTER;history_on=False;provider_on=True;config_ok=False
 
-                # First-use acknowledgment and token failure/retry. Authorization
-                # changes permission only, even when a ticker URL is already open.
+                # First launch: normal search, one consent CTA, one query.
                 config_ok=True;provider_on=False;auth_source="none"
                 before=len(calls)
-                await p.goto(origin+"/#/research/TSM",wait_until="networkidle")
+                await p.goto(origin+"/#/research",wait_until="networkidle")
                 await p.reload(wait_until="networkidle")
-                await p.get_by_role("heading",name="TSM · live research disabled").wait_for()
-                enable=p.get_by_role("button",name="Enable Yahoo Finance for this session")
+                field=p.get_by_role("textbox",name="Company or ticker")
+                await field.fill("TSM")
+                await expect(p.get_by_role("button",name="Authorize and research TSM")).to_have_count(0)
+                await field.press("Enter")
+                enable=p.get_by_role("button",name="Authorize and research TSM")
                 ack=p.get_by_role("checkbox",name="I have the applicable rights to use this data for my intended purpose.")
                 await expect(enable).to_be_disabled()
-                await ack.check()
-                await expect(enable).to_be_enabled()
-                await enable.click()
+                assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:])
+                await p.screenshot(path=str(audit/f"first-use-confirmation-{width}.png"))
+                await ack.check();await enable.click()
                 await p.get_by_text("Mock expired token",exact=False).wait_for()
                 await expect(enable).to_be_disabled()
+                assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:])
                 await ack.check();await enable.click()
-                await p.get_by_role("heading",name="Research TSM",exact=True).wait_for()
-                assert await p.get_by_text("Authorized for this running Workbench.",exact=False).count()==1
-                assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:]),calls[before:]
-                assert [p for m,p,_ in calls[before:] if m=="POST"]==["/api/preview/provider-authorization"]*2
-                await p.screenshot(path=str(audit/f"authorized-no-read-{width}.png"))
-                # Initial URL navigation and merely typing/focusing never call Yahoo.
+                await p.wait_for_url("**/#/research/TSM",timeout=10000)
+                await p.get_by_text("Mock provider unavailable; no real market reads",exact=True).wait_for()
+                requested=[(m,path,q) for m,path,q in calls[before:] if path.startswith(("/api/research/","/api/moonlit/search")) and not path.endswith("/progress")]
+                assert requested.count(("GET","/api/moonlit/search","q=TSM"))==1,requested
+                assert any(path=="/api/research/TSM" for _,path,_ in requested)
+                assert [path for m,path,_ in calls[before:] if m=="POST"]==["/api/preview/provider-authorization"]*2
+                # A new URL and idle typing still do not start provider reads.
+                before=len(calls)
+                await p.goto(origin+"/#/research/AAPL",wait_until="networkidle")
+                await p.get_by_role("heading",name="Research AAPL",exact=True).wait_for()
                 await p.goto(origin+"/#/research",wait_until="networkidle")
                 field=p.get_by_role("textbox",name="Company or ticker")
                 await field.fill("not submitted")
                 await p.wait_for_timeout(250)
                 assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:]),calls[before:]
-                # Explicit user click from a direct link authorizes that ticker.
-                await p.goto(origin+"/#/research/TSM",wait_until="networkidle")
-                await p.get_by_role("button",name="Research TSM",exact=True).click()
+                assert await p.get_by_role("checkbox",name="I have the applicable rights to use this data for my intended purpose.").count()==0
+                provider_on=False;auth_source="none"
+                before=len(calls)
+                await p.goto(origin+"/#/research/ASML",wait_until="networkidle")
+                await p.reload(wait_until="networkidle")
+                direct=p.get_by_role("button",name="Authorize and research ASML")
+                await expect(direct).to_be_disabled()
+                assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:])
+                await p.get_by_role("checkbox",name="I have the applicable rights to use this data for my intended purpose.").check()
+                await direct.click()
                 await p.get_by_text("Mock provider unavailable; no real market reads",exact=True).wait_for()
-                assert any(path=="/api/research/TSM" for _,path,_ in calls[before:])
+                assert any(path=="/api/research/ASML" for _,path,_ in calls[before:])
+                assert not any(path=="/api/moonlit/search" for _,path,_ in calls[before:])
                 config_ok=False;provider_on=True;auth_source="environment"
 
                 # Enable only the mock UI path, not an actual provider or server.
@@ -187,6 +203,7 @@ async def run():
                 await p.get_by_role("button",name="Check settings again").wait_for()
                 config_ok=True
                 await p.get_by_role("button",name="Check settings again").click()
+                await expect(p.get_by_role("button",name="Research",exact=True)).to_be_enabled()
                 field=p.get_by_role("textbox",name="Company or ticker")
                 await field.fill("alpha");await field.press("Enter")
                 await asyncio.wait_for(old_seen.wait(),10)
@@ -224,7 +241,7 @@ async def run():
                 assert not errors,errors
                 assert not blocked,blocked
                 assert await p.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                output[str(width)]={"unavailable_config_blocks_real_path":True,"retry_status_available":True,"latest_search_result_wins":True,"superseded_ticker_never_researched":True,"edit_invalidates_submit":True,"unmount_invalidates_submit":True,"explicit_ack_and_session_enable":True,"failed_token_retry":True,"enable_deep_link_no_read":True,"typing_never_searches":True,"starter_six_exact":True,"no_automatic_provider_or_refresh_in_either_mode":True,"explicit_refresh_only":True,"empty_list_preserved":True,"history_copy_distinguished":True,"all_api_responses_mocked":True,"no_external_requests":True,"no_page_errors":True,"calls":calls}
+                output[str(width)]={"unavailable_config_blocks_real_path":True,"retry_status_available":True,"latest_search_result_wins":True,"superseded_ticker_never_researched":True,"edit_invalidates_submit":True,"unmount_invalidates_submit":True,"explicit_ack_and_session_enable":True,"failed_token_retry":True,"initial_search_visible":True,"authorization_and_query_single_cta":True,"enabled_direct_link_no_read":True,"direct_first_use_one_cta":True,"typing_never_searches":True,"starter_six_exact":True,"no_automatic_provider_or_refresh_in_either_mode":True,"explicit_refresh_only":True,"empty_list_preserved":True,"history_copy_distinguished":True,"all_api_responses_mocked":True,"no_external_requests":True,"no_page_errors":True,"calls":calls}
                 await ctx.close()
             await browser.close()
     finally:server.shutdown()

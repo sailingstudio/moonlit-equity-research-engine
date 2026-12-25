@@ -70,7 +70,7 @@ python -m uvicorn server.moonlit_main:app --host 127.0.0.1 --port 8765 --no-prox
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765) in a browser on the same machine.
 
-**For real research:** if you have the applicable rights to use the data for your intended purpose, acknowledge them in the Yahoo Finance source panel and choose **Enable Yahoo Finance for this session**. Then search for a ticker or company, open an example security or refresh your Watchlist deliberately. Authorization itself sends no market request. Restart the local server with the opt-in environment variable unset to end session access. The isolated agent service retains its separate environment/host authorization.
+**For real research:** enter a ticker or company and choose **Research**. On the first real request, if you have the applicable rights to use the data for your intended purpose, acknowledge them and choose **Authorize and research**. This submits the requested query and authorizes Yahoo Finance for the running Workbench. Subsequent queries and refreshes are direct user actions. No market data is fetched merely by opening the Workbench, typing a symbol or displaying the confirmation. Restart the local server with the opt-in environment variable unset to end session access. The isolated agent service retains its separate environment/host authorization.
 
 **To explore the fictional method without market data:**
 
@@ -103,7 +103,7 @@ For integrations that do not use Python, the isolated read-only HTTP service off
 
 ## Reproduce the fictional example
 
-The full showcase is generated deterministically by [the showcase builder](../scripts/build_moonlit_showcase.py) using the production calculation functions. With engine dependencies installed, `python -m scripts.build_moonlit_showcase` regenerates the fictional showcase artifacts (write only in a clean development checkout). The bundled workbench snapshot contains generated stock-price bars and displayed research fields, not every raw input or a provider-data archive. For a real-data formula replay, keep separately authorized inputs; a valid Evidence Passport alone is not proof of formula execution.
+The full showcase is rebuilt by [the showcase builder](../scripts/build_moonlit_showcase.py) using frozen fictional input observations and the production calculation functions. The original mathematical generator remains documented in the builder; the frozen inputs prevent platform-specific last-bit differences in synthetic price generation. With engine dependencies installed, `python -m scripts.build_moonlit_showcase` regenerates the fictional showcase artifacts (write only in a clean development checkout). The bundled workbench snapshot contains generated stock-price bars and displayed research fields, not every raw input or a provider-data archive. For a real-data formula replay, keep separately authorized inputs; a valid Evidence Passport alone is not proof of formula execution.
 
 ## Before real data or sharing
 

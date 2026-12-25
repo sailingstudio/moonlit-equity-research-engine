@@ -64,7 +64,7 @@ export function ResearchPage() {
   if (!ticker) return <ResearchLandingPage />
   if(preview.isPending)return <LoadingState label="Checking whether market data access is enabled"/>
   if(preview.isError)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">SOURCE SETTINGS UNAVAILABLE</span><h2>{ticker} · source configuration unavailable</h2><p role="status">Cannot confirm local market-data access. New research requests are blocked from this view. The fictional examples remain available. <Link to="/method?section=quickstart">Open setup and verification instructions.</Link></p><button className="wb-action" disabled={preview.isFetching} onClick={()=>preview.refetch()}>{preview.isFetching?'Checking…':'Check settings again'}</button></div><Link to="/research">Return to research →</Link></header><OfflineDemo initiallyOpen={true}/></div>
-  if(!liveEnabled)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">OFFLINE PREVIEW</span><h2>{ticker} · live research disabled</h2><p>No request for market data was made. Enable an authorized source to continue, or explore a fictional example.</p></div><Link to="/research">Return to research →</Link></header><SourceAccess/><OfflineDemo initiallyOpen={true}/></div>
+  if(!liveEnabled)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">OFFLINE PREVIEW</span><h2>{ticker} · live research disabled</h2><p>No request for market data was made. Authorize your first research request, or explore a fictional example.</p></div><Link to="/research">Return to research →</Link></header><SourceAccess key={ticker} request={ticker} onAuthorized={startResearch}/><OfflineDemo initiallyOpen={true}/></div>
   if(!requested)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">READY TO RESEARCH</span><h2>Research {ticker}</h2><p>Opening this address has not requested market data. Click below when you are ready.</p><button className="wb-action" onClick={startResearch}>Research {ticker}</button></div><Link to="/research">Return to research →</Link></header><SourceAccess/><OfflineDemo initiallyOpen={false}/></div>
   if (query.isPending) return <ResearchLoadingState ticker={ticker} />
   if (!query.data) return <ErrorState error={query.error??new Error("No matching research data was returned.")} onRetry={() => query.refetch()} isRetrying={query.isFetching} />
@@ -131,8 +131,8 @@ function ResearchLandingPage() {
         <p>Independent market research.<br/>Your judgment stays yours.</p><span className="moonlit-studio-credit">By Sailing Studio</span>
       </header>
 
-      <SourceAccess/>
-      {live?<><SecuritySearch variant="landing" onResolve={openResearch}/><OfflineDemo initiallyOpen={false}/></>:<OfflineDemo initiallyOpen={true}/>}
+      <SecuritySearch variant="landing" onResolve={openResearch}/>
+      <OfflineDemo initiallyOpen={!live}/>
 
       <section className="moonlit-landing-lenses" aria-label="Independent research evidence">
         <article><span><Target size={21} strokeWidth={1.8} aria-hidden="true" /></span><div><h2>Price position</h2><p>Distance from the recent high and separate valuation context.</p></div></article>

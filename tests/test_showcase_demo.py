@@ -59,7 +59,11 @@ def _assert_replay_equal(actual, expected, path):
 
 
 def test_showcase_is_built_by_the_actual_engine():
-    b,payload=build_showcase()
+    # The replay is intentionally independent of platform-specific transcendental
+    # input generation. Only production arithmetic still runs on frozen inputs.
+    with patch("scripts.build_moonlit_showcase._generate_fictional_prices",
+               side_effect=AssertionError("replay must use frozen fictional input")):
+        b,payload=build_showcase()
     saved=load_demo("showcase")
     for receipt in (b, saved):
         assert verify_bundle(receipt)["data_mode"] == "synthetic_demo"

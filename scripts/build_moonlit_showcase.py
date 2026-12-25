@@ -8,6 +8,7 @@ benchmark price, account, vendor request or retrospective cohort is used.
 from __future__ import annotations
 
 from datetime import date
+from hashlib import sha256
 import json
 from pathlib import Path
 from unittest.mock import patch
@@ -36,7 +37,13 @@ SYMBOL = "DEMO-E"
 PEERS = ("DEMO-P1", "DEMO-P2", "DEMO-P3", "DEMO-P4")
 
 
-def _fictional_prices():
+def _generate_fictional_prices():
+    """Original synthetic generator, retained as provenance (not replay input).
+
+    Transcendental functions and linspace can differ slightly across CPU/NumPy
+    implementations. The released teaching case freezes those raw inputs once;
+    actual calculations still run through the production arithmetic.
+    """
     idx = _calendar("XNYS").sessions_in_range("2022-01-03", DATE)
     t = np.arange(len(idx))
     baseline = 90 * np.exp(.00023*t + .012*np.sin(t/8) + .004*np.sin(t/2))
@@ -58,6 +65,38 @@ def _fictional_prices():
     market = pd.DataFrame({"Close":market_values},index=idx)
     market.attrs["price_kind"] = "adjusted_close"
     industry = pd.Series(industry_values,index=idx)
+    return a, market, industry
+
+
+# Exact round-trippable JSON decimals produced by the original fictional generator.
+# This is a raw input fixture, never a recorded provider/issuer data set.
+FICTIONAL_INPUT_SHA256 = "f0ce4d8403f08dab508c88340ad34aa813d54896e1537fb288ce4d3dfff7993a"
+
+
+def _frozen_inputs():
+    raw = Path(__file__).with_name("showcase_fictional_inputs.json").read_bytes()
+    if sha256(raw).hexdigest() != FICTIONAL_INPUT_SHA256:
+        raise ValueError("Frozen fictional input bytes changed")
+    result = json.loads(raw)
+    if result["schema"] != "fictional-showcase-raw-v1":
+        raise ValueError("Unexpected fictional input schema")
+    return result
+
+
+def _fictional_prices():
+    frozen = _frozen_inputs()
+    idx = _calendar("XNYS").sessions_in_range("2022-01-03", DATE)
+    if [str(d.date()) for d in idx] != frozen["dates"]:
+        raise ValueError("Fictional input session calendar changed")
+    t = np.arange(len(idx))
+    price = np.array(frozen["stock"], dtype=np.float64)
+    a = pd.DataFrame({k:price for k in ("Open","High","Low","Close","Adj Close")},index=idx)
+    a["Volume"] = 1_000_000 + (t%7)*20_000
+    a["Stock Splits"] = 0.0
+    a.attrs["adjusted_close_source"] = "provider"
+    market = pd.DataFrame({"Close":np.array(frozen["market"], dtype=np.float64)},index=idx)
+    market.attrs["price_kind"] = "adjusted_close"
+    industry = pd.Series(np.array(frozen["industry"], dtype=np.float64),index=idx)
     return a, market, industry
 
 
@@ -123,8 +162,9 @@ def showcase_inputs():
     dates=pd.DatetimeIndex([pd.Timestamp(year=y,month=m,day=15,tz="America/New_York")
         for y in range(2021,2027) for m in (2,5,8,11)])
     eps=float(target["trailing_eps"])
-    values=np.linspace(eps*.15,eps*.25,len(dates))
-    values[-4:]=eps/4
+    # Original EPS construction: linspace(eps*.15, eps*.25, len(dates));
+    # final four values eps/4. Freeze that raw input for exact replay.
+    values=np.array(_frozen_inputs()["reported_eps"], dtype=np.float64)
     events=pd.DataFrame({"Reported EPS":values},index=dates)
     history=self_valuation(target,a,events,GENERATED,live_comparison=True)
     history["source"]="Synthetic reported EPS events and fictional USD closes"
