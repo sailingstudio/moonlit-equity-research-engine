@@ -1,5 +1,7 @@
 """Contract checks for the complete, separately versioned synthetic example."""
 import json
+import math
+import pytest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -10,14 +12,93 @@ from server import moonlit_main, agent_api
 
 ROOT=Path(__file__).resolve().parents[1]
 
+# NumPy reductions can differ by a few binary floating-point units between
+# processors even with identical package versions. Limit replay tolerance to
+# the precise paths of the two affected 126-return statistics; every other
+# value, key, label and classification must match exactly. Receipt integrity
+# and hashes are still verified byte-for-byte against each receipt's own
+# canonical preimages.
+_RISK_SUFFIXES = (
+    ("current", "risk"), ("prior", "1", "risk"), ("prior", "5", "risk"),
+)
+_REPLAY_FLOAT_PATHS = {
+    (root, "market", *suffix, metric)
+    for root in ("evidence", "core")
+    for suffix in _RISK_SUFFIXES
+    for metric in ("vol126", "beta126")
+} | {
+    (root, "risk_intelligence", "current", metric)
+    for root in ("evidence", "core")
+    for metric in ("vol126", "beta126")
+} | {
+    ("workbench", "research", "second_gate_market", *suffix, metric)
+    for suffix in _RISK_SUFFIXES
+    for metric in ("vol126", "beta126")
+}
+
+
+def _assert_replay_equal(actual, expected, path):
+    assert type(actual) is type(expected), path
+    if isinstance(expected, dict):
+        assert actual.keys() == expected.keys(), path
+        for key in expected:
+            _assert_replay_equal(actual[key], expected[key], (*path, key))
+    elif isinstance(expected, list):
+        assert len(actual) == len(expected), path
+        for i, (a, e) in enumerate(zip(actual, expected)):
+            _assert_replay_equal(a, e, (*path, i))
+    elif path in _REPLAY_FLOAT_PATHS and isinstance(expected, float):
+        assert math.isfinite(actual) and math.isfinite(expected), path
+        # Eight units in the last place (ULPs) are far smaller than any
+        # presentation precision. No arbitrary decimal-scale tolerance.
+        assert abs(actual - expected) <= 8 * max(math.ulp(actual), math.ulp(expected)), (
+            path, actual, expected
+        )
+    else:
+        assert actual == expected, (path, actual, expected)
+
+
 def test_showcase_is_built_by_the_actual_engine():
     b,payload=build_showcase()
     saved=load_demo("showcase")
-    assert b["evidence"]==saved["evidence"]
-    assert b["briefs"]==saved["briefs"]
-    assert verify_bundle(saved)["data_mode"]=="synthetic_demo"
-    assert verify_source(saved,ROOT)["status"]=="selected_source_matches"
-    assert payload==json.loads((ROOT/"moonlit_sdk/fixtures/showcase_workbench.json").read_text())
+    for receipt in (b, saved):
+        assert verify_bundle(receipt)["data_mode"] == "synthetic_demo"
+        assert verify_source(receipt, ROOT)["status"] == "selected_source_matches"
+    _assert_replay_equal(
+        {k:v for k,v in b["evidence"].items() if k not in ("evidence_id","core_evidence_id")},
+        {k:v for k,v in saved["evidence"].items() if k not in ("evidence_id","core_evidence_id")},
+        ("evidence",),
+    )
+    _assert_replay_equal(
+        json.loads(b["passport"]["canonical"]["core"]),
+        json.loads(saved["passport"]["canonical"]["core"]),
+        ("core",),
+    )
+    assert b["factor_registry"] == saved["factor_registry"]
+    assert b["briefs"].keys() == saved["briefs"].keys()
+    for key in saved["briefs"]:
+        assert {k:v for k,v in b["briefs"][key].items() if k!="evidence_id"} == {
+            k:v for k,v in saved["briefs"][key].items() if k!="evidence_id"
+        }
+    _assert_replay_equal(
+        payload, json.loads((ROOT/"moonlit_sdk/fixtures/showcase_workbench.json").read_text()),
+        ("workbench",),
+    )
+
+
+def test_replay_tolerance_is_path_specific_and_binary_scale():
+    path=("evidence", "market", "current", "risk", "beta126")
+    reference=4.392827855516185
+    _assert_replay_equal(math.nextafter(reference, math.inf), reference, path)
+    with pytest.raises(AssertionError):
+        _assert_replay_equal(reference + 1e-10, reference, path)
+    with pytest.raises(AssertionError):
+        _assert_replay_equal(math.nextafter(reference, math.inf), reference,
+                             ("evidence", "valuation", "beta126"))
+    with pytest.raises(AssertionError):
+        _assert_replay_equal("R3", "R2", ("evidence","market","current","risk","grade"))
+    with pytest.raises(AssertionError):
+        _assert_replay_equal(True, 1, ("evidence","business","checks_available"))
 
 def test_showcase_all_applicable_categories_are_observed():
     e=load_demo("showcase")["evidence"]
