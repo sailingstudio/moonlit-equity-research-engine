@@ -181,7 +181,7 @@ Version 5.0.0 marks Moonlit’s fifth development generation and first public so
 - **Generation 2 — Quantitative evidence.** Factor research, independent price and risk measurements, and dated data provenance.
 - **Generation 3 — Independent research workflow.** Separate market, company and valuation evidence in a decision-support interface, without a combined investment score.
 - **Generation 4 — Research infrastructure.** Evidence Passport, deterministic verification, Python SDK and agent interfaces.
-- **Generation 5 — Community edition.** Audited source, reproducible examples, offline-first onboarding and explicit data-rights boundaries.
+- **Generation 5 — Public source edition.** Audited source, reproducible examples, offline-first onboarding and explicit data-rights boundaries.
 
 The first four generations were developed privately; the version number records product evolution, not earlier public releases.
 
