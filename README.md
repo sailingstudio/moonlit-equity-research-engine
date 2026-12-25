@@ -7,17 +7,17 @@
 **Bring your own thesis. Inspect the evidence.**  
 By Sailing Studio.
 
-Moonlit turns historical quantitative research into a practical equity analysis method for investors and AI agents.
+Moonlit is a quantitative equity research engine for investors and AI agents. It brings market and financial data, established quantitative indicators and methods developed through our own research into a single analytical workflow.
 
-Instead of compressing signals into a single score, Moonlit examines price corrections, recovery stages, historical risk, relative performance and company fundamentals as separate questions. Each available measurement has a defined method and a traceable source.
+**Research-derived methodology.** Our historical studies of price corrections, recovery trajectories, downside risk and factor relationships informed Moonlit's own price episode classification, observed recovery framework and separate risk assessment. These methods give the engine a coherent analytical perspective, beyond individual indicators.
+
+**Data and quantitative analysis, ready for AI.** From a security research request, Moonlit provides structured, dated measurements including returns, momentum, volatility, drawdown, relative performance, financial health and valuation, where data are available. Investors can explore the results in the Workbench; configured AI agents can retrieve them through the SDK, local API or optional MCP integration, without rebuilding the data and calculation pipeline. The Data Spine and Evidence Passport make the evidence inspectable and portable.
 
 | Research universe | Daily observations | Factor audit |
 | :--- | :--- | :--- |
 | **175 equities** | **433,648** valid stock-session observations | **88** original factor columns audited |
 
 *Historical research, 2017–2026. Two fixed stock cohorts share the same historical market conditions; the observation count is not a count of independent trials.*
-
-**The distinction is the research method.** Yahoo Finance supplies the market data; Moonlit supplies the methodology. Its chronological price episode model tracks a correction from an observed peak through pressure, stabilization and repair. Its risk and relative-strength methods put that path in context. Investors can inspect these results in the Workbench; AI agents can use the same calculations and audit individual claims.
 
 [Explore the workbench](#explore-the-workbench) · [Research behind the engine](#research-led-by-design) · [Run locally](#run-the-browser-workbench) · [Try the CLI](#try-it-offline) · [Connect an AI agent](docs/AGENT-INTEGRATION.md)
 
