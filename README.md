@@ -21,7 +21,7 @@ Moonlit is a quantitative equity research engine for investors and AI agents. It
 
 [Explore the workbench](#explore-the-workbench) · [Research behind the engine](#research-led-by-design) · [Run locally](#run-the-browser-workbench) · [Try the CLI](#try-it-offline) · [Connect an AI agent](docs/AGENT-INTEGRATION.md)
 
-**5.0.0 · Release candidate** · [Apache-2.0](LICENSE) · [Release status](docs/RELEASE-READINESS.md)
+**5.0.0 · First public source edition** · [Apache-2.0](LICENSE) · [Release status](docs/RELEASE-READINESS.md)
 
 ## Explore the workbench
 

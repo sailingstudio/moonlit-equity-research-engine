@@ -1,6 +1,6 @@
 # Moonlit quickstart
 
-**Moonlit Equity Research Engine · a project by Sailing Studio.** This is a local release candidate. Start with generated examples; no provider credentials or real data are required for testing. A local checkout does not grant data-source or redistribution rights.
+**Moonlit Equity Research Engine · a project by Sailing Studio.** This source edition runs locally. Start with generated examples; no provider credentials or real data are required for testing. A local checkout does not grant data-source or redistribution rights.
 
 From the repository page, use GitHub’s **Code → Download ZIP** and extract it, or clone it with Git. Open a terminal in the folder containing `README.md`. These recipes are written for macOS/Linux; availability on Windows and other platforms is not certified. If your system uses `python3` rather than `python`, substitute `python3` before activating the virtual environment.
 

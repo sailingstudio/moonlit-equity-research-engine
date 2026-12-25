@@ -6,7 +6,7 @@ Use Moonlit when an AI or notebook needs a dated, defined equity measurement rat
 
 For example, an AI can verify whether a completed-session pullback exceeds 20%, compare observed recovery and recent downside risk, or identify an absent benchmark without inventing a substitute. Its value is consistent calculation and inspectable evidence across tools. The engine is an independent research measurement layer, not a substitute for the analyst's thesis.
 
-A claim audit checks what a receipt records; it does not independently establish vendor truth or forecast skill. This is a local release candidate, not a hosted API, data service or published package. The operator controls access to provider data.
+A claim audit checks what a receipt records; it does not independently establish vendor truth or forecast skill. Moonlit runs locally; it is not a hosted API, data service or published package. The operator controls access to provider data.
 
 ## Choose the lowest-friction route
 
@@ -52,7 +52,7 @@ The `tool_manifest()` schema is framework-neutral, not an OpenAI or MCP propriet
 
 ## 2. Local MCP (optional, stdio)
 
-Install the release candidate with the optional official Python MCP SDK extra (the core remains dependency-free):
+Install the source edition with the optional official Python MCP SDK extra (the core remains dependency-free):
 
 ```sh
 python -m pip install '.[mcp]'
@@ -69,7 +69,7 @@ Offline defaults list exactly demo, metric specs and typed claim audit; no provi
 
 ## 3. Real measurements, only when authorized by the operator
 
-The standalone read-only service does not start Watchlist refresh or local account/history routes. HTTP exposes discovery and reads; use the SDK, CLI or MCP to perform typed claim auditing against the resulting receipt. Use Python 3.12+ from the candidate checkout. No Node/browser build necessary for agent-only use.
+The standalone read-only service does not start Watchlist refresh or local account/history routes. HTTP exposes discovery and reads; use the SDK, CLI or MCP to perform typed claim auditing against the resulting receipt. Use Python 3.12+ from the source checkout. No Node/browser build necessary for agent-only use.
 
 ```sh
 python -m pip install -r requirements-deploy.txt
