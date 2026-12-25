@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowRight, Building2, ChartNoAxesCombined, MoonStar, Star, ShieldCheck, Target, TrendingUp } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingState } from '../../components/States'
 import { percent, tone } from '../../lib/format'
 import { moonlitApi, type IntradayPayload, type WatchlistPayload } from '../moonlit-api'
+import { SourceAccess } from '../components/SourceAccess'
 import { SecuritySearch } from '../components/SecuritySearch'
 import { OfflineDemo } from '../components/OfflineDemo'
 import { TimingCheck } from '../components/TimingCheck'
@@ -12,7 +13,7 @@ import { DataProvenance } from '../components/DataProvenance'
 import { PriceSignalsTab, FundamentalsTab } from '../components/ResearchEvidenceTabs'
 import { quotePrice, savedMarketObservation, marketStateLabel } from '../workbench-evidence'
 import { fullMoonAsset } from '../moon-phases'
-import { rememberResearchTicker } from '../research-session'
+import { allowResearchRequest, researchWasRequested, rememberResearchTicker } from '../research-session'
 import { Wordmark } from '../MoonlitShell'
 
 const researchTabs = [
@@ -29,10 +30,15 @@ export function ResearchPage() {
   const queryClient = useQueryClient()
   const preview=useQuery({queryKey:['moonlit-preview-config'],queryFn:moonlitApi.previewConfig,retry:false,staleTime:60_000})
   const liveEnabled=preview.isSuccess&&preview.data?.provider_reads_enabled===true
+  const [,setIntentVersion]=useState(0)
+  const requested=Boolean(ticker)&&researchWasRequested(ticker)
+  const providerRequestAllowed=liveEnabled&&requested
+  const startResearch=()=>{allowResearchRequest(ticker);setIntentVersion(x=>x+1)}
+  const openResearch=(next:string)=>{allowResearchRequest(next);navigate(`/research/${next}`)}
   const activeTab = researchTabs.some((tab) => tab.id === searchParams.get('tab')) ? searchParams.get('tab')! : 'timing'
-  const query = useQuery({ queryKey: ['moonlit-research', ticker], queryFn: () => moonlitApi.research(ticker), enabled: Boolean(ticker)&&liveEnabled, staleTime: 60_000, retry:false })
-  const valuationQuery=useQuery({queryKey:['moonlit-valuation',ticker,query.data?.fetched_at],queryFn:()=>moonlitApi.valuation(ticker),enabled:Boolean(ticker)&&liveEnabled&&!!query.data&&activeTab==='fundamentals',staleTime:5*60_000,retry:false})
-  const intradayQuery = useQuery({ queryKey: ['moonlit-intraday', ticker], queryFn: () => moonlitApi.intraday(ticker), enabled: Boolean(ticker)&&liveEnabled, staleTime: 5 * 60_000, refetchInterval: 5 * 60_000, refetchIntervalInBackground: true, retry: false })
+  const query = useQuery({ queryKey: ['moonlit-research', ticker], queryFn: () => moonlitApi.research(ticker), enabled: providerRequestAllowed, staleTime: Infinity, refetchOnMount:false, retryOnMount:false, retry:false })
+  const valuationQuery=useQuery({queryKey:['moonlit-valuation',ticker,query.data?.fetched_at],queryFn:()=>moonlitApi.valuation(ticker),enabled:providerRequestAllowed&&!!query.data&&activeTab==='fundamentals',staleTime:Infinity,refetchOnMount:false,retryOnMount:false,retry:false})
+  const intradayQuery = useQuery({ queryKey: ['moonlit-intraday', ticker], queryFn: () => moonlitApi.intraday(ticker), enabled: providerRequestAllowed, staleTime: Infinity, refetchOnMount:false, retryOnMount:false, retry: false })
   const watchlistQuery = useQuery({ queryKey: ['moonlit-watchlist'], queryFn: moonlitApi.watchlist, enabled: Boolean(ticker)&&liveEnabled, staleTime: 5 * 60_000 })
   const refresh=useMutation({mutationFn:async(input:{symbol:string;previousDate?:string|null})=>{
     await queryClient.cancelQueries({queryKey:["moonlit-research",input.symbol],exact:true})
@@ -52,13 +58,14 @@ export function ResearchPage() {
   })
 
   useEffect(() => {
-    if (ticker&&liveEnabled&&query.data) rememberResearchTicker(ticker)
-  }, [ticker,liveEnabled,query.data])
+    if (ticker&&providerRequestAllowed&&query.data) rememberResearchTicker(ticker)
+  }, [ticker,providerRequestAllowed,query.data])
 
   if (!ticker) return <ResearchLandingPage />
   if(preview.isPending)return <LoadingState label="Checking whether market data access is enabled"/>
   if(preview.isError)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">SOURCE SETTINGS UNAVAILABLE</span><h2>{ticker} · source configuration unavailable</h2><p role="status">Cannot confirm local market-data access. New research requests are blocked from this view. The fictional examples remain available. <Link to="/method?section=quickstart">Open setup and verification instructions.</Link></p><button className="wb-action" disabled={preview.isFetching} onClick={()=>preview.refetch()}>{preview.isFetching?'Checking…':'Check settings again'}</button></div><Link to="/research">Return to research →</Link></header><OfflineDemo initiallyOpen={true}/></div>
-  if(!liveEnabled)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">OFFLINE PREVIEW</span><h2>{ticker} · live research disabled</h2><p>No request for market data was made. This local preview uses fictional examples unless you separately authorize and enable real-market sources. <Link to="/method?section=quickstart">Open setup and verification instructions.</Link></p></div><Link to="/research">Return to research →</Link></header><OfflineDemo initiallyOpen={true}/></div>
+  if(!liveEnabled)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">OFFLINE PREVIEW</span><h2>{ticker} · live research disabled</h2><p>No request for market data was made. Enable an authorized source to continue, or explore a fictional example.</p></div><Link to="/research">Return to research →</Link></header><SourceAccess/><OfflineDemo initiallyOpen={true}/></div>
+  if(!requested)return <div className="page moonlit-offline-page"><header className="wb-header"><div><span className="wb-index">READY TO RESEARCH</span><h2>Research {ticker}</h2><p>Opening this address has not requested market data. Click below when you are ready.</p><button className="wb-action" onClick={startResearch}>Research {ticker}</button></div><Link to="/research">Return to research →</Link></header><SourceAccess/><OfflineDemo initiallyOpen={false}/></div>
   if (query.isPending) return <ResearchLoadingState ticker={ticker} />
   if (!query.data) return <ErrorState error={query.error??new Error("No matching research data was returned.")} onRetry={() => query.refetch()} isRetrying={query.isFetching} />
   const data = query.data!
@@ -78,7 +85,7 @@ export function ResearchPage() {
   const quoteAsOf = useIntradayQuote ? formatQuoteTime(intraday!.as_of!) : data.as_of
   return <div className={"moonlit-research-page"+(activeTab==='timing'?' timing-review-page':'')}>
     <header className="moonlit-research-header">
-      <div className="moonlit-header-search"><SecuritySearch variant="compact" initialValue={ticker} onResolve={(next) => navigate(`/research/${next}`)} /></div>
+      <div className="moonlit-header-search"><SecuritySearch variant="compact" initialValue={ticker} onResolve={openResearch} /></div>
       <div className="moonlit-security moonlit-header-cell"><h1>{data.name}</h1><p>{data.ticker}{data.sector ? ` · ${data.sector}` : ''}{data.industry ? ` · ${data.industry}` : ''}</p></div>
       <div className="moonlit-quote moonlit-header-cell"><span>{useIntradayQuote?'Latest 5-minute price':'Latest daily quote'}{!data.quote_currency?' · currency unverified':''}</span><strong>{quotePrice(currentPrice,data.quote_currency)}</strong><small className="moonlit-quote-date">As of {quoteAsOf??'unverified'}</small></div>
       <MiniTrend data={intradayValid&&intradayDay===data.as_of?intraday:useIntradayQuote?intraday:undefined} change={currentChange} isLoading={intradayQuery.isLoading} />
@@ -110,6 +117,7 @@ function ResearchLandingPage() {
   const watchlist = useQuery({ queryKey: ['moonlit-watchlist'], queryFn: moonlitApi.watchlist, staleTime: 5 * 60_000 })
   const mode=useQuery({queryKey:['moonlit-preview-config'],queryFn:moonlitApi.previewConfig,retry:false,staleTime:60_000})
   const live=mode.isSuccess&&mode.data?.provider_reads_enabled===true
+  const openResearch=(next:string)=>{allowResearchRequest(next);navigate(`/research/${next}`)}
   const suggestions = watchlist.data?.items ?? []
   const evidenceByTicker = new Map((watchlist.data?.evidence ?? []).map((record) => [String(record.Ticker ?? '').toUpperCase(), record]))
 
@@ -123,15 +131,14 @@ function ResearchLandingPage() {
         <p>Independent market research.<br/>Your judgment stays yours.</p><span className="moonlit-studio-credit">By Sailing Studio</span>
       </header>
 
-      {!live&&<><p className="moonlit-offline-note" role="status">{mode.isError?<><b>Source configuration unavailable.</b> Real-market research is blocked until local settings can be confirmed. <button className="wb-action" disabled={mode.isFetching} type="button" onClick={()=>mode.refetch()}>{mode.isFetching?'Checking…':'Check settings again'}</button> </>:mode.isPending?'Checking local data-source settings. Fictional examples are available; real-market research stays blocked until settings are confirmed. ':'Offline preview · no market data requests. Try the fictional examples here. Real-market research requires separately authorized provider access. '}<Link to="/method?section=quickstart">Open setup and verification instructions.</Link></p><OfflineDemo initiallyOpen={true}/></>}
+      <SourceAccess/>
+      {live?<><SecuritySearch variant="landing" onResolve={openResearch}/><OfflineDemo initiallyOpen={false}/></>:<OfflineDemo initiallyOpen={true}/>}
 
       <section className="moonlit-landing-lenses" aria-label="Independent research evidence">
         <article><span><Target size={21} strokeWidth={1.8} aria-hidden="true" /></span><div><h2>Price position</h2><p>Distance from the recent high and separate valuation context.</p></div></article>
         <article><span><TrendingUp size={22} strokeWidth={1.8} aria-hidden="true" /></span><div><h2>Price recovery</h2><p>Compare observed price recovery with the market and industry.</p></div></article>
         <article><span><ShieldCheck size={22} strokeWidth={1.8} aria-hidden="true" /></span><div><h2>Historical price risk</h2><p>Review historical volatility and drawdown separately from recovery.</p></div></article>
       </section>
-
-      {live&&<><SecuritySearch variant="landing" autoFocus onResolve={(next) => navigate(`/research/${next}`)} /><OfflineDemo initiallyOpen={false}/></>}
 
       <section className="moonlit-landing-suggestions" aria-labelledby="moonlit-suggestions-title">
         <header><h2 id="moonlit-suggestions-title">Your Watchlist</h2><Link to="/watchlist">View all <span aria-hidden="true">→</span></Link></header>
@@ -140,7 +147,7 @@ function ResearchLandingPage() {
           {suggestions.map((item) => {
             const evidence = evidenceByTicker.get(item.ticker.toUpperCase())
             const observed=savedMarketObservation(evidence)
-            return <Link className="moonlit-suggestion-card" to={`/research/${item.ticker.toUpperCase()}`} key={item.ticker}>
+            return <Link className="moonlit-suggestion-card" to={`/research/${item.ticker.toUpperCase()}`} onClick={()=>{if(live)allowResearchRequest(item.ticker)}} key={item.ticker}>
               <span><strong>{item.ticker.toUpperCase()}</strong><small>{item.name || item.ticker}</small></span>
               <span className="moonlit-suggestion-score"><b>{marketStateLabel(observed?.state)}</b><small>{observed?.grade??'Risk unassessed'}{observed?' · '+observed.date:''}</small></span>
               <ArrowRight size={19} aria-hidden="true" />

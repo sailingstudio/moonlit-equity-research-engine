@@ -59,8 +59,8 @@ export function TimingCheck({data,onRefresh,example}:{data:ResearchPayload;onRef
  const [detail,setDetail]=useState<'core'|'full'>(example?'full':'core')
  const [copied,setCopied]=useState(false)
  const [readingCopied,setReadingCopied]=useState(false)
- const q=useQuery({queryKey:['moonlit-timing',data.ticker,data.fetched_at,detail],queryFn:()=>moonlitApi.timing(data.ticker,data.fetched_at,detail),enabled:!example,staleTime:60_000,retry:false})
- const core=useQuery({queryKey:['moonlit-timing',data.ticker,data.fetched_at,'core'],queryFn:()=>moonlitApi.timing(data.ticker,data.fetched_at,'core'),enabled:!example,staleTime:60_000,retry:false})
+ const q=useQuery({queryKey:['moonlit-timing',data.ticker,data.fetched_at,detail],queryFn:()=>moonlitApi.timing(data.ticker,data.fetched_at,detail),enabled:!example,staleTime:Infinity,refetchOnMount:false,retryOnMount:false,retry:false})
+ const core=useQuery({queryKey:['moonlit-timing',data.ticker,data.fetched_at,'core'],queryFn:()=>moonlitApi.timing(data.ticker,data.fetched_at,'core'),enabled:!example,staleTime:Infinity,refetchOnMount:false,retryOnMount:false,retry:false})
  // Full details are additive. While loading or if optional reads fail, retain
  // only the current matching core generation, with a visible state.
  const matches=(p?:TimingPayload)=>!!p&&p.evidence.ticker===data.ticker&&p.evidence.research_generation===data.fetched_at

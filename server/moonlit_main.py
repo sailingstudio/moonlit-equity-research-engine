@@ -10,11 +10,11 @@ from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from pydantic import BaseModel,Field
+from fastapi.responses import FileResponse,JSONResponse
+from pydantic import BaseModel,Field,StrictBool,StrictStr,ConfigDict
 
 from server.moonlit_refresh import SequentialWatchlistResearchRefresher
-from server.local_policy import local_request_failure,app_provider_route,provider_enabled,blocked_provider,real_security_symbol,research_history_enabled
+from server.local_policy import local_request_failure,app_provider_route,real_security_symbol,research_history_enabled,WorkbenchProviderAuthorization,strict_workbench_origin
 from moonlit_sdk import load_demo,__version__
 from moonlit_sdk.client import CASES
 from server.research_evidence_service import timing_payload, GenerationMismatch, EvidenceLimitExceeded
@@ -33,6 +33,13 @@ from src.evidence_store import RETENTION
 BASE_DIR = Path(__file__).resolve().parents[1]
 WEB_DIST = BASE_DIR / "web" / "dist-moonlit"
 watchlist_research_refresher = SequentialWatchlistResearchRefresher(BASE_DIR)
+workbench_provider_authorization = WorkbenchProviderAuthorization()
+
+
+class ProviderAuthorizationInput(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    acknowledge_provider_rights: StrictBool
+    csrf_token: StrictStr = Field(min_length=1,max_length=128)
 
 
 class WatchlistInput(BaseModel):
@@ -69,15 +76,33 @@ app.add_middleware(
 async def local_preview_guard(request: Request,call_next):
     failure=local_request_failure(request)
     if failure is not None:response=failure
-    elif app_provider_route(request.url.path,request.method) and not provider_enabled():response=blocked_provider()
+    elif app_provider_route(request.url.path,request.method) and workbench_provider_authorization.source()=="none":
+        response=JSONResponse({"detail":"Offline Workbench. A local operator must explicitly acknowledge lawful Yahoo Finance access before enabling provider reads."},status_code=403)
     else:response=await call_next(request)
     if request.url.path.startswith("/api/"):response.headers["Cache-Control"]="no-store"
     return response
 
 
+def _workbench_config(request:Request)->dict[str,Any]:
+    source=workbench_provider_authorization.source()
+    return {"provider_reads_enabled":source!="none","mode":"local_preview","research_history_enabled":research_history_enabled(),
+            "provider_authorization_source":source,
+            "provider_authorization_token":workbench_provider_authorization.csrf_token() if strict_workbench_origin(request,required=False) else None}
+
+
 @app.get("/api/preview/config")
-async def preview_config() -> dict[str,Any]:
-    return {"provider_reads_enabled":provider_enabled(),"mode":"local_preview","research_history_enabled":research_history_enabled()}
+async def preview_config(request:Request) -> dict[str,Any]:
+    return _workbench_config(request)
+
+
+@app.post("/api/preview/provider-authorization")
+async def authorize_workbench_provider(payload:ProviderAuthorizationInput,request:Request)->dict[str,Any]:
+    """Enable this local Workbench process only; no data request or persistence."""
+    if not strict_workbench_origin(request,required=True):
+        raise HTTPException(status_code=403,detail="Explicit same-origin Workbench authorization required.")
+    if not workbench_provider_authorization.grant(payload.csrf_token,payload.acknowledge_provider_rights):
+        raise HTTPException(status_code=403,detail="Authorization not accepted. Reload Workbench configuration and explicitly acknowledge provider rights.")
+    return _workbench_config(request)
 
 
 @app.get("/api/demo/{case}")
@@ -221,6 +246,8 @@ async def watchlist_remove(ticker: str) -> dict[str, Any]:
 
 @app.post("/api/moonlit/watchlist/refresh")
 async def moonlit_watchlist_refresh(automatic: bool=False) -> dict[str, Any]:
+    if automatic and workbench_provider_authorization.source()=="workbench":
+        raise HTTPException(status_code=400,detail="Workbench authorization requires an explicit Watchlist refresh.")
     frame = await asyncio.to_thread(load_watchlist, BASE_DIR)
     tickers = frame["ticker"].astype(str).tolist() if not frame.empty else []
     accepted = await watchlist_research_refresher.enqueue(tickers,automatic=automatic)

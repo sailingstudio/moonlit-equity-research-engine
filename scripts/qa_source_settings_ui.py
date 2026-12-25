@@ -38,10 +38,12 @@ async def run():
             for width,height in [(1280,900),(390,844),(320,740)]:
                 ctx=await browser.new_context(viewport={"width":width,"height":height})
                 p=await ctx.new_page()
-                errors=[];blocked=[];calls=[];config_ok=False;provider_on=False;history_on=False;items=STARTER
+                errors=[];blocked=[];calls=[];config_ok=False;provider_on=False;history_on=False;items=STARTER;auth_source="none";authorization_attempts=0
                 release=asyncio.Event();old_seen=asyncio.Event();old_done=asyncio.Event()
                 p.on("pageerror",lambda e: errors.append(str(e)))
                 async def route(r):
+                    nonlocal provider_on,auth_source,authorization_attempts
+                    def cfg():return {"provider_reads_enabled":provider_on,"mode":"mock_only","research_history_enabled":history_on,"provider_authorization_source":auth_source if provider_on else "none","provider_authorization_token":None if provider_on else "mock-local-token"}
                     raw=r.request.url;u=urlparse(raw)
                     if not raw.startswith(origin+"/"):
                         blocked.append(raw);await r.abort();return
@@ -51,7 +53,15 @@ async def run():
                     if u.path=="/api/preview/config":
                         if not config_ok:
                             await r.fulfill(status=503,json={"detail":"Configuration unavailable"});return
-                        await r.fulfill(json={"provider_reads_enabled":provider_on,"mode":"mock_only","research_history_enabled":history_on});return
+                        await r.fulfill(json=cfg());return
+                    if u.path=="/api/preview/provider-authorization":
+                        authorization_attempts+=1
+                        assert r.request.method=="POST"
+                        assert r.request.post_data_json=={"acknowledge_provider_rights":True,"csrf_token":"mock-local-token"}
+                        if authorization_attempts==1:
+                            await r.fulfill(status=403,json={"detail":"Mock expired token"});return
+                        provider_on=True;auth_source="workbench"
+                        await r.fulfill(json=cfg());return
                     if u.path=="/api/watchlist":
                         await r.fulfill(json={"items":items,"evidence":[],"research_history_enabled":history_on});return
                     if u.path=="/api/moonlit/watchlist/refresh":
@@ -93,6 +103,7 @@ async def run():
                 # in disabled and enabled modes. All six must initially be unassessed.
                 config_ok=True
                 for provider_on in (False,True):
+                    auth_source="environment" if provider_on else "none"
                     before=len(calls)
                     await p.goto(origin+"/#/research",wait_until="networkidle")
                     await p.reload(wait_until="networkidle")
@@ -135,6 +146,40 @@ async def run():
                 assert await p.get_by_role("button",name="Refresh evidence").is_disabled()
                 await expect(p.get_by_text("Research history is enabled",exact=False)).to_have_count(1)
                 items=STARTER;history_on=False;provider_on=True;config_ok=False
+
+                # First-use acknowledgment and token failure/retry. Authorization
+                # changes permission only, even when a ticker URL is already open.
+                config_ok=True;provider_on=False;auth_source="none"
+                before=len(calls)
+                await p.goto(origin+"/#/research/TSM",wait_until="networkidle")
+                await p.reload(wait_until="networkidle")
+                await p.get_by_role("heading",name="TSM · live research disabled").wait_for()
+                enable=p.get_by_role("button",name="Enable Yahoo Finance for this session")
+                ack=p.get_by_role("checkbox",name="I have the applicable rights to use this data for my intended purpose.")
+                await expect(enable).to_be_disabled()
+                await ack.check()
+                await expect(enable).to_be_enabled()
+                await enable.click()
+                await p.get_by_text("Mock expired token",exact=False).wait_for()
+                await expect(enable).to_be_disabled()
+                await ack.check();await enable.click()
+                await p.get_by_role("heading",name="Research TSM",exact=True).wait_for()
+                assert await p.get_by_text("Authorized for this running Workbench.",exact=False).count()==1
+                assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:]),calls[before:]
+                assert [p for m,p,_ in calls[before:] if m=="POST"]==["/api/preview/provider-authorization"]*2
+                await p.screenshot(path=str(audit/f"authorized-no-read-{width}.png"))
+                # Initial URL navigation and merely typing/focusing never call Yahoo.
+                await p.goto(origin+"/#/research",wait_until="networkidle")
+                field=p.get_by_role("textbox",name="Company or ticker")
+                await field.fill("not submitted")
+                await p.wait_for_timeout(250)
+                assert not any(path.startswith(("/api/research/","/api/moonlit/search")) for _,path,_ in calls[before:]),calls[before:]
+                # Explicit user click from a direct link authorizes that ticker.
+                await p.goto(origin+"/#/research/TSM",wait_until="networkidle")
+                await p.get_by_role("button",name="Research TSM",exact=True).click()
+                await p.get_by_text("Mock provider unavailable; no real market reads",exact=True).wait_for()
+                assert any(path=="/api/research/TSM" for _,path,_ in calls[before:])
+                config_ok=False;provider_on=True;auth_source="environment"
 
                 # Enable only the mock UI path, not an actual provider or server.
                 await p.goto(origin+"/#/research",wait_until="networkidle")
@@ -179,7 +224,7 @@ async def run():
                 assert not errors,errors
                 assert not blocked,blocked
                 assert await p.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                output[str(width)]={"unavailable_config_blocks_real_path":True,"retry_status_available":True,"latest_search_result_wins":True,"superseded_ticker_never_researched":True,"edit_invalidates_submit":True,"unmount_invalidates_submit":True,"starter_six_exact":True,"no_automatic_provider_or_refresh_in_either_mode":True,"explicit_refresh_only":True,"empty_list_preserved":True,"history_copy_distinguished":True,"all_api_responses_mocked":True,"no_external_requests":True,"no_page_errors":True,"calls":calls}
+                output[str(width)]={"unavailable_config_blocks_real_path":True,"retry_status_available":True,"latest_search_result_wins":True,"superseded_ticker_never_researched":True,"edit_invalidates_submit":True,"unmount_invalidates_submit":True,"explicit_ack_and_session_enable":True,"failed_token_retry":True,"enable_deep_link_no_read":True,"typing_never_searches":True,"starter_six_exact":True,"no_automatic_provider_or_refresh_in_either_mode":True,"explicit_refresh_only":True,"empty_list_preserved":True,"history_copy_distinguished":True,"all_api_responses_mocked":True,"no_external_requests":True,"no_page_errors":True,"calls":calls}
                 await ctx.close()
             await browser.close()
     finally:server.shutdown()

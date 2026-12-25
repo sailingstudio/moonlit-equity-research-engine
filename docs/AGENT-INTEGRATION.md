@@ -1,6 +1,12 @@
 # Moonlit Equity Research Engine — agent integration
 
-**Sailing Studio · local release candidate, not a published package, financial data service, or validated investment predictor.** Moonlit supplies defined, dated research measurements and a portable evidence record. The calculation core is shared across interfaces; the protocol does not create a separate investment method. A human or an AI can form a thesis independently, invoke an exact dated measurement only when useful, inspect a versioned Evidence Passport, and decide what to investigate next. A tool call is not a trade decision.
+**Sailing Studio · Moonlit Equity Research Engine**
+
+Use Moonlit when an AI or notebook needs a dated, defined equity measurement rather than an improvised calculation. Retrieve the same security evidence used by the browser through a configured local HTTP API, CLI or optional MCP host, inspect measurement coverage, and test a typed claim against its Evidence Passport.
+
+For example, an AI can verify whether a completed-session pullback exceeds 20%, compare observed recovery and recent downside risk, or identify an absent benchmark without inventing a substitute. Its value is consistent calculation and inspectable evidence across tools. The engine is an independent research measurement layer, not a substitute for the analyst's thesis.
+
+A claim audit checks what a receipt records; it does not independently establish vendor truth or forecast skill. This is a local release candidate, not a hosted API, data service or published package. The operator controls access to provider data.
 
 ## Choose the lowest-friction route
 

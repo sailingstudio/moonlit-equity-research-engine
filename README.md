@@ -7,9 +7,17 @@
 **Bring your own thesis. Inspect the evidence.**  
 By Sailing Studio.
 
-A stock can be far below its recent high and still be expensive. It can outperform the market while continuing to fall.
+Moonlit is an equity research engine developed from a program of historical quantitative research, not a collection of loosely combined technical indicators.
 
-Moonlit is a local equity research engine for investors, analysts and AI-assisted research. It calculates price position, observed recovery, historical risk, financial health and relative valuation separately. Inspect the dates, sources and gaps in the **Data Spine**, then export an **Evidence Passport** to check an exact recorded measurement.
+| Research universe | Daily observations | Factor audit |
+| :--- | :--- | :--- |
+| **175 equities** | **433,648** valid stock-session observations | **88** original factor columns |
+
+*Phase II research scope, 2017–2026; two fixed stock cohorts sharing the same historical market conditions. Counts describe the research corpus, not independent trials or proof of future returns.*
+
+The research challenged several familiar assumptions: relative strength can coexist with continued price declines; price repair is better described through observable stages than a single predictive grade; related indicators should not be counted as independent confirmations; and more complex risk models did not reliably improve forecasts in our historical tests. Moonlit carries these research decisions into explicit, versioned market, risk, company and valuation methods.
+
+**For people and AI.** Use the engine's research-informed calculations rather than rebuilding the analytical workflow for each security. The **Data Spine** exposes the inputs and coverage; the **Evidence Passport** makes the resulting observations inspectable and portable between a browser, notebook and AI workflow. Yahoo Finance via yfinance supplies market data; Moonlit supplies the research methodology.
 
 [Try the Python CLI](#try-it-offline) · [Run the local browser demo](#run-the-browser-workbench) · [Connect an AI agent](docs/AGENT-INTEGRATION.md) · [Read the methodology](docs/METHODOLOGY.md)
 
@@ -109,7 +117,7 @@ python -m uvicorn server.moonlit_main:app --host 127.0.0.1 --port 8765 --no-prox
 
 Open [the local workbench](http://127.0.0.1:8765). Choose **Open full fictional workbench**, inspect Market evidence, Price & volume and Company & valuation, then open the Data Spine and download the Evidence Passport. On first launch the editable starter Watchlist contains TSM, ASML, AAPL, PFE, BN and CRH as examples, not recommendations. No market data is fetched automatically. Existing lists, including intentionally empty lists, are preserved. Press `Ctrl+C` in the server terminal when finished.
 
-Yahoo Finance via yfinance is the configured default market-data source. The workbench starts offline when provider opt-in is unset; no commercial data adapter is included. Real provider reads require explicit operator opt-in and independently established rights to access, compute on, retain and display that data. Keep the preview on loopback; it is not an authenticated public multi-user service. See the [quickstart](docs/COMMUNITY-QUICKSTART.md) for setup details and the [data controls](docs/DATA-RIGHTS.md) before considering real data.
+**Real-market research with Yahoo Finance.** Yahoo Finance is the default market-data source. In the local Workbench, acknowledge that you have the applicable rights and choose **Enable Yahoo Finance for this session**, then search for a ticker or company. Enabling access does not send market-data requests. No periodic market refresh is enabled; research and refresh require your action. Restarting the local server ends the Workbench authorization. Agent access retains separate host and service configuration; no commercial data adapter is included. See the [quickstart](docs/COMMUNITY-QUICKSTART.md) and [data controls](docs/DATA-RIGHTS.md).
 
 ## Use with an AI or notebook
 
@@ -122,9 +130,23 @@ printf '%s\n' '{"case":"showcase"}' | python -m moonlit_sdk invoke moonlit_demo
 
 [Choose an integration route](docs/AGENT-INTEGRATION.md). The operator configures and authorizes access. Hosted AI cannot reach an unconnected local engine. The client can be installed from this source checkout (see the [quickstart](docs/COMMUNITY-QUICKSTART.md)); it is not the calculation server, hosted API or published registry package. General computation from arbitrary caller-supplied raw inputs is not yet a polished public contract. 
 
-## What the research has established
+## Research-led by design
 
-Moonlit originated in investment research at **Sailing Capital**, with quantitative experiments conducted by **Sailing Studio Lab**. Historical risk differences were more evident than return prediction. No tested return strategy met every validation condition, and the retrospective samples have survivor-selection and vendor-vintage limitations. Ordinary code and an independent AI also reproduced the known fictional assertions; unique accuracy, adoption or investment advantages are not established. The [methodology](docs/METHODOLOGY.md) summarizes negative findings; historical market-derived datasets and aggregate reference tables are not bundled.
+Moonlit originated in investment research at **Sailing Capital**, with quantitative experiments conducted by **Sailing Studio Lab**. The retrospective Phase II research examined 175 fixed equities (115 initial and 60 separate-name replication), with 433,648 valid daily stock-session observations, and structurally audited 88 original factor columns. It investigated pullback and recovery trajectories, downside risk, relative performance and evidence redundancy. Its central design decision was to preserve interpretable measurements separately instead of combining them into an opaque investment ranking.
+
+The current engine carries those research decisions into code:
+
+| Research finding | Implemented method |
+| --- | --- |
+| **Declines and repairs follow observable trajectories, not a single oscillator or prediction grade.** The lifecycle study examined 3,330 episodes and 20,189 first state visits. | [Chronological price episodes](src/market_evidence.py) preserve a fixed episode peak, update the running low and distinguish observed pressure, stabilization, repair and retests without hindsight. |
+| **Historical risk was more distinguishable than future returns; greater model complexity did not reliably improve forecasts.** | [Observed recovery and risk](src/market_evidence.py) retain six risk observations. The R band uses the more severe drawdown or downside-variation band, rather than averaging away risk. |
+| **Apparent confirmation can simply be duplicate information.** A stock return and its difference from the same SPY return have identical cross-sectional ranks on a common date. | [Evidence roles](src/evidence_registry.py) record that dependency. Observed A–D recovery separates absolute price movement and benchmark outperformance without treating them as two independent votes. |
+| **Industry exposure can explain apparent stock-selection performance.** | [Industry-relative evidence](src/relative_evidence.py) uses a named proxy and matched completed sessions; it does not silently substitute a broad-market benchmark when the industry proxy is missing. |
+| **Business quality, relative valuation and immediate timing are different research questions.** | [Accounting checks](src/financial_health.py), [dated filing context](src/filed_quarterly.py), [peer valuation](src/valuation_reference.py) and [historical valuation references](src/valuation_history.py) apply separate, inspectable rules instead of collapsing them into an investment score. |
+
+[Dated evidence assembly](server/research_evidence_service.py) combines eligible context without letting a missing optional observation erase independently verified market facts.
+
+Earlier experiments did not establish reliable incremental return prediction or a benefit from adding more complexity. Moonlit therefore retains descriptive research observations rather than promoting unproven return forecasts. Historical market datasets and aggregate cohort tables are not bundled in the source edition. See the [methodology](docs/METHODOLOGY.md) for what each method does, how the research informed it and which questions remain open.
 
 - [Methodology and historical findings](docs/METHODOLOGY.md)
 - [Contributing and offline tests](docs/CONTRIBUTING.md)

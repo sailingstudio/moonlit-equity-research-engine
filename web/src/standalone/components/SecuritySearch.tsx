@@ -1,6 +1,6 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { Search } from 'lucide-react'
-import { FormEvent, useDeferredValue, useEffect, useRef, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 import { moonlitApi, type SecuritySearchResult } from '../moonlit-api'
 
 type SecuritySearchProps = {
@@ -14,31 +14,20 @@ export function SecuritySearch({ initialValue = '', variant, onResolve, autoFocu
   const [value, setValue] = useState(initialValue)
   const [feedback, setFeedback] = useState('')
   const [open, setOpen] = useState(false)
-  const deferredValue = useDeferredValue(value.trim())
+  const [results,setResults]=useState<SecuritySearchResult[]>([])
+  const [loading,setLoading]=useState(false)
   const queryClient = useQueryClient()
   const rootRef = useRef<HTMLFormElement>(null)
   const requestSequence=useRef(0)
   const mounted=useRef(false)
-  const enabled = deferredValue.length >= 2
-  const search = useQuery({
-    queryKey: ['moonlit-security-search', deferredValue.toLowerCase()],
-    queryFn: () => moonlitApi.search(deferredValue),
-    enabled: enabled && open,
-    staleTime: 10 * 60_000,
-    retry: false,
-  })
-  const matchesCurrentInput=deferredValue===value.trim()
-  const results=matchesCurrentInput?(search.data?.results??[]):[]
 
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;requestSequence.current++}},[])
-  useEffect(()=>{requestSequence.current++;setValue(initialValue)},[initialValue])
-  useEffect(() => {
-    if (!enabled) setOpen(false)
-    else if (document.activeElement && rootRef.current?.contains(document.activeElement)) setOpen(true)
-  }, [enabled, search.data])
+  useEffect(()=>{requestSequence.current++;setValue(initialValue);setResults([]);setLoading(false);setOpen(false)},[initialValue])
 
   function choose(result: SecuritySearchResult) {
     requestSequence.current++
+    setResults([])
+    setLoading(false)
     setValue(result.symbol)
     setFeedback('')
     setOpen(false)
@@ -56,17 +45,23 @@ export function SecuritySearch({ initialValue = '', variant, onResolve, autoFocu
       return
     }
     setFeedback('')
+    setResults([])
+    setOpen(false)
+    setLoading(true)
     try {
       const payload = await queryClient.fetchQuery({
         queryKey: ['moonlit-security-search', normalized.toLowerCase()],
         queryFn: () => moonlitApi.search(normalized),
         staleTime: 10 * 60_000,
+        retry:false,
       })
       if(!isCurrent())return // an edit, later submit, selection or unmount superseded this response
+      setLoading(false)
       const exact = payload.results.find((result) => result.symbol.toLowerCase() === normalized.toLowerCase() || result.name.toLowerCase() === normalized.toLowerCase())
       if (exact) choose(exact)
       else if (payload.results.length===1) choose(payload.results[0])
       else if (payload.results.length>1) {
+        setResults(payload.results)
         setOpen(true)
         setFeedback('Choose the intended security from the matches.')
       } else {
@@ -76,6 +71,7 @@ export function SecuritySearch({ initialValue = '', variant, onResolve, autoFocu
     } catch (error) {
       if(!isCurrent())return
       setOpen(false)
+      setLoading(false)
       setFeedback(error instanceof Error ? error.message : 'Search is temporarily unavailable. Try a ticker.')
     }
   }
@@ -85,12 +81,12 @@ export function SecuritySearch({ initialValue = '', variant, onResolve, autoFocu
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false)
   }}>
     <div className="moonlit-search-field">
-      <label><Search size={landing ? 23 : 17} aria-hidden="true" /><input aria-label="Company or ticker" value={value} onChange={(event) => { requestSequence.current++; setValue(event.target.value); setFeedback('') }} onFocus={() => enabled && setOpen(true)} placeholder={landing ? 'Search a company or ticker' : 'Search'} autoFocus={autoFocus} autoComplete="off" /></label>
+      <label><Search size={landing ? 23 : 17} aria-hidden="true" /><input aria-label="Company or ticker" value={value} onChange={(event) => { requestSequence.current++; setValue(event.target.value); setFeedback(''); setLoading(false); setResults([]);setOpen(false) }} placeholder={landing ? 'Search a company or ticker' : 'Search'} autoFocus={autoFocus} autoComplete="off" /></label>
       {open ? <div className="moonlit-search-menu" role="listbox" aria-label="Security suggestions">
-        {!matchesCurrentInput||search.isFetching ? <p>Finding matches…</p> : search.isError ? <p>{search.error instanceof Error ? search.error.message : 'Search unavailable'}</p> : results.length ? results.map((result) => <button type="button" role="option" aria-selected="false" key={result.symbol} onMouseDown={(event) => event.preventDefault()} onClick={() => choose(result)}><strong>{result.symbol}</strong><span>{result.name}</span><small>{result.exchange} · {result.quote_type === 'ETF' ? 'ETF' : 'Equity'}</small></button>) : <p>No US-listed matches</p>}
+        {results.length ? results.map((result) => <button type="button" role="option" aria-selected="false" key={result.symbol} onMouseDown={(event) => event.preventDefault()} onClick={() => choose(result)}><strong>{result.symbol}</strong><span>{result.name}</span><small>{result.exchange} · {result.quote_type === 'ETF' ? 'ETF' : 'Equity'}</small></button>) : <p>No US-listed matches</p>}
       </div> : null}
     </div>
     <button type="submit" className="moonlit-search-submit" aria-label={landing ? undefined : 'Open research'}>{landing ? 'Research' : <Search size={18} aria-hidden="true" />}</button>
-    {feedback ? <p className="moonlit-search-feedback" role="status">{feedback}</p> : null}
+    {loading||feedback ? <p className="moonlit-search-feedback" role="status">{loading?'Finding matches…':feedback}</p> : null}
   </form>
 }

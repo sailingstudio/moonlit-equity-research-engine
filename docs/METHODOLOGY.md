@@ -2,6 +2,12 @@
 
 Moonlit Equity Research Engine, a project by Sailing Studio, presents independently interpretable financial and market observations from dated inputs, not investment decisions. There is no combined alpha score, buy/hold/sell verdict, fair-value target or probability of future gain. A user's thesis and watchlist membership do not enter the calculation.
 
+## Research foundations
+
+Phase II examined **175 fixed equities** in the initial 115-name and separate 60-name cohorts, encompassing **433,648 valid daily stock-session observations** during 2017–2026, and performed a structural audit of **88 original factor columns**. These are counts of the retrospective research corpus, not independent trials. Both cohorts share market periods already inspected during Phase I. The original reports and underlying market-derived inputs are not bundled; the active methods and synthetic reproducibility examples are.
+
+The research decisions are documented below with their implementation paths. In particular, observed recovery and risk are separated from return prediction; recovery is described chronologically rather than by a hindsight-selected trough; redundant return ranks are not independent confirmations; and financial quality and valuation are separate accounting and pricing questions. These are implemented research choices, not a claim that every rule or cutoff was empirically optimized.
+
 ## Reading the evidence
 
 The Market evidence view has three primary sections: Price position, Price recovery and Historical price risk. Financial health and relative valuation follow as separate measurements. These categories may share inputs and are not assumed to be statistically independent. Entry review, Downside review and Upside review merely select the order of explanations; all three contexts bind to the same selected evidence identity. Core measurements can be available while optional industry, filing or valuation-reference data are unavailable.
@@ -57,14 +63,29 @@ Optional dated SEC facts use exact filing accessions and fiscal dates. The USD G
 
 Current provider trailing P/E and provider estimated forward P/E are separate relative references, alongside reconstructed reported-earnings history; none measures intrinsic value. Comparable current peer P/Es require matched completed quote session, currency and positive earnings. Relative gap = target / peer median − 1; the ±20% inclusive reference bands are descriptive. No invented historical consensus, same-period assumption or averaging across incompatible reference bases.
 
-## Historical evidence and explicit negative findings
+## From quantitative research to implemented methods
 
-Earlier exploratory research motivated the decision to retain simple independent observations instead of a complex investment score. It was retrospective, subject to surviving-name selection, unverified vendor vintages and overlapping market periods. No actual cohort tables, market-derived aggregate results, or source datasets are bundled. The following qualitative findings explain design choices, not independently reproducible performance claims for this release:
+Earlier exploratory research tested pullback trajectories, recovery classifications, risk measurements and incremental factor extensions. The design evolved from the evidence: retain methods that describe an observable and interpretable phenomenon, keep related observations separate and avoid presenting unvalidated return rules as predictions.
 
-- Historical risk separation was more evident than return prediction. Comparisons did not establish a reliable incremental benefit from complex risk inputs beyond simple baselines.
-- No tested return strategy met all validation conditions. Apparent selection effects were not reliably distinguished from broader industry/style/risk exposures.
-- Matching historical episodes suffered limited coverage. Additional price/volume features did not establish incremental forecast skill; this experiment is not an active product measurement.
-- Known fictional numeric assertions could also be reproduced by ordinary arithmetic and an independent AI. Engineering stress tests exposed discrepancies and motivated explicit versioned corrections. No unique accuracy, adoption or investment advantage has been established.
+| Research question | Retained implementation | Design decision |
+| --- | --- | --- |
+| What happens after a substantial pullback? | [Chronological recovery lifecycle](../src/market_evidence.py) | The Phase II episode-state rules are implemented as a descriptive replay of the supplied history. Fixed peaks and running troughs preserve the chronology; the engine does not look forward to identify a bottom. |
+| Has a rebound actually begun? | [Observed recovery quadrants and episode states](../src/market_evidence.py) | Earlier predictive classification did not establish adequate validation. A–D instead describes the signs of observed absolute and relative returns, while episode labels describe the current stage of the price path. |
+| What risk does the recent price path reveal? | [Six market-risk observations](../src/market_evidence.py) | The simpler risk basis retained 20/63/126-return volatility, beta, downside variation and drawdown. The R band uses the maximum of the two relevant bands rather than averaging away a weakness. No additional risk factor weights are used to predict losses. |
+| Is apparent corroboration actually redundant? | [Canonical evidence registry](../src/evidence_registry.py) | A stock return and its difference from a common SPY return have identical ranks in a single eligible cross-section. The registry records this exact dependency instead of treating both as independent votes. |
+| Can extra price/volume inputs improve prediction? | [Retained market observations](../src/evidence_registry.py) | Exploratory factor extensions and historical analog matching did not establish incremental forecast skill. Current observations, including volume context where available, are descriptive diagnostics rather than a promoted forecast model. |
+| What do business quality and valuation reveal independently of price recovery? | [Annual health](../src/financial_health.py), [peer multiples](../src/valuation_reference.py), [own-history multiples](../src/valuation_history.py) and [dated filing context](../src/filed_quarterly.py) | Transparent accounting and comparison policies are implemented independently. Their cutpoints and equal-pillar design are research heuristics, not empirically calibrated credit ratings or return probabilities. |
+| Can independently sourced measurements be compared consistently? | [Evidence assembly](../server/research_evidence_service.py) and [observation changes](../src/research_evidence.py) | The engineering contract binds optional context to the same instrument, completed session and research generation; it revalidates market freshness after obtaining optional evidence. Earlier-session comparisons are recomputed from cutoff prefixes, not claimed archival vendor vintages. |
+
+The registry documents 16 active measurement definitions and their intended roles. Some share inputs or mathematical relationships; the number of registered definitions is not a count of statistically independent factors. No combined score is calculated.
+
+## What the exploratory research established
+
+The retrospective experiments motivated these design decisions, but their scope was limited by surviving-name selection, unverified vendor vintages and overlapping market periods. Historical risk separation was more evident than return prediction. Comparisons did not demonstrate a reliable incremental benefit from complex risk inputs over simple baselines. No tested return strategy met all validation conditions, and an apparent selection effect was not reliably distinguished from broader industry/style/risk exposure. Historical analog matching had limited coverage and did not add sufficiently reliable forecast skill.
+
+Known fictional numeric assertions could also be reproduced by ordinary arithmetic and an independent AI. Engineering stress tests exposed discrepancies and motivated explicit versioned corrections. The current tool's benefit is a reusable and inspectable implementation of its stated methods, not proven superiority over another analyst or a generic AI.
+
+Actual cohort tables, market-derived aggregate results and underlying source datasets are not bundled; these qualitative research findings explain the product's design and are not independently reproducible performance claims for this edition.
 
 No model is fitted in the serving application to forecast future security performance. Existing evidence, software tests and numerical replay cannot establish investability or future calibration. A missing/stale measurement is unknown rather than a zero, failed investment thesis or negative conclusion.
 

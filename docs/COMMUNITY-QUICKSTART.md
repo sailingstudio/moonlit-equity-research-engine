@@ -61,7 +61,7 @@ pnpm build:moonlit
 cd ..
 ```
 
-Start explicitly in offline mode:
+Start the local Workbench. Yahoo Finance is selected as the default market-data source; no market requests occur until you explicitly enable access and request research:
 
 ```sh
 unset MOONLIT_ENABLE_PROVIDER_READS MOONLIT_ENABLE_FULL_DETAIL MOONLIT_ENABLE_RESEARCH_HISTORY
@@ -69,6 +69,10 @@ python -m uvicorn server.moonlit_main:app --host 127.0.0.1 --port 8765 --no-prox
 ```
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765) in a browser on the same machine.
+
+**For real research:** if you have the applicable rights to use the data for your intended purpose, acknowledge them in the Yahoo Finance source panel and choose **Enable Yahoo Finance for this session**. Then search for a ticker or company, open an example security or refresh your Watchlist deliberately. Authorization itself sends no market request. Restart the local server with the opt-in environment variable unset to end session access. The isolated agent service retains its separate environment/host authorization.
+
+**To explore the fictional method without market data:**
 
 1. Choose **Open full fictional workbench**. The initial fictional case has example values in the market, company and valuation sections.
 2. Compare Entry, Downside and Upside review. The evidence identity and measurements stay the same; only research framing changes.
@@ -103,7 +107,7 @@ The full showcase is generated deterministically by [the showcase builder](../sc
 
 ## Before real data or sharing
 
-The configured default market-price source is Yahoo Finance via yfinance; SEC filing access uses a separate configuration. Neither is enabled merely by downloading Moonlit. Persistent research history is separately opt-in via `MOONLIT_ENABLE_RESEARCH_HISTORY=1`; leave it unset unless retention is authorized. No commercial market-data adapter is included. Keep these previews local and offline unless the operator establishes rights to access, compute on, retain, display and export the relevant data and explicitly opts in. A package/library license or a completed-session timestamp is not a data entitlement. Keep exported real receipts private; do not share passwords, cookies, personal data or provider keys. Moonlit has no brokerage access or trade execution, and the local service is not authenticated for multiple users. General arbitrary caller-supplied raw-input computation is not yet a polished public contract.
+The configured default market-price source is Yahoo Finance via yfinance. The local browser Workbench supports first-use session authorization; the isolated agent service and compatible local client retain independent explicit environment/host flags. SEC filing access uses a separate configuration. Installing Moonlit does not grant data rights or trigger market requests. Persistent research history is separately opt-in via `MOONLIT_ENABLE_RESEARCH_HISTORY=1`; leave it unset unless retention is authorized. No commercial market-data adapter is included. Keep these previews local and offline unless the operator establishes rights to access, compute on, retain, display and export the relevant data and explicitly opts in. A package/library license or a completed-session timestamp is not a data entitlement. Keep exported real receipts private; do not share passwords, cookies, personal data or provider keys. Moonlit has no brokerage access or trade execution, and the local service is not authenticated for multiple users. General arbitrary caller-supplied raw-input computation is not yet a polished public contract.
 
 - [Data rights and security](DATA-RIGHTS.md)
 - [Methodology and research limitations](METHODOLOGY.md)

@@ -1,6 +1,8 @@
 import type { TimingPayload } from './components/TimingCheck'
 import type { ResearchPayload, ValuationPayload } from '../lib/api'
 
+export type PreviewConfig = {provider_reads_enabled:boolean;mode:string;research_history_enabled:boolean;provider_authorization_source:'none'|'environment'|'workbench';provider_authorization_token:string|null}
+
 export type WatchlistRefreshStatus = {persistent_history:boolean;queued_count:number;pending:string[];jobs:Array<{ticker:string;status:'queued'|'running'|'complete'|'failed';requested_at?:string;finished_at?:string;stage?:string;market_as_of?:string;market_status?:string;result?:string;retrieved_at?:string}>}
 export type WatchlistPayload = {
   items: Array<{ ticker: string; name: string }>
@@ -45,7 +47,8 @@ async function request<T>(path: string, init?: RequestInit, timeoutMs?: number):
 }
 
 export const moonlitApi = {
-  previewConfig: () => request<{provider_reads_enabled:boolean;mode:string;research_history_enabled:boolean}>('/api/preview/config'),
+  previewConfig: () => request<PreviewConfig>('/api/preview/config'),
+  authorizeProvider: (token:string) => request<PreviewConfig>('/api/preview/provider-authorization',{method:'POST',body:JSON.stringify({acknowledge_provider_rights:true,csrf_token:token})}),
   demo: (name:string) => request<TimingPayload>(`/api/demo/${encodeURIComponent(name)}`),
   demoWorkbench: () => request<{research:ResearchPayload;valuation:ValuationPayload;bundle:TimingPayload}>('/api/demo-workbench/showcase'),
   search: (query: string) => request<{ query: string; results: SecuritySearchResult[] }>(`/api/moonlit/search?q=${encodeURIComponent(query)}`, undefined, 9_000),

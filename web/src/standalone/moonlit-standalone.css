@@ -514,3 +514,21 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
  .demo-coverage dl>div{grid-template-columns:1fr;gap:2px}
 }
 .spine-dates .wb-pill{color:#365679;font-weight:650}
+
+/* Explicit, local-session data-source choice */
+.moonlit-source-access{width:min(886px,100%);box-sizing:border-box;margin:18px auto 16px;padding:14px 16px;border:1px solid #d5e4f2;border-radius:12px;background:rgba(255,255,255,.82);text-align:left;color:#294a73}
+.source-access-heading,.moonlit-source-access.source-active{display:flex;align-items:flex-start;gap:10px}
+.source-access-heading>svg,.moonlit-source-access.source-active>svg{flex:none;color:#3976b5;margin-top:3px}
+.source-access-heading>div,.moonlit-source-access.source-active>div{min-width:0}
+.source-access-heading strong,.moonlit-source-access.source-active strong{display:block;color:#193e70;font-size:14px;font-weight:750}
+.source-access-heading strong span{display:inline-block;margin-left:6px;border-radius:20px;padding:2px 7px;background:#e8f1fa;font-size:10px;font-weight:650;color:#385c86;white-space:nowrap;vertical-align:1px}
+.moonlit-source-access small{display:block;font-size:12px;line-height:1.45;color:#496582;margin-top:3px}
+.source-access-controls{margin-top:11px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.source-access-controls label{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.45;cursor:pointer}
+.source-access-controls input{accent-color:#245fa9;flex:none;width:15px;height:15px;margin:2px 0 0}
+.source-access-enable{white-space:normal;flex:none;min-height:36px;font-weight:700}
+.moonlit-source-access p{margin:8px 0 0;font-size:11px;line-height:1.5;color:#496582}
+.moonlit-source-access a{color:#245fa9;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.moonlit-source-access.source-active{padding:10px 14px;background:#f6fafc}
+.moonlit-source-access.source-active>svg{color:#297c73}
+@media(max-width:600px){.moonlit-source-access{margin:12px auto;padding:12px}.source-access-controls{align-items:stretch;flex-direction:column;gap:8px}.source-access-enable{width:100%;justify-content:center}.source-access-heading strong span{margin-left:3px}.moonlit-source-access small{font-size:11px}.moonlit-source-access p{font-size:11px}}

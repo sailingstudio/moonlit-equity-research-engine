@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { moonlitApi } from './moonlit-api'
-import { lastResearchPath, rememberResearchTicker } from './research-session'
+import { lastResearchPath, rememberResearchTicker, researchWasRequested } from './research-session'
 const navItems = [
   { to: '/research', label: 'Research', icon: ChartCandlestick },
   { to: '/watchlist', label: 'Watchlist', icon: Star },
@@ -18,7 +18,7 @@ export function MoonlitShell() {
  const live=config.isSuccess&&config.data?.provider_reads_enabled===true
  const [researchDestination,setResearchDestination]=useState(lastResearchPath())
  useEffect(()=>{window.scrollTo({top:0})},[location.pathname])
- useEffect(()=>{const match=location.pathname.match(/^\/research\/([^/]+)$/);if(match&&live){rememberResearchTicker(match[1]);setResearchDestination(lastResearchPath())}},[location.pathname,live])
+ useEffect(()=>{const match=location.pathname.match(/^\/research\/([^/]+)$/);if(match&&live&&researchWasRequested(match[1])){rememberResearchTicker(match[1]);setResearchDestination(lastResearchPath())}},[location.pathname,live])
  return <div className="moonlit-shell">
   <aside className="moonlit-sidebar" aria-label="Moonlit navigation">
    <NavLink to="/research" className="moonlit-wordmark" aria-label="Moonlit Equity Research Engine home"><Wordmark caption/></NavLink>
