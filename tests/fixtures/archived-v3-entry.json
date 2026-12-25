@@ -1,0 +1,775 @@
+{
+  "evidence": {
+    "version": "second-gate-evidence-v3",
+    "factor_registry_version": "second-gate-factor-registry-v1",
+    "ticker": "DEMO-A",
+    "instrument_scope": "full_equity",
+    "currency": "USD",
+    "market_as_of": "2026-12-24",
+    "expected_session": "2026-12-24",
+    "market_status": "current",
+    "research_generation": "2026-12-25T01:00:00+00:00",
+    "source_receipts": [
+      {
+        "name": "Fictional bars",
+        "provider": "synthetic demo generator",
+        "basis": "illustrative numbers; not market data",
+        "retrieved_at": "2026-12-25T01:00:00+00:00",
+        "observation": "2026-12-24",
+        "status": "synthetic",
+        "currency": null,
+        "observations": null,
+        "note": null
+      }
+    ],
+    "market": {
+      "version": "second-gate-market-v2-completed-prefix",
+      "status": "observed",
+      "as_of": "2026-12-24",
+      "expected_session": "2026-12-24",
+      "basis": "provider-adjusted completed closes on XNYS; native OHLCV for liquidity",
+      "risk_version": "second-gate-observed-risk-v2-inclusive-boundary",
+      "historical_risk_version": "second-gate-observed-risk-v1",
+      "current": {
+        "as_of": "2026-12-24",
+        "depth126": 0.21902765734717988,
+        "rsi14": 56.9785116568748,
+        "rsi20_min": 0.29016613558451354,
+        "return5": 0.04983388704318936,
+        "return20": 0.04212765957446818,
+        "spy_excess20": 0.0258229804881962,
+        "quadrant": "A",
+        "risk": {
+          "vol20": 0.1781328708491333,
+          "vol63": 0.13384410394012577,
+          "vol126": 0.10051531959860364,
+          "beta126": 0.601391001704042,
+          "downside20": 0.11772523954070918,
+          "drawdown20": 0.07659574468085106,
+          "grade": null,
+          "grade_version": "second-gate-observed-risk-v2-inclusive-boundary",
+          "legacy_grade": "R2",
+          "legacy_grade_version": "second-gate-observed-risk-v1",
+          "historical_grade_compatible": false,
+          "grade_basis": "20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.",
+          "volatility_basis": "Annualized sample standard deviation of 20, 63 or 126 simple return intervals.",
+          "beta_basis": "126 matched stock and SPY simple-return intervals.",
+          "status": "observed",
+          "grade_reconciliation": "Grade withheld: independent incumbent and versioned raw rubric do not reconcile."
+        },
+        "lifecycle": {
+          "version": "phase2-recovery-2026-12-25-v1-descriptive",
+          "state": "confirmed_observation",
+          "timing_state": "confirmed_observation",
+          "status": "observed",
+          "reason": "",
+          "note": "Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.",
+          "fixed_depth": 0.21902765734717988,
+          "rebound": 0.12857142857142878,
+          "age_sessions": 34.0,
+          "trough_age": 13.0,
+          "peak_age": 59.0,
+          "peak_date": "2026-10-01",
+          "known_trough_date": "2026-12-07",
+          "episode_start": "2026-11-05",
+          "episode_ended": false
+        }
+      },
+      "prior": {
+        "1": {
+          "as_of": "2026-12-23",
+          "depth126": 0.22644195173945358,
+          "rsi14": 53.792995679945925,
+          "rsi20_min": 0.29016616927046357,
+          "return5": 0.05033557046979853,
+          "return20": 0.019222689075630406,
+          "spy_excess20": 0.0027125583906999484,
+          "quadrant": "A",
+          "risk": {
+            "vol20": 0.18198067332327897,
+            "vol63": 0.13140988517700072,
+            "vol126": 0.09920851741688883,
+            "beta126": 0.46196199105825614,
+            "downside20": 0.12635891939510735,
+            "drawdown20": 0.08823529411764697,
+            "grade": "R2",
+            "grade_version": "second-gate-observed-risk-v2-inclusive-boundary",
+            "legacy_grade": "R2",
+            "legacy_grade_version": "second-gate-observed-risk-v1",
+            "historical_grade_compatible": true,
+            "grade_basis": "20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.",
+            "volatility_basis": "Annualized sample standard deviation of 20, 63 or 126 simple return intervals.",
+            "beta_basis": "126 matched stock and SPY simple-return intervals.",
+            "status": "observed"
+          },
+          "lifecycle": {
+            "version": "phase2-recovery-2026-12-25-v1-descriptive",
+            "state": "confirmed_observation",
+            "timing_state": "confirmed_observation",
+            "status": "observed",
+            "reason": "",
+            "note": "Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.",
+            "fixed_depth": 0.22644195173945358,
+            "rebound": 0.11785714285714288,
+            "age_sessions": 33.0,
+            "trough_age": 12.0,
+            "peak_age": 58.0,
+            "peak_date": "2026-10-01",
+            "known_trough_date": "2026-12-07",
+            "episode_start": "2026-11-05",
+            "episode_ended": false
+          }
+        },
+        "5": {
+          "as_of": "2026-12-17",
+          "depth126": 0.25609912930854795,
+          "rsi14": 38.641434070542196,
+          "rsi20_min": 0.2901663112316868,
+          "return5": 0.0524475524475525,
+          "return20": -0.06689999999999996,
+          "spy_excess20": -0.08351587698334395,
+          "quadrant": "D",
+          "risk": {
+            "vol20": 0.17762501343574774,
+            "vol63": 0.12061299799404787,
+            "vol126": 0.09337911015854596,
+            "beta126": -0.31426379609896316,
+            "downside20": 0.15457434073041,
+            "drawdown20": 0.132,
+            "grade": "R3",
+            "grade_version": "second-gate-observed-risk-v2-inclusive-boundary",
+            "legacy_grade": "R3",
+            "legacy_grade_version": "second-gate-observed-risk-v1",
+            "historical_grade_compatible": true,
+            "grade_basis": "20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.",
+            "volatility_basis": "Annualized sample standard deviation of 20, 63 or 126 simple return intervals.",
+            "beta_basis": "126 matched stock and SPY simple-return intervals.",
+            "status": "observed"
+          },
+          "lifecycle": {
+            "version": "phase2-recovery-2026-12-25-v1-descriptive",
+            "state": "early_repair",
+            "timing_state": "early_repair",
+            "status": "observed",
+            "reason": "",
+            "note": "Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.",
+            "fixed_depth": 0.25609912930854795,
+            "rebound": 0.07500000000000018,
+            "age_sessions": 29.0,
+            "trough_age": 8.0,
+            "peak_age": 54.0,
+            "peak_date": "2026-10-01",
+            "known_trough_date": "2026-12-07",
+            "episode_start": "2026-11-05",
+            "episode_ended": false
+          }
+        }
+      },
+      "history_start": "2024-01-02",
+      "history_sessions": 749,
+      "reason": "",
+      "comparison_note": "Earlier completed-day metrics recomputed from the same retrieved history and method; not a previous saved decision or a point-in-time vendor vintage."
+    },
+    "changes": {
+      "status": "observed",
+      "comparisons": {
+        "1": {
+          "as_of": "2026-12-23",
+          "status": "recomputed_same_history",
+          "grade_previous": "R2",
+          "grade_current": null,
+          "lifecycle_previous": "confirmed_observation",
+          "lifecycle_current": "confirmed_observation",
+          "depth126_delta": -0.0074142943922737015,
+          "rsi14_delta": 3.185515976928876,
+          "return5_delta": -0.0005016834266091674,
+          "return20_delta": 0.022904970498837773,
+          "spy_excess20_delta": 0.023110422097496253,
+          "vol63_delta": 0.002434218763125051,
+          "drawdown20_delta": -0.011639549436795904,
+          "downside20_delta": -0.008633679854398169
+        },
+        "5": {
+          "as_of": "2026-12-17",
+          "status": "recomputed_same_history",
+          "grade_previous": "R3",
+          "grade_current": null,
+          "lifecycle_previous": "early_repair",
+          "lifecycle_current": "confirmed_observation",
+          "depth126_delta": -0.03707147196136806,
+          "rsi14_delta": 18.337077586332605,
+          "return5_delta": -0.0026136654043631413,
+          "return20_delta": 0.10902765957446814,
+          "spy_excess20_delta": 0.10933885747154015,
+          "vol63_delta": 0.013231105946077903,
+          "drawdown20_delta": -0.05540425531914894,
+          "downside20_delta": -0.036849101189700806
+        }
+      },
+      "note": "Earlier completed-day metrics recomputed from the same retrieved history and method; not a previous saved decision or a point-in-time vendor vintage."
+    },
+    "historical_risk": {
+      "status": "unavailable",
+      "reason": "Current grade is absent or not compatible with frozen v1 grade assignment; historical reference withheld."
+    },
+    "risk_intelligence": {
+      "version": "risk-intelligence-v1",
+      "status": "unavailable",
+      "as_of": "2026-12-24",
+      "forecast_status": "not_established",
+      "model_deployed": false,
+      "current": {
+        "vol20": 0.1781328708491333,
+        "vol63": 0.13384410394012577,
+        "vol126": 0.10051531959860364,
+        "beta126": 0.601391001704042,
+        "drawdown20": 0.07659574468085106,
+        "downside20": 0.11772523954070918,
+        "grade": null,
+        "volatility_basis": "Annualized sample standard deviation of trailing simple daily returns; not a forecast."
+      },
+      "historical_grade": [],
+      "comparison": [],
+      "calibration": [],
+      "reason": "Observed grade and incumbent rubric do not reconcile; historical grade reference withheld."
+    },
+    "business": {
+      "version": null,
+      "status": "limited",
+      "scope": "operating_company",
+      "period": "2025-12-31",
+      "period_kind": "reported annual fiscal period, not filing date",
+      "filing_date_verified": false,
+      "currency": "USD",
+      "checks_available": 2,
+      "checks_total": 8,
+      "coverage": null,
+      "label": "Fictional partial evidence",
+      "reason": "Illustrative only; actual company financials not supplied.",
+      "checks": [],
+      "flags": [],
+      "note": "Annual evidence is independent from valuation/timing; no assumption that the latest business facts remained unchanged."
+    },
+    "valuation": {
+      "status": "available",
+      "reason": null,
+      "quote_session": "2026-12-24",
+      "retrieved_at": "2026-12-25T01:00:00+00:00",
+      "trailing_pe": 24.0,
+      "forward_pe": 19.0,
+      "trailing_eps": 3.7644128331225573,
+      "forward_eps": 4.755047789207441,
+      "references": {},
+      "note": "Provider per-share multiples, not intrinsic value. No historical estimate revision inferred."
+    },
+    "relative": {
+      "status": "unavailable",
+      "reason": "No matching generation and completed session of industry evidence.",
+      "market": null,
+      "earnings": null
+    },
+    "scope_note": "Security-level description only. No position, order, profit or portfolio input; no trade recommendation.",
+    "forecast_status": "not_established",
+    "core_evidence_id": "4f3e7db37c104689731e3c08a1b99cbd9e726778ec9bd4b005d90d5d7500cca3",
+    "observations": [
+      {
+        "lane": "dislocation",
+        "kind": "observed",
+        "id": "depth",
+        "text": "Deep pullback from a completed 126-close peak."
+      },
+      {
+        "lane": "repair",
+        "kind": "supporting_observation",
+        "id": "repair_observation",
+        "text": "Recent price path shows stabilization or repair evidence; no forecast is implied."
+      },
+      {
+        "lane": "relative",
+        "kind": "missing",
+        "id": "peer_missing",
+        "text": "Same-generation named-industry excess return is not available."
+      },
+      {
+        "lane": "risk",
+        "kind": "missing",
+        "id": "risk_missing",
+        "text": "Comparable observed risk grade unavailable."
+      },
+      {
+        "lane": "valuation",
+        "kind": "missing",
+        "id": "valuation_incomplete",
+        "text": "Relative valuation references are incomplete. This does not withhold independent market observations."
+      },
+      {
+        "lane": "business",
+        "kind": "missing",
+        "id": "business_incomplete",
+        "text": "Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics."
+      }
+    ],
+    "detail_requested": false,
+    "evidence_id": "b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617"
+  },
+  "brief": {
+    "context": "entry",
+    "label": "Initial entry review",
+    "evidence_id": "b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617",
+    "evidence_order": [
+      "dislocation",
+      "repair",
+      "risk",
+      "relative",
+      "valuation",
+      "business",
+      "change"
+    ],
+    "observations": [
+      {
+        "lane": "dislocation",
+        "kind": "observed",
+        "id": "depth",
+        "text": "Deep pullback from a completed 126-close peak."
+      },
+      {
+        "lane": "repair",
+        "kind": "supporting_observation",
+        "id": "repair_observation",
+        "text": "Recent price path shows stabilization or repair evidence; no forecast is implied."
+      },
+      {
+        "lane": "risk",
+        "kind": "missing",
+        "id": "risk_missing",
+        "text": "Comparable observed risk grade unavailable."
+      },
+      {
+        "lane": "relative",
+        "kind": "missing",
+        "id": "peer_missing",
+        "text": "Same-generation named-industry excess return is not available."
+      },
+      {
+        "lane": "valuation",
+        "kind": "missing",
+        "id": "valuation_incomplete",
+        "text": "Relative valuation references are incomplete. This does not withhold independent market observations."
+      },
+      {
+        "lane": "business",
+        "kind": "missing",
+        "id": "business_incomplete",
+        "text": "Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics."
+      }
+    ],
+    "questions": [
+      "How does the verified completed price compare with your independent valuation?",
+      "Is the price path stabilizing, and is relative performance supportive?",
+      "What risk remains even if the business thesis is unchanged?"
+    ],
+    "note": "Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction."
+  },
+  "briefs": {
+    "entry": {
+      "context": "entry",
+      "label": "Initial entry review",
+      "evidence_id": "b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617",
+      "evidence_order": [
+        "dislocation",
+        "repair",
+        "risk",
+        "relative",
+        "valuation",
+        "business",
+        "change"
+      ],
+      "observations": [
+        {
+          "lane": "dislocation",
+          "kind": "observed",
+          "id": "depth",
+          "text": "Deep pullback from a completed 126-close peak."
+        },
+        {
+          "lane": "repair",
+          "kind": "supporting_observation",
+          "id": "repair_observation",
+          "text": "Recent price path shows stabilization or repair evidence; no forecast is implied."
+        },
+        {
+          "lane": "risk",
+          "kind": "missing",
+          "id": "risk_missing",
+          "text": "Comparable observed risk grade unavailable."
+        },
+        {
+          "lane": "relative",
+          "kind": "missing",
+          "id": "peer_missing",
+          "text": "Same-generation named-industry excess return is not available."
+        },
+        {
+          "lane": "valuation",
+          "kind": "missing",
+          "id": "valuation_incomplete",
+          "text": "Relative valuation references are incomplete. This does not withhold independent market observations."
+        },
+        {
+          "lane": "business",
+          "kind": "missing",
+          "id": "business_incomplete",
+          "text": "Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics."
+        }
+      ],
+      "questions": [
+        "How does the verified completed price compare with your independent valuation?",
+        "Is the price path stabilizing, and is relative performance supportive?",
+        "What risk remains even if the business thesis is unchanged?"
+      ],
+      "note": "Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction."
+    },
+    "downside": {
+      "context": "downside",
+      "label": "Downside review",
+      "evidence_id": "b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617",
+      "evidence_order": [
+        "change",
+        "risk",
+        "repair",
+        "relative",
+        "business",
+        "dislocation",
+        "valuation"
+      ],
+      "observations": [
+        {
+          "lane": "risk",
+          "kind": "missing",
+          "id": "risk_missing",
+          "text": "Comparable observed risk grade unavailable."
+        },
+        {
+          "lane": "repair",
+          "kind": "supporting_observation",
+          "id": "repair_observation",
+          "text": "Recent price path shows stabilization or repair evidence; no forecast is implied."
+        },
+        {
+          "lane": "relative",
+          "kind": "missing",
+          "id": "peer_missing",
+          "text": "Same-generation named-industry excess return is not available."
+        },
+        {
+          "lane": "business",
+          "kind": "missing",
+          "id": "business_incomplete",
+          "text": "Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics."
+        },
+        {
+          "lane": "dislocation",
+          "kind": "observed",
+          "id": "depth",
+          "text": "Deep pullback from a completed 126-close peak."
+        },
+        {
+          "lane": "valuation",
+          "kind": "missing",
+          "id": "valuation_incomplete",
+          "text": "Relative valuation references are incomplete. This does not withhold independent market observations."
+        }
+      ],
+      "questions": [
+        "Has the observable price and risk path deteriorated compared with a completed earlier session?",
+        "Is weakness company-specific relative to its reference group, or shared by peers?",
+        "Has newly disclosed business evidence changed the original thesis?"
+      ],
+      "note": "Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction."
+    },
+    "upside": {
+      "context": "upside",
+      "label": "Upside review",
+      "evidence_id": "b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617",
+      "evidence_order": [
+        "valuation",
+        "change",
+        "repair",
+        "relative",
+        "risk",
+        "business",
+        "dislocation"
+      ],
+      "observations": [
+        {
+          "lane": "valuation",
+          "kind": "missing",
+          "id": "valuation_incomplete",
+          "text": "Relative valuation references are incomplete. This does not withhold independent market observations."
+        },
+        {
+          "lane": "repair",
+          "kind": "supporting_observation",
+          "id": "repair_observation",
+          "text": "Recent price path shows stabilization or repair evidence; no forecast is implied."
+        },
+        {
+          "lane": "relative",
+          "kind": "missing",
+          "id": "peer_missing",
+          "text": "Same-generation named-industry excess return is not available."
+        },
+        {
+          "lane": "risk",
+          "kind": "missing",
+          "id": "risk_missing",
+          "text": "Comparable observed risk grade unavailable."
+        },
+        {
+          "lane": "business",
+          "kind": "missing",
+          "id": "business_incomplete",
+          "text": "Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics."
+        },
+        {
+          "lane": "dislocation",
+          "kind": "observed",
+          "id": "depth",
+          "text": "Deep pullback from a completed 126-close peak."
+        }
+      ],
+      "questions": [
+        "Is the rising price consistent with the independently reviewed valuation range?",
+        "Is the observed rally absolute and relative, or is it lagging its reference?",
+        "Has the downside / valuation evidence changed, irrespective of any personal gain?"
+      ],
+      "note": "Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction."
+    }
+  },
+  "factor_registry": {
+    "version": "second-gate-factor-registry-v1",
+    "factors": [
+      {
+        "id": "depth126",
+        "role": "dislocation",
+        "unit": "fraction",
+        "definition": "1 - current adjusted close / highest of last 126 closes",
+        "ranking_role": "security"
+      },
+      {
+        "id": "rsi14",
+        "role": "dislocation",
+        "unit": "points",
+        "definition": "Seeded Wilder RSI14 on bounded verified history",
+        "ranking_role": "security"
+      },
+      {
+        "id": "return5",
+        "role": "repair",
+        "unit": "fraction",
+        "definition": "5 completed-session intervals",
+        "ranking_role": "security"
+      },
+      {
+        "id": "return20",
+        "role": "repair",
+        "unit": "fraction",
+        "definition": "20 complete closes (19 intervals)",
+        "ranking_role": "security"
+      },
+      {
+        "id": "spy_excess20",
+        "role": "relative",
+        "unit": "fraction",
+        "definition": "return20 minus same-window SPY return",
+        "ranking_role": "same-date duplicate of return20 rank"
+      },
+      {
+        "id": "industry_excess20",
+        "role": "relative",
+        "unit": "fraction",
+        "definition": "Return above named industry proxy",
+        "ranking_role": "security; separate diagnostic"
+      },
+      {
+        "id": "residual_repair",
+        "role": "relative",
+        "unit": "fraction",
+        "definition": "Market + industry residual with prior fit",
+        "ranking_role": "security; experimental explanatory"
+      },
+      {
+        "id": "volume_ratio",
+        "role": "participation",
+        "unit": "multiple",
+        "definition": "Current divided by previous 20-session average native volume",
+        "ranking_role": "diagnostic"
+      },
+      {
+        "id": "basket_breadth",
+        "role": "participation",
+        "unit": "fraction",
+        "definition": "Positive return among matched named peers",
+        "ranking_role": "diagnostic"
+      },
+      {
+        "id": "vol20",
+        "role": "risk",
+        "unit": "annualized fraction",
+        "definition": "Sample standard deviation over 20 daily simple returns",
+        "ranking_role": "risk only"
+      },
+      {
+        "id": "vol63",
+        "role": "risk",
+        "unit": "annualized fraction",
+        "definition": "Sample standard deviation over 63 daily simple returns",
+        "ranking_role": "risk only"
+      },
+      {
+        "id": "vol126",
+        "role": "risk",
+        "unit": "annualized fraction",
+        "definition": "Sample standard deviation over 126 daily simple returns",
+        "ranking_role": "risk only"
+      },
+      {
+        "id": "beta126",
+        "role": "risk",
+        "unit": "ratio",
+        "definition": "Covariance with matched SPY divided by SPY variance",
+        "ranking_role": "risk only"
+      },
+      {
+        "id": "downside20",
+        "role": "risk",
+        "unit": "annualized fraction",
+        "definition": "RMS of negative part of 19 returns from 20 closes",
+        "ranking_role": "risk only"
+      },
+      {
+        "id": "drawdown20",
+        "role": "risk",
+        "unit": "fraction",
+        "definition": "Worst peak-to-trough during 20 closes",
+        "ranking_role": "risk only"
+      },
+      {
+        "id": "market_regime",
+        "role": "environment",
+        "unit": "context",
+        "definition": "Same-date market-level observation",
+        "ranking_role": "not a cross-sectional selection vote"
+      },
+      {
+        "id": "health8",
+        "role": "business",
+        "unit": "rubric",
+        "definition": "Independent annual 8-check rubric",
+        "ranking_role": "not a market timing weight"
+      },
+      {
+        "id": "filed_ttm",
+        "role": "business",
+        "unit": "native amount / fraction",
+        "definition": "Content filed before session; exact quarterly bridge",
+        "ranking_role": "experimental facts, not score"
+      },
+      {
+        "id": "valuation_references",
+        "role": "valuation",
+        "unit": "multiple / fraction",
+        "definition": "Peer and self-history P/E, no implied intrinsic value",
+        "ranking_role": "independent evidence"
+      }
+    ],
+    "exact_rank_dependency": {
+      "input": "spy_excess20",
+      "same_rank_as": "return20",
+      "scope": "one eligible cross-section on one date with common SPY reference",
+      "treatment": "Display both when evaluating one security. No independent extra rank vote; original frozen Phase I model remains unchanged."
+    },
+    "legacy_rank_weights_changed": false,
+    "timing_score": null
+  },
+  "passport": {
+    "version": "moonlit-evidence-passport-v1",
+    "manifest": {
+      "version": "moonlit-evidence-passport-v1",
+      "data_mode": "synthetic_demo",
+      "ticker": "DEMO-A",
+      "market_as_of": "2026-12-24",
+      "research_generation": "2026-12-25T01:00:00+00:00",
+      "canonicalization": "Python json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False); UTF-8 SHA-256",
+      "integrity_scope": "Unsigned internal consistency only. No provider authenticity, currentness, data license, or predictive validity is certified.",
+      "replay_scope": "Raw provider bars and filings are not redistributed. The source receipts and frozen code identify methods; numerical replay requires lawful input data.",
+      "engine": {
+        "source_sha256": {
+          "src/second_gate.py": "01084b2816f2c2bf93bc10c5f3f77d3026b2043738d39045cc2b964685aece01",
+          "src/second_gate_market.py": "7af2a87250b12240c437fbf60910ef4aa2249f99f808f3a1260fdd4cf7a18024",
+          "src/second_gate_factors.py": "9e686c6619b6acf99bdec5489317f15129df774ea0973a5c231135ee016eebfc",
+          "src/second_gate_risk_context.json": "f5b4c5a77a3f6519526f072881a40b098bae0fb365866cb5011731ddb712ac42",
+          "src/entry_context.py": "e2678ef96b738b15e40b3695aea7121bbbd745fd2e2784023f7ded8ea0b294a4",
+          "src/research_ratings.py": "f45b357eb62ec034ccd68864a382bcc8d2f660455fad39a30963cfd99033e55e",
+          "src/financial_health.py": "24f3b91b0e04749cac8a31272dad1813f77aeb4e136f08d13644c89ed92145d1",
+          "src/filed_quarterly.py": "20384d0fa5ae2cb51c7e34e7b174188a1283f33c2456604f4c1aedf2374ea613",
+          "src/moonly_engine.py": "c7656b3f3bd4f4a44422bc3ba3b50a8851bbcfc25e0385ed2b33dbdeb6f01292",
+          "src/valuation_history.py": "31bf7f75403e12e78b16cb3b9099f6e2f0406aa20ea945a2910c3086ddcfaa01",
+          "src/valuation_reference.py": "a64975c2268ed7fbb282153110110f2431661395daf5461706c7c0f474f587ca",
+          "src/market_hours.py": "144d2f798ad342a8f62b30a1e79bb3420761add49fd2d9703dd4dc1d3af19ea4",
+          "src/business_model.py": "e2ce9ec12fa36aa15abb0dedb717a8a1b063dc8f6b054bfe78cdbc3a0ef28a65",
+          "src/gfs_interim.py": "22d54a3d4723143095624074422309b641649eaea559ed04251a3dc09d2dd356",
+          "src/issuer_release.py": "735a0bd30b2fe58f5f8b1bdf3d6de51f4ea2bddf924ba0e22b6d5fbccf281fb7",
+          "src/risk_intelligence.py": "8745f522bfde9c22a9faa2caf48ac213b234f6ee8c1b701650511778e535e649",
+          "src/recovery_analog.py": "04e5f3fcab61374bf4a64fc86ab2a428c21f9319242cf830d6c0977afc6c6273",
+          "src/recovery_analog_audit.json": "916e2920688cd1715201188af68e65c78f6f45fdd880e0d1eaf24c0742b3a56c",
+          "src/risk_intelligence_context.json": "ed6d28532b3021eb9627ae67e88573b023a088eecfa20eee97686d22a266c5bd",
+          "src/moonlit_filing_facts.py": "94095f38aaffaa3bfd9aff4eabc64d3f085c77a0b3505c105a11aecac506844d",
+          "src/completed_bar_cache.py": "0726f31a2113267a7f566e70f8c687112df88949bcb9e01f2015deb3dd291910",
+          "src/data_spine.py": "77f304194c37f0cac87b7334ea32b7b0bc8ec0c0cf53e6ac264f379d1e87483c",
+          "src/data_provider.py": "c551dfe5866bc89aa5f6594c4f2f9d42749981b28674b2c0eafa18d49095e778",
+          "src/price_history.py": "8e021415234f6f110ba09e8aadf67584cade7b4cd41def04326627bcaf0f8661",
+          "src/yahoo_transport.py": "d901c3e4fd37fe6b7aa131f36a4e1f28f7e4c752241b37ec19a15b36d6cf9ba1",
+          "src/model_identity.py": "9cf8ae2b505185db664ef5a0e4b849a6906807fcaa1366f41eb41052d8965c3a",
+          "server/business_model_service.py": "48cb01f3eea9f6c26b84216a2bf86119b6f7a434db56af27fc2ae2e98502feb5",
+          "server/moonlit_sec_service.py": "5fcf7015215ad2eb3bddd29c79e0748488e66d5a20b364e4c21950f726d76111",
+          "server/research_service.py": "97cb6d8100c92c6cb7b841f0ba17fe51aa626fd79dedd64637f0839458a537fe",
+          "server/serialization.py": "70f844a44848500eb64c821a9237d6cf57a88994ce171d23c774252ab812a0d2",
+          "server/second_gate_service.py": "a5fbda18b3dfe518aeebf417bd5145fa04f6cc9ebaff448951e53d57bdd44727",
+          "server/moonly_service.py": "937d4fcb598d1f9bf336a6fe76fab9509f9568c868435fa62ccd88c1d38b0b64",
+          "server/valuation_service.py": "273e9a3a75bd94e6c809d6a0d24f2fe7c4ccd4bd3bd0cc672d3ee3c5a6bdba08",
+          "server/evidence_passport.py": "b4fa3b73e47c60ab19bb4df3447caf84ff6d0725c89298e78c89b6bc1c4587fe",
+          "server/alsa_main.py": "9b194b2dbee9d943cadfaf839dc9415970efae85de016dc4ca282b4ba5a0d16c",
+          "server/alsa_refresh.py": "9654a39670ec91c4565c7139aa64cede5f4113548fee5421b6658e157c724af0",
+          "server/local_policy.py": "698e3e137ab2fda24efaf7829b5d1d84a3bcf91d139ba17c68f3e3cba11a3050",
+          "server/agent_api.py": "04f649c80c96cf557bbfcb9c2d7e6d1bb6d3080e1356f2984e61e1f15a2b67d0",
+          "moonlit_sdk/passport.py": "5a80ec92a8eac21fc67834c936b3b58b746d306dee34f8a568de80ecd3b71b43",
+          "moonlit_sdk/engine_sources.py": "e9cf525128328b03a243106e53f26b21f06b9f63d451c325707977d0ef45a6a9"
+        },
+        "missing_identity_files": [],
+        "dependency_versions": {
+          "numpy": "2.0.2",
+          "pandas": "2.3.3",
+          "exchange-calendars": "4.11.3",
+          "yfinance": "1.2.0",
+          "fastapi": "0.141.1"
+        },
+        "note": "Selected calculation and provider source file digests at process initialization; not exhaustive, signed or a Git revision."
+      },
+      "digests": {
+        "evidence": "b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617",
+        "core": "4f3e7db37c104689731e3c08a1b99cbd9e726778ec9bd4b005d90d5d7500cca3",
+        "briefs": "90b152017015ddb9bb108453dfb58998aeadda302705234189e1ab3f2cb25031",
+        "factor_registry": "787033abe24e0517eaec8a33a13b64f9a69b4e6f94d6370578151c8d13bb6f18"
+      }
+    },
+    "manifest_sha256": "7d4d84880c9066d6b1a92af4eb37000525c16e90fb96cfe02fb52ac82b7e2940",
+    "canonical": {
+      "evidence": "{\"business\":{\"checks\":[],\"checks_available\":2,\"checks_total\":8,\"coverage\":null,\"currency\":\"USD\",\"filing_date_verified\":false,\"flags\":[],\"label\":\"Fictional partial evidence\",\"note\":\"Annual evidence is independent from valuation/timing; no assumption that the latest business facts remained unchanged.\",\"period\":\"2025-12-31\",\"period_kind\":\"reported annual fiscal period, not filing date\",\"reason\":\"Illustrative only; actual company financials not supplied.\",\"scope\":\"operating_company\",\"status\":\"limited\",\"version\":null},\"changes\":{\"comparisons\":{\"1\":{\"as_of\":\"2026-12-23\",\"depth126_delta\":-0.0074142943922737015,\"downside20_delta\":-0.008633679854398169,\"drawdown20_delta\":-0.011639549436795904,\"grade_current\":null,\"grade_previous\":\"R2\",\"lifecycle_current\":\"confirmed_observation\",\"lifecycle_previous\":\"confirmed_observation\",\"return20_delta\":0.022904970498837773,\"return5_delta\":-0.0005016834266091674,\"rsi14_delta\":3.185515976928876,\"spy_excess20_delta\":0.023110422097496253,\"status\":\"recomputed_same_history\",\"vol63_delta\":0.002434218763125051},\"5\":{\"as_of\":\"2026-12-17\",\"depth126_delta\":-0.03707147196136806,\"downside20_delta\":-0.036849101189700806,\"drawdown20_delta\":-0.05540425531914894,\"grade_current\":null,\"grade_previous\":\"R3\",\"lifecycle_current\":\"confirmed_observation\",\"lifecycle_previous\":\"early_repair\",\"return20_delta\":0.10902765957446814,\"return5_delta\":-0.0026136654043631413,\"rsi14_delta\":18.337077586332605,\"spy_excess20_delta\":0.10933885747154015,\"status\":\"recomputed_same_history\",\"vol63_delta\":0.013231105946077903}},\"note\":\"Earlier completed-day metrics recomputed from the same retrieved history and method; not a previous saved decision or a point-in-time vendor vintage.\",\"status\":\"observed\"},\"core_evidence_id\":\"4f3e7db37c104689731e3c08a1b99cbd9e726778ec9bd4b005d90d5d7500cca3\",\"currency\":\"USD\",\"detail_requested\":false,\"expected_session\":\"2026-12-24\",\"factor_registry_version\":\"second-gate-factor-registry-v1\",\"forecast_status\":\"not_established\",\"historical_risk\":{\"reason\":\"Current grade is absent or not compatible with frozen v1 grade assignment; historical reference withheld.\",\"status\":\"unavailable\"},\"instrument_scope\":\"full_equity\",\"market\":{\"as_of\":\"2026-12-24\",\"basis\":\"provider-adjusted completed closes on XNYS; native OHLCV for liquidity\",\"comparison_note\":\"Earlier completed-day metrics recomputed from the same retrieved history and method; not a previous saved decision or a point-in-time vendor vintage.\",\"current\":{\"as_of\":\"2026-12-24\",\"depth126\":0.21902765734717988,\"lifecycle\":{\"age_sessions\":34.0,\"episode_ended\":false,\"episode_start\":\"2026-11-05\",\"fixed_depth\":0.21902765734717988,\"known_trough_date\":\"2026-12-07\",\"note\":\"Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.\",\"peak_age\":59.0,\"peak_date\":\"2026-10-01\",\"reason\":\"\",\"rebound\":0.12857142857142878,\"state\":\"confirmed_observation\",\"status\":\"observed\",\"timing_state\":\"confirmed_observation\",\"trough_age\":13.0,\"version\":\"phase2-recovery-2026-12-25-v1-descriptive\"},\"quadrant\":\"A\",\"return20\":0.04212765957446818,\"return5\":0.04983388704318936,\"risk\":{\"beta126\":0.601391001704042,\"beta_basis\":\"126 matched stock and SPY simple-return intervals.\",\"downside20\":0.11772523954070918,\"drawdown20\":0.07659574468085106,\"grade\":null,\"grade_basis\":\"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.\",\"grade_reconciliation\":\"Grade withheld: independent incumbent and versioned raw rubric do not reconcile.\",\"grade_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"historical_grade_compatible\":false,\"legacy_grade\":\"R2\",\"legacy_grade_version\":\"second-gate-observed-risk-v1\",\"status\":\"observed\",\"vol126\":0.10051531959860364,\"vol20\":0.1781328708491333,\"vol63\":0.13384410394012577,\"volatility_basis\":\"Annualized sample standard deviation of 20, 63 or 126 simple return intervals.\"},\"rsi14\":56.9785116568748,\"rsi20_min\":0.29016613558451354,\"spy_excess20\":0.0258229804881962},\"expected_session\":\"2026-12-24\",\"historical_risk_version\":\"second-gate-observed-risk-v1\",\"history_sessions\":749,\"history_start\":\"2024-01-02\",\"prior\":{\"1\":{\"as_of\":\"2026-12-23\",\"depth126\":0.22644195173945358,\"lifecycle\":{\"age_sessions\":33.0,\"episode_ended\":false,\"episode_start\":\"2026-11-05\",\"fixed_depth\":0.22644195173945358,\"known_trough_date\":\"2026-12-07\",\"note\":\"Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.\",\"peak_age\":58.0,\"peak_date\":\"2026-10-01\",\"reason\":\"\",\"rebound\":0.11785714285714288,\"state\":\"confirmed_observation\",\"status\":\"observed\",\"timing_state\":\"confirmed_observation\",\"trough_age\":12.0,\"version\":\"phase2-recovery-2026-12-25-v1-descriptive\"},\"quadrant\":\"A\",\"return20\":0.019222689075630406,\"return5\":0.05033557046979853,\"risk\":{\"beta126\":0.46196199105825614,\"beta_basis\":\"126 matched stock and SPY simple-return intervals.\",\"downside20\":0.12635891939510735,\"drawdown20\":0.08823529411764697,\"grade\":\"R2\",\"grade_basis\":\"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.\",\"grade_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"historical_grade_compatible\":true,\"legacy_grade\":\"R2\",\"legacy_grade_version\":\"second-gate-observed-risk-v1\",\"status\":\"observed\",\"vol126\":0.09920851741688883,\"vol20\":0.18198067332327897,\"vol63\":0.13140988517700072,\"volatility_basis\":\"Annualized sample standard deviation of 20, 63 or 126 simple return intervals.\"},\"rsi14\":53.792995679945925,\"rsi20_min\":0.29016616927046357,\"spy_excess20\":0.0027125583906999484},\"5\":{\"as_of\":\"2026-12-17\",\"depth126\":0.25609912930854795,\"lifecycle\":{\"age_sessions\":29.0,\"episode_ended\":false,\"episode_start\":\"2026-11-05\",\"fixed_depth\":0.25609912930854795,\"known_trough_date\":\"2026-12-07\",\"note\":\"Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.\",\"peak_age\":54.0,\"peak_date\":\"2026-10-01\",\"reason\":\"\",\"rebound\":0.07500000000000018,\"state\":\"early_repair\",\"status\":\"observed\",\"timing_state\":\"early_repair\",\"trough_age\":8.0,\"version\":\"phase2-recovery-2026-12-25-v1-descriptive\"},\"quadrant\":\"D\",\"return20\":-0.06689999999999996,\"return5\":0.0524475524475525,\"risk\":{\"beta126\":-0.31426379609896316,\"beta_basis\":\"126 matched stock and SPY simple-return intervals.\",\"downside20\":0.15457434073041,\"drawdown20\":0.132,\"grade\":\"R3\",\"grade_basis\":\"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.\",\"grade_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"historical_grade_compatible\":true,\"legacy_grade\":\"R3\",\"legacy_grade_version\":\"second-gate-observed-risk-v1\",\"status\":\"observed\",\"vol126\":0.09337911015854596,\"vol20\":0.17762501343574774,\"vol63\":0.12061299799404787,\"volatility_basis\":\"Annualized sample standard deviation of 20, 63 or 126 simple return intervals.\"},\"rsi14\":38.641434070542196,\"rsi20_min\":0.2901663112316868,\"spy_excess20\":-0.08351587698334395}},\"reason\":\"\",\"risk_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"status\":\"observed\",\"version\":\"second-gate-market-v2-completed-prefix\"},\"market_as_of\":\"2026-12-24\",\"market_status\":\"current\",\"observations\":[{\"id\":\"depth\",\"kind\":\"observed\",\"lane\":\"dislocation\",\"text\":\"Deep pullback from a completed 126-close peak.\"},{\"id\":\"repair_observation\",\"kind\":\"supporting_observation\",\"lane\":\"repair\",\"text\":\"Recent price path shows stabilization or repair evidence; no forecast is implied.\"},{\"id\":\"peer_missing\",\"kind\":\"missing\",\"lane\":\"relative\",\"text\":\"Same-generation named-industry excess return is not available.\"},{\"id\":\"risk_missing\",\"kind\":\"missing\",\"lane\":\"risk\",\"text\":\"Comparable observed risk grade unavailable.\"},{\"id\":\"valuation_incomplete\",\"kind\":\"missing\",\"lane\":\"valuation\",\"text\":\"Relative valuation references are incomplete. This does not withhold independent market observations.\"},{\"id\":\"business_incomplete\",\"kind\":\"missing\",\"lane\":\"business\",\"text\":\"Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics.\"}],\"relative\":{\"earnings\":null,\"market\":null,\"reason\":\"No matching generation and completed session of industry evidence.\",\"status\":\"unavailable\"},\"research_generation\":\"2026-12-25T01:00:00+00:00\",\"risk_intelligence\":{\"as_of\":\"2026-12-24\",\"calibration\":[],\"comparison\":[],\"current\":{\"beta126\":0.601391001704042,\"downside20\":0.11772523954070918,\"drawdown20\":0.07659574468085106,\"grade\":null,\"vol126\":0.10051531959860364,\"vol20\":0.1781328708491333,\"vol63\":0.13384410394012577,\"volatility_basis\":\"Annualized sample standard deviation of trailing simple daily returns; not a forecast.\"},\"forecast_status\":\"not_established\",\"historical_grade\":[],\"model_deployed\":false,\"reason\":\"Observed grade and incumbent rubric do not reconcile; historical grade reference withheld.\",\"status\":\"unavailable\",\"version\":\"risk-intelligence-v1\"},\"scope_note\":\"Security-level description only. No position, order, profit or portfolio input; no trade recommendation.\",\"source_receipts\":[{\"basis\":\"illustrative numbers; not market data\",\"currency\":null,\"name\":\"Fictional bars\",\"note\":null,\"observation\":\"2026-12-24\",\"observations\":null,\"provider\":\"synthetic demo generator\",\"retrieved_at\":\"2026-12-25T01:00:00+00:00\",\"status\":\"synthetic\"}],\"ticker\":\"DEMO-A\",\"valuation\":{\"forward_eps\":4.755047789207441,\"forward_pe\":19.0,\"note\":\"Provider per-share multiples, not intrinsic value. No historical estimate revision inferred.\",\"quote_session\":\"2026-12-24\",\"reason\":null,\"references\":{},\"retrieved_at\":\"2026-12-25T01:00:00+00:00\",\"status\":\"available\",\"trailing_eps\":3.7644128331225573,\"trailing_pe\":24.0},\"version\":\"second-gate-evidence-v3\"}",
+      "core": "{\"business\":{\"checks\":[],\"checks_available\":2,\"checks_total\":8,\"coverage\":null,\"currency\":\"USD\",\"filing_date_verified\":false,\"flags\":[],\"label\":\"Fictional partial evidence\",\"note\":\"Annual evidence is independent from valuation/timing; no assumption that the latest business facts remained unchanged.\",\"period\":\"2025-12-31\",\"period_kind\":\"reported annual fiscal period, not filing date\",\"reason\":\"Illustrative only; actual company financials not supplied.\",\"scope\":\"operating_company\",\"status\":\"limited\",\"version\":null},\"changes\":{\"comparisons\":{\"1\":{\"as_of\":\"2026-12-23\",\"depth126_delta\":-0.0074142943922737015,\"downside20_delta\":-0.008633679854398169,\"drawdown20_delta\":-0.011639549436795904,\"grade_current\":null,\"grade_previous\":\"R2\",\"lifecycle_current\":\"confirmed_observation\",\"lifecycle_previous\":\"confirmed_observation\",\"return20_delta\":0.022904970498837773,\"return5_delta\":-0.0005016834266091674,\"rsi14_delta\":3.185515976928876,\"spy_excess20_delta\":0.023110422097496253,\"status\":\"recomputed_same_history\",\"vol63_delta\":0.002434218763125051},\"5\":{\"as_of\":\"2026-12-17\",\"depth126_delta\":-0.03707147196136806,\"downside20_delta\":-0.036849101189700806,\"drawdown20_delta\":-0.05540425531914894,\"grade_current\":null,\"grade_previous\":\"R3\",\"lifecycle_current\":\"confirmed_observation\",\"lifecycle_previous\":\"early_repair\",\"return20_delta\":0.10902765957446814,\"return5_delta\":-0.0026136654043631413,\"rsi14_delta\":18.337077586332605,\"spy_excess20_delta\":0.10933885747154015,\"status\":\"recomputed_same_history\",\"vol63_delta\":0.013231105946077903}},\"note\":\"Earlier completed-day metrics recomputed from the same retrieved history and method; not a previous saved decision or a point-in-time vendor vintage.\",\"status\":\"observed\"},\"currency\":\"USD\",\"expected_session\":\"2026-12-24\",\"factor_registry_version\":\"second-gate-factor-registry-v1\",\"forecast_status\":\"not_established\",\"historical_risk\":{\"reason\":\"Current grade is absent or not compatible with frozen v1 grade assignment; historical reference withheld.\",\"status\":\"unavailable\"},\"instrument_scope\":\"full_equity\",\"market\":{\"as_of\":\"2026-12-24\",\"basis\":\"provider-adjusted completed closes on XNYS; native OHLCV for liquidity\",\"comparison_note\":\"Earlier completed-day metrics recomputed from the same retrieved history and method; not a previous saved decision or a point-in-time vendor vintage.\",\"current\":{\"as_of\":\"2026-12-24\",\"depth126\":0.21902765734717988,\"lifecycle\":{\"age_sessions\":34.0,\"episode_ended\":false,\"episode_start\":\"2026-11-05\",\"fixed_depth\":0.21902765734717988,\"known_trough_date\":\"2026-12-07\",\"note\":\"Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.\",\"peak_age\":59.0,\"peak_date\":\"2026-10-01\",\"reason\":\"\",\"rebound\":0.12857142857142878,\"state\":\"confirmed_observation\",\"status\":\"observed\",\"timing_state\":\"confirmed_observation\",\"trough_age\":13.0,\"version\":\"phase2-recovery-2026-12-25-v1-descriptive\"},\"quadrant\":\"A\",\"return20\":0.04212765957446818,\"return5\":0.04983388704318936,\"risk\":{\"beta126\":0.601391001704042,\"beta_basis\":\"126 matched stock and SPY simple-return intervals.\",\"downside20\":0.11772523954070918,\"drawdown20\":0.07659574468085106,\"grade\":null,\"grade_basis\":\"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.\",\"grade_reconciliation\":\"Grade withheld: independent incumbent and versioned raw rubric do not reconcile.\",\"grade_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"historical_grade_compatible\":false,\"legacy_grade\":\"R2\",\"legacy_grade_version\":\"second-gate-observed-risk-v1\",\"status\":\"observed\",\"vol126\":0.10051531959860364,\"vol20\":0.1781328708491333,\"vol63\":0.13384410394012577,\"volatility_basis\":\"Annualized sample standard deviation of 20, 63 or 126 simple return intervals.\"},\"rsi14\":56.9785116568748,\"rsi20_min\":0.29016613558451354,\"spy_excess20\":0.0258229804881962},\"expected_session\":\"2026-12-24\",\"historical_risk_version\":\"second-gate-observed-risk-v1\",\"history_sessions\":749,\"history_start\":\"2024-01-02\",\"prior\":{\"1\":{\"as_of\":\"2026-12-23\",\"depth126\":0.22644195173945358,\"lifecycle\":{\"age_sessions\":33.0,\"episode_ended\":false,\"episode_start\":\"2026-11-05\",\"fixed_depth\":0.22644195173945358,\"known_trough_date\":\"2026-12-07\",\"note\":\"Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.\",\"peak_age\":58.0,\"peak_date\":\"2026-10-01\",\"reason\":\"\",\"rebound\":0.11785714285714288,\"state\":\"confirmed_observation\",\"status\":\"observed\",\"timing_state\":\"confirmed_observation\",\"trough_age\":12.0,\"version\":\"phase2-recovery-2026-12-25-v1-descriptive\"},\"quadrant\":\"A\",\"return20\":0.019222689075630406,\"return5\":0.05033557046979853,\"risk\":{\"beta126\":0.46196199105825614,\"beta_basis\":\"126 matched stock and SPY simple-return intervals.\",\"downside20\":0.12635891939510735,\"drawdown20\":0.08823529411764697,\"grade\":\"R2\",\"grade_basis\":\"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.\",\"grade_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"historical_grade_compatible\":true,\"legacy_grade\":\"R2\",\"legacy_grade_version\":\"second-gate-observed-risk-v1\",\"status\":\"observed\",\"vol126\":0.09920851741688883,\"vol20\":0.18198067332327897,\"vol63\":0.13140988517700072,\"volatility_basis\":\"Annualized sample standard deviation of 20, 63 or 126 simple return intervals.\"},\"rsi14\":53.792995679945925,\"rsi20_min\":0.29016616927046357,\"spy_excess20\":0.0027125583906999484},\"5\":{\"as_of\":\"2026-12-17\",\"depth126\":0.25609912930854795,\"lifecycle\":{\"age_sessions\":29.0,\"episode_ended\":false,\"episode_start\":\"2026-11-05\",\"fixed_depth\":0.25609912930854795,\"known_trough_date\":\"2026-12-07\",\"note\":\"Descriptive causal replay of a frozen historical taxonomy; no buy signal or future probability.\",\"peak_age\":54.0,\"peak_date\":\"2026-10-01\",\"reason\":\"\",\"rebound\":0.07500000000000018,\"state\":\"early_repair\",\"status\":\"observed\",\"timing_state\":\"early_repair\",\"trough_age\":8.0,\"version\":\"phase2-recovery-2026-12-25-v1-descriptive\"},\"quadrant\":\"D\",\"return20\":-0.06689999999999996,\"return5\":0.0524475524475525,\"risk\":{\"beta126\":-0.31426379609896316,\"beta_basis\":\"126 matched stock and SPY simple-return intervals.\",\"downside20\":0.15457434073041,\"drawdown20\":0.132,\"grade\":\"R3\",\"grade_basis\":\"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.\",\"grade_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"historical_grade_compatible\":true,\"legacy_grade\":\"R3\",\"legacy_grade_version\":\"second-gate-observed-risk-v1\",\"status\":\"observed\",\"vol126\":0.09337911015854596,\"vol20\":0.17762501343574774,\"vol63\":0.12061299799404787,\"volatility_basis\":\"Annualized sample standard deviation of 20, 63 or 126 simple return intervals.\"},\"rsi14\":38.641434070542196,\"rsi20_min\":0.2901663112316868,\"spy_excess20\":-0.08351587698334395}},\"reason\":\"\",\"risk_version\":\"second-gate-observed-risk-v2-inclusive-boundary\",\"status\":\"observed\",\"version\":\"second-gate-market-v2-completed-prefix\"},\"market_as_of\":\"2026-12-24\",\"market_status\":\"current\",\"relative\":{\"earnings\":null,\"market\":null,\"reason\":\"No matching generation and completed session of industry evidence.\",\"status\":\"unavailable\"},\"research_generation\":\"2026-12-25T01:00:00+00:00\",\"risk_intelligence\":{\"as_of\":\"2026-12-24\",\"calibration\":[],\"comparison\":[],\"current\":{\"beta126\":0.601391001704042,\"downside20\":0.11772523954070918,\"drawdown20\":0.07659574468085106,\"grade\":null,\"vol126\":0.10051531959860364,\"vol20\":0.1781328708491333,\"vol63\":0.13384410394012577,\"volatility_basis\":\"Annualized sample standard deviation of trailing simple daily returns; not a forecast.\"},\"forecast_status\":\"not_established\",\"historical_grade\":[],\"model_deployed\":false,\"reason\":\"Observed grade and incumbent rubric do not reconcile; historical grade reference withheld.\",\"status\":\"unavailable\",\"version\":\"risk-intelligence-v1\"},\"scope_note\":\"Security-level description only. No position, order, profit or portfolio input; no trade recommendation.\",\"source_receipts\":[{\"basis\":\"illustrative numbers; not market data\",\"currency\":null,\"name\":\"Fictional bars\",\"note\":null,\"observation\":\"2026-12-24\",\"observations\":null,\"provider\":\"synthetic demo generator\",\"retrieved_at\":\"2026-12-25T01:00:00+00:00\",\"status\":\"synthetic\"}],\"ticker\":\"DEMO-A\",\"valuation\":{\"forward_eps\":4.755047789207441,\"forward_pe\":19.0,\"note\":\"Provider per-share multiples, not intrinsic value. No historical estimate revision inferred.\",\"quote_session\":\"2026-12-24\",\"reason\":null,\"references\":{},\"retrieved_at\":\"2026-12-25T01:00:00+00:00\",\"status\":\"available\",\"trailing_eps\":3.7644128331225573,\"trailing_pe\":24.0},\"version\":\"second-gate-evidence-v3\"}",
+      "briefs": "{\"downside\":{\"context\":\"downside\",\"evidence_id\":\"b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617\",\"evidence_order\":[\"change\",\"risk\",\"repair\",\"relative\",\"business\",\"dislocation\",\"valuation\"],\"label\":\"Downside review\",\"note\":\"Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction.\",\"observations\":[{\"id\":\"risk_missing\",\"kind\":\"missing\",\"lane\":\"risk\",\"text\":\"Comparable observed risk grade unavailable.\"},{\"id\":\"repair_observation\",\"kind\":\"supporting_observation\",\"lane\":\"repair\",\"text\":\"Recent price path shows stabilization or repair evidence; no forecast is implied.\"},{\"id\":\"peer_missing\",\"kind\":\"missing\",\"lane\":\"relative\",\"text\":\"Same-generation named-industry excess return is not available.\"},{\"id\":\"business_incomplete\",\"kind\":\"missing\",\"lane\":\"business\",\"text\":\"Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics.\"},{\"id\":\"depth\",\"kind\":\"observed\",\"lane\":\"dislocation\",\"text\":\"Deep pullback from a completed 126-close peak.\"},{\"id\":\"valuation_incomplete\",\"kind\":\"missing\",\"lane\":\"valuation\",\"text\":\"Relative valuation references are incomplete. This does not withhold independent market observations.\"}],\"questions\":[\"Has the observable price and risk path deteriorated compared with a completed earlier session?\",\"Is weakness company-specific relative to its reference group, or shared by peers?\",\"Has newly disclosed business evidence changed the original thesis?\"]},\"entry\":{\"context\":\"entry\",\"evidence_id\":\"b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617\",\"evidence_order\":[\"dislocation\",\"repair\",\"risk\",\"relative\",\"valuation\",\"business\",\"change\"],\"label\":\"Initial entry review\",\"note\":\"Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction.\",\"observations\":[{\"id\":\"depth\",\"kind\":\"observed\",\"lane\":\"dislocation\",\"text\":\"Deep pullback from a completed 126-close peak.\"},{\"id\":\"repair_observation\",\"kind\":\"supporting_observation\",\"lane\":\"repair\",\"text\":\"Recent price path shows stabilization or repair evidence; no forecast is implied.\"},{\"id\":\"risk_missing\",\"kind\":\"missing\",\"lane\":\"risk\",\"text\":\"Comparable observed risk grade unavailable.\"},{\"id\":\"peer_missing\",\"kind\":\"missing\",\"lane\":\"relative\",\"text\":\"Same-generation named-industry excess return is not available.\"},{\"id\":\"valuation_incomplete\",\"kind\":\"missing\",\"lane\":\"valuation\",\"text\":\"Relative valuation references are incomplete. This does not withhold independent market observations.\"},{\"id\":\"business_incomplete\",\"kind\":\"missing\",\"lane\":\"business\",\"text\":\"Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics.\"}],\"questions\":[\"How does the verified completed price compare with your independent valuation?\",\"Is the price path stabilizing, and is relative performance supportive?\",\"What risk remains even if the business thesis is unchanged?\"]},\"upside\":{\"context\":\"upside\",\"evidence_id\":\"b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617\",\"evidence_order\":[\"valuation\",\"change\",\"repair\",\"relative\",\"risk\",\"business\",\"dislocation\"],\"label\":\"Upside review\",\"note\":\"Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction.\",\"observations\":[{\"id\":\"valuation_incomplete\",\"kind\":\"missing\",\"lane\":\"valuation\",\"text\":\"Relative valuation references are incomplete. This does not withhold independent market observations.\"},{\"id\":\"repair_observation\",\"kind\":\"supporting_observation\",\"lane\":\"repair\",\"text\":\"Recent price path shows stabilization or repair evidence; no forecast is implied.\"},{\"id\":\"peer_missing\",\"kind\":\"missing\",\"lane\":\"relative\",\"text\":\"Same-generation named-industry excess return is not available.\"},{\"id\":\"risk_missing\",\"kind\":\"missing\",\"lane\":\"risk\",\"text\":\"Comparable observed risk grade unavailable.\"},{\"id\":\"business_incomplete\",\"kind\":\"missing\",\"lane\":\"business\",\"text\":\"Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics.\"},{\"id\":\"depth\",\"kind\":\"observed\",\"lane\":\"dislocation\",\"text\":\"Deep pullback from a completed 126-close peak.\"}],\"questions\":[\"Is the rising price consistent with the independently reviewed valuation range?\",\"Is the observed rally absolute and relative, or is it lagging its reference?\",\"Has the downside / valuation evidence changed, irrespective of any personal gain?\"]}}",
+      "factor_registry": "{\"exact_rank_dependency\":{\"input\":\"spy_excess20\",\"same_rank_as\":\"return20\",\"scope\":\"one eligible cross-section on one date with common SPY reference\",\"treatment\":\"Display both when evaluating one security. No independent extra rank vote; original frozen Phase I model remains unchanged.\"},\"factors\":[{\"definition\":\"1 - current adjusted close / highest of last 126 closes\",\"id\":\"depth126\",\"ranking_role\":\"security\",\"role\":\"dislocation\",\"unit\":\"fraction\"},{\"definition\":\"Seeded Wilder RSI14 on bounded verified history\",\"id\":\"rsi14\",\"ranking_role\":\"security\",\"role\":\"dislocation\",\"unit\":\"points\"},{\"definition\":\"5 completed-session intervals\",\"id\":\"return5\",\"ranking_role\":\"security\",\"role\":\"repair\",\"unit\":\"fraction\"},{\"definition\":\"20 complete closes (19 intervals)\",\"id\":\"return20\",\"ranking_role\":\"security\",\"role\":\"repair\",\"unit\":\"fraction\"},{\"definition\":\"return20 minus same-window SPY return\",\"id\":\"spy_excess20\",\"ranking_role\":\"same-date duplicate of return20 rank\",\"role\":\"relative\",\"unit\":\"fraction\"},{\"definition\":\"Return above named industry proxy\",\"id\":\"industry_excess20\",\"ranking_role\":\"security; separate diagnostic\",\"role\":\"relative\",\"unit\":\"fraction\"},{\"definition\":\"Market + industry residual with prior fit\",\"id\":\"residual_repair\",\"ranking_role\":\"security; experimental explanatory\",\"role\":\"relative\",\"unit\":\"fraction\"},{\"definition\":\"Current divided by previous 20-session average native volume\",\"id\":\"volume_ratio\",\"ranking_role\":\"diagnostic\",\"role\":\"participation\",\"unit\":\"multiple\"},{\"definition\":\"Positive return among matched named peers\",\"id\":\"basket_breadth\",\"ranking_role\":\"diagnostic\",\"role\":\"participation\",\"unit\":\"fraction\"},{\"definition\":\"Sample standard deviation over 20 daily simple returns\",\"id\":\"vol20\",\"ranking_role\":\"risk only\",\"role\":\"risk\",\"unit\":\"annualized fraction\"},{\"definition\":\"Sample standard deviation over 63 daily simple returns\",\"id\":\"vol63\",\"ranking_role\":\"risk only\",\"role\":\"risk\",\"unit\":\"annualized fraction\"},{\"definition\":\"Sample standard deviation over 126 daily simple returns\",\"id\":\"vol126\",\"ranking_role\":\"risk only\",\"role\":\"risk\",\"unit\":\"annualized fraction\"},{\"definition\":\"Covariance with matched SPY divided by SPY variance\",\"id\":\"beta126\",\"ranking_role\":\"risk only\",\"role\":\"risk\",\"unit\":\"ratio\"},{\"definition\":\"RMS of negative part of 19 returns from 20 closes\",\"id\":\"downside20\",\"ranking_role\":\"risk only\",\"role\":\"risk\",\"unit\":\"annualized fraction\"},{\"definition\":\"Worst peak-to-trough during 20 closes\",\"id\":\"drawdown20\",\"ranking_role\":\"risk only\",\"role\":\"risk\",\"unit\":\"fraction\"},{\"definition\":\"Same-date market-level observation\",\"id\":\"market_regime\",\"ranking_role\":\"not a cross-sectional selection vote\",\"role\":\"environment\",\"unit\":\"context\"},{\"definition\":\"Independent annual 8-check rubric\",\"id\":\"health8\",\"ranking_role\":\"not a market timing weight\",\"role\":\"business\",\"unit\":\"rubric\"},{\"definition\":\"Content filed before session; exact quarterly bridge\",\"id\":\"filed_ttm\",\"ranking_role\":\"experimental facts, not score\",\"role\":\"business\",\"unit\":\"native amount / fraction\"},{\"definition\":\"Peer and self-history P/E, no implied intrinsic value\",\"id\":\"valuation_references\",\"ranking_role\":\"independent evidence\",\"role\":\"valuation\",\"unit\":\"multiple / fraction\"}],\"legacy_rank_weights_changed\":false,\"timing_score\":null,\"version\":\"second-gate-factor-registry-v1\"}",
+      "manifest": "{\"canonicalization\":\"Python json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False); UTF-8 SHA-256\",\"data_mode\":\"synthetic_demo\",\"digests\":{\"briefs\":\"90b152017015ddb9bb108453dfb58998aeadda302705234189e1ab3f2cb25031\",\"core\":\"4f3e7db37c104689731e3c08a1b99cbd9e726778ec9bd4b005d90d5d7500cca3\",\"evidence\":\"b27a84d72e268ee830cc4eaa8892c5cfb4f967814a4b9f4cea08ab625fafc617\",\"factor_registry\":\"787033abe24e0517eaec8a33a13b64f9a69b4e6f94d6370578151c8d13bb6f18\"},\"engine\":{\"dependency_versions\":{\"exchange-calendars\":\"4.11.3\",\"fastapi\":\"0.141.1\",\"numpy\":\"2.0.2\",\"pandas\":\"2.3.3\",\"yfinance\":\"1.2.0\"},\"missing_identity_files\":[],\"note\":\"Selected calculation and provider source file digests at process initialization; not exhaustive, signed or a Git revision.\",\"source_sha256\":{\"moonlit_sdk/engine_sources.py\":\"e9cf525128328b03a243106e53f26b21f06b9f63d451c325707977d0ef45a6a9\",\"moonlit_sdk/passport.py\":\"5a80ec92a8eac21fc67834c936b3b58b746d306dee34f8a568de80ecd3b71b43\",\"server/agent_api.py\":\"04f649c80c96cf557bbfcb9c2d7e6d1bb6d3080e1356f2984e61e1f15a2b67d0\",\"server/alsa_main.py\":\"9b194b2dbee9d943cadfaf839dc9415970efae85de016dc4ca282b4ba5a0d16c\",\"server/alsa_refresh.py\":\"9654a39670ec91c4565c7139aa64cede5f4113548fee5421b6658e157c724af0\",\"server/business_model_service.py\":\"48cb01f3eea9f6c26b84216a2bf86119b6f7a434db56af27fc2ae2e98502feb5\",\"server/evidence_passport.py\":\"b4fa3b73e47c60ab19bb4df3447caf84ff6d0725c89298e78c89b6bc1c4587fe\",\"server/local_policy.py\":\"698e3e137ab2fda24efaf7829b5d1d84a3bcf91d139ba17c68f3e3cba11a3050\",\"server/moonlit_sec_service.py\":\"5fcf7015215ad2eb3bddd29c79e0748488e66d5a20b364e4c21950f726d76111\",\"server/moonly_service.py\":\"937d4fcb598d1f9bf336a6fe76fab9509f9568c868435fa62ccd88c1d38b0b64\",\"server/research_service.py\":\"97cb6d8100c92c6cb7b841f0ba17fe51aa626fd79dedd64637f0839458a537fe\",\"server/second_gate_service.py\":\"a5fbda18b3dfe518aeebf417bd5145fa04f6cc9ebaff448951e53d57bdd44727\",\"server/serialization.py\":\"70f844a44848500eb64c821a9237d6cf57a88994ce171d23c774252ab812a0d2\",\"server/valuation_service.py\":\"273e9a3a75bd94e6c809d6a0d24f2fe7c4ccd4bd3bd0cc672d3ee3c5a6bdba08\",\"src/business_model.py\":\"e2ce9ec12fa36aa15abb0dedb717a8a1b063dc8f6b054bfe78cdbc3a0ef28a65\",\"src/completed_bar_cache.py\":\"0726f31a2113267a7f566e70f8c687112df88949bcb9e01f2015deb3dd291910\",\"src/data_provider.py\":\"c551dfe5866bc89aa5f6594c4f2f9d42749981b28674b2c0eafa18d49095e778\",\"src/data_spine.py\":\"77f304194c37f0cac87b7334ea32b7b0bc8ec0c0cf53e6ac264f379d1e87483c\",\"src/entry_context.py\":\"e2678ef96b738b15e40b3695aea7121bbbd745fd2e2784023f7ded8ea0b294a4\",\"src/filed_quarterly.py\":\"20384d0fa5ae2cb51c7e34e7b174188a1283f33c2456604f4c1aedf2374ea613\",\"src/financial_health.py\":\"24f3b91b0e04749cac8a31272dad1813f77aeb4e136f08d13644c89ed92145d1\",\"src/gfs_interim.py\":\"22d54a3d4723143095624074422309b641649eaea559ed04251a3dc09d2dd356\",\"src/issuer_release.py\":\"735a0bd30b2fe58f5f8b1bdf3d6de51f4ea2bddf924ba0e22b6d5fbccf281fb7\",\"src/market_hours.py\":\"144d2f798ad342a8f62b30a1e79bb3420761add49fd2d9703dd4dc1d3af19ea4\",\"src/model_identity.py\":\"9cf8ae2b505185db664ef5a0e4b849a6906807fcaa1366f41eb41052d8965c3a\",\"src/moonlit_filing_facts.py\":\"94095f38aaffaa3bfd9aff4eabc64d3f085c77a0b3505c105a11aecac506844d\",\"src/moonly_engine.py\":\"c7656b3f3bd4f4a44422bc3ba3b50a8851bbcfc25e0385ed2b33dbdeb6f01292\",\"src/price_history.py\":\"8e021415234f6f110ba09e8aadf67584cade7b4cd41def04326627bcaf0f8661\",\"src/recovery_analog.py\":\"04e5f3fcab61374bf4a64fc86ab2a428c21f9319242cf830d6c0977afc6c6273\",\"src/recovery_analog_audit.json\":\"916e2920688cd1715201188af68e65c78f6f45fdd880e0d1eaf24c0742b3a56c\",\"src/research_ratings.py\":\"f45b357eb62ec034ccd68864a382bcc8d2f660455fad39a30963cfd99033e55e\",\"src/risk_intelligence.py\":\"8745f522bfde9c22a9faa2caf48ac213b234f6ee8c1b701650511778e535e649\",\"src/risk_intelligence_context.json\":\"ed6d28532b3021eb9627ae67e88573b023a088eecfa20eee97686d22a266c5bd\",\"src/second_gate.py\":\"01084b2816f2c2bf93bc10c5f3f77d3026b2043738d39045cc2b964685aece01\",\"src/second_gate_factors.py\":\"9e686c6619b6acf99bdec5489317f15129df774ea0973a5c231135ee016eebfc\",\"src/second_gate_market.py\":\"7af2a87250b12240c437fbf60910ef4aa2249f99f808f3a1260fdd4cf7a18024\",\"src/second_gate_risk_context.json\":\"f5b4c5a77a3f6519526f072881a40b098bae0fb365866cb5011731ddb712ac42\",\"src/valuation_history.py\":\"31bf7f75403e12e78b16cb3b9099f6e2f0406aa20ea945a2910c3086ddcfaa01\",\"src/valuation_reference.py\":\"a64975c2268ed7fbb282153110110f2431661395daf5461706c7c0f474f587ca\",\"src/yahoo_transport.py\":\"d901c3e4fd37fe6b7aa131f36a4e1f28f7e4c752241b37ec19a15b36d6cf9ba1\"}},\"integrity_scope\":\"Unsigned internal consistency only. No provider authenticity, currentness, data license, or predictive validity is certified.\",\"market_as_of\":\"2026-12-24\",\"replay_scope\":\"Raw provider bars and filings are not redistributed. The source receipts and frozen code identify methods; numerical replay requires lawful input data.\",\"research_generation\":\"2026-12-25T01:00:00+00:00\",\"ticker\":\"DEMO-A\",\"version\":\"moonlit-evidence-passport-v1\"}"
+    }
+  }
+}

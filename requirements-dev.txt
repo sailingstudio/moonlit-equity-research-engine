@@ -1,0 +1,5 @@
+-r requirements-deploy.txt
+pytest>=8.4,<10
+httpx>=0.28,<1
+# Optional native MCP integration test; SDK remains dependency-free unless the extra is installed.
+mcp==1.30.0

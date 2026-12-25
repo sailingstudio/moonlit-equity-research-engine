@@ -1,0 +1,15 @@
+# License scope and third-party material
+
+## Original software
+
+Sailing Studio licenses the Moonlit Equity Research Engine's original software under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). This includes the original implementation, SDK, CLI, web application source, build and test code, software documentation and locally generated fictional SDK/test examples, to the extent Sailing Studio holds the rights to grant the license and subject to the exceptions below. Modifying, using, incorporating into another project, and commercially distributing the covered software are permitted under the Apache license terms. The applicable [NOTICE](NOTICE) preserves the project's original attribution.
+
+The Apache license covers the original software described above; it is not permission to redistribute materials outside that grant, use a hosted service, or access provider data. Once covered software has been lawfully distributed under Apache-2.0, the rights of recipients are the rights granted by that license.
+
+## Material not covered by the original software license grant
+
+- **Names and artwork.** Names, wordmarks, logos and identifying artwork are governed by [TRADEMARKS.md](TRADEMARKS.md), subject to applicable law. Branded compositions, logos, lunar artwork and product screenshots/illustrations in `docs/media/`, `web/public-moonlit/` and `web/src/standalone/assets/` are separate visual materials, not covered by the original software license grant. This exclusion does not extend to original application code and does not assert ownership over third-party visual material.
+- **Third-party software and fonts.** Bundled or incorporated third-party components keep their own copyright, license and notice requirements. Consult the frontend `web/public-moonlit/third-party-notices.txt`, the Manrope font license under `web/src/standalone/assets/fonts/`, and the third-party licenses that accompany any distributed version, including dependency and container/SBOM obligations. The original software license does not relicense third-party material.
+- **Market, filing and research data.** Actual market prices, source records, filings and third-party content, provider-derived results, caches, personal account/portfolio data, real Evidence Passports and actual research observations/aggregates are not relicensed by the software license. Actual historical market datasets and aggregate reference tables are not bundled. Scientific methods and qualitative factual findings may be described in the original software documentation; permissions for underlying records or derived results must be considered separately. No permission is granted to access, extract, store, display or share market-provider data. See [Data rights and security](docs/DATA-RIGHTS.md).
+
+Nothing in this scope document adds restrictions to the rights granted by the Apache license for the covered original software. It identifies material for which the project is not making that original software license grant. Nothing here changes the rights or obligations of a third-party license or contract.

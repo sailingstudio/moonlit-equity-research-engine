@@ -1,0 +1,35 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+/build/
+/dist/
+web/node_modules/
+web/dist/
+web/dist-moonlit/
+*.tsbuildinfo
+.DS_Store
+.qa/
+/playwright-report/
+/test-results/
+
+# Credentials, user-owned data and generated research inputs
+.env
+.env.*
+!.env.example
+/data/
+/research-data/
+/logs/
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.db
+**/*.db-*
+**/*.parquet
+
+# Historical reference data and private research are excluded from this edition.
+/research/
+/src/historical_risk_reference.json
+/src/risk_intelligence_context.json
+/web/src/standalone/assets/moon-phases-v5/moon-phase-100.png

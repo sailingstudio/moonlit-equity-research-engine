@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+  <title id="title">One calculation engine, several ways to use it</title>
+  <desc id="description">Dated market and financial inputs enter the Data Spine, then Moonlit's separate market and company computations. A versioned Evidence Passport records the observations. The same measurements are available in the human workbench and through configured SDK, CLI, HTTP and MCP tools.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#edf4fb"/></linearGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="none" stroke="#7195bd" stroke-width="1"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="418" rx="18" fill="url(#bg)" stroke="#d4e2f1"/>
+  <g font-family="Manrope,system-ui,-apple-system,sans-serif" fill="#163a67">
+    <text x="42" y="44" font-size="12" font-weight="700" letter-spacing="2">MOONLIT / THE EVIDENCE PATH</text>
+    <text x="42" y="83" font-size="29" font-weight="650">One calculation core. Several ways to work.</text>
+    <g transform="translate(40 119)">
+      <rect width="254" height="108" rx="12" fill="#fff" stroke="#d3e2f2"/>
+      <circle cx="23" cy="24" r="13" fill="#e6f0fc"/><text x="23" y="28" font-size="13" font-weight="700" text-anchor="middle" fill="#396a9d">1</text>
+      <text x="44" y="30" font-size="21" font-weight="700">Data Spine</text>
+      <text x="19" y="63" font-size="14" fill="#526b85">Dated inputs · source identity</text>
+      <text x="19" y="84" font-size="14" fill="#526b85">Price basis · coverage · gaps</text>
+    </g>
+    <path d="M305 173 H330" stroke="#7195bd" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <g transform="translate(342 119)">
+      <rect width="246" height="108" rx="12" fill="#163a67"/>
+      <circle cx="23" cy="24" r="13" fill="#315983"/><text x="23" y="28" font-size="13" font-weight="700" text-anchor="middle" fill="#e7f2ff">2</text>
+      <text x="44" y="30" font-size="21" font-weight="700" fill="#fff">Moonlit core</text>
+      <text x="19" y="63" font-size="14" fill="#d7e8f9">Price · recovery · historical risk</text>
+      <text x="19" y="84" font-size="14" fill="#d7e8f9">Financial health · valuation</text>
+    </g>
+    <path d="M599 173 H626" stroke="#7195bd" stroke-width="1.7" marker-end="url(#arrow)"/>
+    <g transform="translate(638 119)">
+      <rect width="256" height="108" rx="12" fill="#fff" stroke="#d3e2f2"/>
+      <circle cx="23" cy="24" r="13" fill="#e6f0fc"/><text x="23" y="28" font-size="13" font-weight="700" text-anchor="middle" fill="#396a9d">3</text>
+      <text x="44" y="30" font-size="20" font-weight="700">Evidence Passport</text>
+      <text x="19" y="63" font-size="14" fill="#526b85">Exact observations · versions</text>
+      <text x="19" y="84" font-size="14" fill="#526b85">Unsigned integrity checks</text>
+    </g>
+    <path d="M905 173 H917 V137 H930 M917 173 V209 H930" stroke="#7195bd" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/>
+    <g transform="translate(942 108)">
+      <rect width="216" height="59" rx="10" fill="#fff" stroke="#d3e2f2"/>
+      <text x="14" y="25" font-size="17" font-weight="700">Human interface</text>
+      <text x="14" y="44" font-size="13" fill="#526b85">Browser workbench</text>
+      <rect y="72" width="216" height="59" rx="10" fill="#fff" stroke="#d3e2f2"/>
+      <text x="14" y="97" font-size="17" font-weight="700">Agent interfaces</text>
+      <text x="14" y="116" font-size="13" fill="#526b85">SDK · CLI · HTTP · MCP</text>
+    </g>
+    <path d="M766 238 V290" stroke="#7195bd" stroke-width="1.3" stroke-dasharray="4 5" fill="none" marker-end="url(#arrow)"/>
+    <rect x="40" y="274" width="608" height="101" rx="12" fill="#fff" stroke="#d3e2f2"/>
+    <text x="61" y="309" font-size="17" font-weight="700">The boundary is intentional.</text>
+    <text x="61" y="336" font-size="14" fill="#526b85">No portfolio holdings, recommendation, order execution or confidence score.</text>
+    <text x="61" y="356" font-size="14" fill="#526b85">Missing inputs remain unavailable; the judgment belongs to the researcher.</text>
+    <text x="675" y="325" font-size="16" font-weight="700">Inspect the exact record.</text>
+    <text x="675" y="347" font-size="14" fill="#526b85">A typed check tests a recorded value,</text>
+    <text x="675" y="367" font-size="14" fill="#526b85">not a forecast or independent source truth.</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>Moonlit ornamental lunar disc</title>
+  <desc>Original stylized blue celestial disc drawn from vector shapes and seeded procedural grain; not a photograph or lunar map.</desc>
+  <defs>
+    <radialGradient id="disc" cx="33%" cy="28%" r="79%">
+      <stop offset="0" stop-color="#f8fcff"/>
+      <stop offset=".47" stop-color="#d8eaff"/>
+      <stop offset=".83" stop-color="#9bc5f3"/>
+      <stop offset="1" stop-color="#6e9fd5"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="52%" cy="48%" r="51%">
+      <stop offset=".38" stop-color="#144d9a" stop-opacity=".04"/>
+      <stop offset=".8" stop-color="#174d95" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#edf6ff" stop-opacity=".76"/>
+    </radialGradient>
+    <radialGradient id="basin" cx="37%" cy="29%" r="70%">
+      <stop offset="0" stop-color="#5a92c9" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#7aaddb" stop-opacity=".13"/>
+    </radialGradient>
+    <radialGradient id="crater" cx="70%" cy="74%" r="73%">
+      <stop offset="0" stop-color="#b2d8fa"/>
+      <stop offset=".47" stop-color="#709fcc"/>
+      <stop offset=".69" stop-color="#edf8ff"/>
+      <stop offset=".86" stop-color="#a9caec"/>
+      <stop offset="1" stop-color="#d7eaff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="limb"><circle cx="120" cy="120" r="103"/></clipPath>
+    <filter id="feather"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".17" numOctaves="3" seed="41" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .30  0 0 0 0 .52  0 0 0 0 .75  0 0 0 .37 0"/>
+    </filter>
+  </defs>
+  <circle cx="120" cy="120" r="103" fill="url(#disc)"/>
+  <g clip-path="url(#limb)">
+    <g fill="url(#basin)" filter="url(#feather)">
+      <path d="M47 48c11-18 25-18 35-8 9 10 5 19 24 24 15 3 19 11 15 25-6 14-21 11-27 21-9 13-27 10-29-4-1-12-9-13-20-19-12-8-7-27 2-39z"/>
+      <path d="M137 35c14-5 34 8 44 24 8 13 1 25 11 31 16 11 12 23-3 27-16-2-26 7-35 2-18-9-10-19-3-24 13-10-2-26-16-24-16-3-14-25 2-36z"/>
+      <path d="M93 131c12-12 25-5 32 7 11 19 31 9 35 25 4 14-3 21-16 20-10 0-22 8-36 9-21 0-21-19-31-24-10-8 2-28 16-37z"/>
+      <path d="M181 145c15-6 25 4 24 17-3 15-15 28-28 28-17-1-19-13-9-18 7-6 3-20 13-27z"/>
+      <path d="M25 117c12-11 21-7 27 1 8 11 3 23 14 29 11 6 6 22-4 23-21-2-44-35-37-53z"/>
+    </g>
+    <g fill="url(#crater)">
+      <circle cx="105" cy="44" r="8"/><circle cx="132" cy="119" r="14"/>
+      <circle cx="61" cy="130" r="10"/><circle cx="92" cy="177" r="5"/>
+      <circle cx="183" cy="128" r="7"/><circle cx="141" cy="196" r="8"/>
+      <circle cx="77" cy="74" r="5"/><circle cx="160" cy="67" r="9"/>
+      <circle cx="49" cy="91" r="4"/><circle cx="115" cy="85" r="4"/>
+      <circle cx="163" cy="152" r="5"/><circle cx="205" cy="86" r="6"/>
+      <circle cx="61" cy="181" r="4"/><circle cx="177" cy="197" r="6"/>
+      <circle cx="122" cy="160" r="7"/><circle cx="151" cy="43" r="4"/>
+    </g>
+    <g stroke="#f4fbff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".29">
+      <path d="M132 118 103 107M132 118l-22 28M132 118l27-19M132 118l42 19M132 118l6-32"/>
+      <path d="M141 196 126 186M141 196l23-26M61 130l-18 24M61 130l10-17"/>
+    </g>
+    <path d="M17 17h206v206H17z" filter="url(#grain)" opacity=".37"/>
+    <circle cx="120" cy="120" r="103" fill="url(#shade)"/>
+  </g>
+  <circle cx="120" cy="120" r="102.5" fill="none" stroke="#f7fcff" stroke-width="1" stroke-opacity=".82"/>
+</svg>

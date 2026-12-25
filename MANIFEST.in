@@ -1,0 +1,12 @@
+include LICENSE NOTICE LICENSE-SCOPE.md TRADEMARKS.md README.md pyproject.toml
+recursive-include moonlit_sdk *.py *.json
+prune web
+prune src
+prune server
+prune research
+prune docs
+prune scripts
+prune tests
+prune data
+prune research-data
+prune logs
