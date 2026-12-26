@@ -1,13 +1,19 @@
 # Release status
 
-**Moonlit Equity Research Engine · 5.0.0 source edition.**
+**Moonlit Equity Research Engine · 5.0.1 source edition.**
 
 Moonlit is a reproducible security evidence engine, not a financial-data subscription, personalized investment service, or validated predictor.
+
+## Changes in 5.0.1
+
+Recovery v2 handles exact threshold crossings and withholds stages when history begins inside a pullback. The Workbench adds recency-weighted RMS, historical tail loss and the driver of the risk band. Valuation and financial checks include robust dispersion and leave-one-out sensitivity. Previous receipts keep their original observations and hashes. Regenerated fictional receipts identify the updated source tree.
+
+The [offline study](METHODOLOGY.md#offline-study) compares classification and risk measurements against common baselines. It uses user-supplied data and runs separately from the application. No private research files or trained models are distributed. The older verification sections below describe 5.0.0 only.
 
 ## Included
 
 - Local browser workbench with fictional-first onboarding and five generated cases, including a complete operating-company example. Initial Watchlist security identifiers are examples only. No automatic market-provider request on initial navigation. The default Yahoo provider is available through the normal search workflow: the first real query includes an explicit rights acknowledgment, with a session-only Workbench permission separate from the isolated agent service. No market data is fetched until the operator explicitly submits the authorized research request.
-- Dependency-free Python SDK and CLI 5.0.0 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
+- Dependency-free Python SDK and CLI 5.0.1 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
 - Dated, separate market and business observations, explicit missing evidence, opt-in completed-bar cache and separately opt-in persistent observation history.
 - Native OHLC geometry and explicit instrument identity checks; validated provider-facing ticker inputs; bounded local state and navigation generation checks.
 - No actual market-derived cohort reference data, historical research datasets or aggregate tables are bundled. Risk bands and other current observations do not depend on them.
@@ -22,7 +28,7 @@ Offline automated tests, generated fixture checks, browser workflows, local tran
 
 Historical research tested alternative return and risk methods. Negative results informed the simpler independent evidence design, but no forecast or comparative investment advantage was established. See [methodology](METHODOLOGY.md). Neither synthetic examples nor qualitative research conclusions validate future outcomes.
 
-## Candidate verification
+## Historical candidate verification · 5.0.0
 
 - 335 automated Python tests passed on Linux, CPython 3.12.16; one dependency deprecation warning was observed. All five fictional receipts match the 35 selected public-source files. The bundled exact evidence and briefing contents are unchanged; provenance and dependency metadata reflect this edition. The showcase now freezes its fictional input observations (including prices and EPS) to avoid platform-specific differences when generating the synthetic series. A fresh arithmetic replay may differ by a few binary floating-point units for 126-return volatility and beta across processors. The replay regression accepts at most eight units in the last place only for those explicitly enumerated paths; every other field and risk classification remains exact. Each receipt independently verifies its own exact canonical bytes and digests, so a replay with different last bits is not the same receipt.
 - Fresh frozen pnpm installation, TypeScript/Vite production build and actual local browser checks at 1280, 390 and 320 CSS pixels verified the offline workflow. The four documentation screenshots are captures of the actual fictional workbench, not market data.
@@ -30,7 +36,7 @@ Historical research tested alternative return and risk methods. Negative results
 - The 26 December 2026 [OSV](https://osv.dev/) advisory lookup found affected versions in the initial dependency set; targeted compatible upgrades were tested. The final query reported no known matches across 195 exact Python/npm package coordinates. This is a point-in-time advisory lookup, not exhaustive vulnerability or operating-system certification. The tested Linux Python constraints and frozen npm lock are available; the CI workflow is configured for offline tests. The prior GitHub run exposed the cross-processor replay discrepancy above; the corrected 5.0.0 baseline passed remote validation. The first-use authorization refinement has local mocked and actual server checks; a separate real-provider acceptance run is recorded below.
 - Source-only installation and redistribution of built third-party components have distinct license obligations. Native libraries, Docker images and registry artifacts require separate exact-artifact review. No external real-user testing or cross-platform certification was performed.
 
-## Final product acceptance · 26 December 2026
+## Historical product acceptance · 5.0.0 · 26 December 2026
 
 - **First-time Workbench:** passed on a fresh extracted 5.0.0 source checkout, Python 3.12.16, Node 24.24.0 and pnpm 11.7.0. Fresh Python dependencies and frozen frontend installation succeeded; the production build started locally with provider flags unset. An explicit first search authorized Yahoo Finance, resolved a real US-listed equity, and completed a real provider-backed market and annual company-health research view using the latest completed session. The exported live Evidence Passport passed integrity and all 35 selected-source checks. No responses were mocked, no prior market cache was used, and no market records are included here. This is one successful real-provider test, not a guarantee of upstream availability.
 - **Independent AI onboarding:** passed. An independent agent following only the release documentation installed the SDK in a new environment, used the CLI outside the checkout, connected through actual MCP stdio, discovered the offline tools, and audited supported, refuted and unknown claims. It also independently consumed the Workbench's real exported receipt and reconstructed six typed claims. This confirms usable browser-to-agent evidence and offline MCP integration, not unattended live retrieval through an AI host or comparative AI superiority.

@@ -9,6 +9,7 @@ from math import isfinite
 from datetime import date
 from collections.abc import Mapping
 from statistics import median
+from src.path_statistics import robust_reference
 import numpy as np
 import pandas as pd
 from src.market_hours import _calendar
@@ -162,7 +163,7 @@ def self_valuation(target:dict,prices:pd.DataFrame,events:pd.DataFrame,retrieved
     cls="below" if gap<=-BAND+epsilon else "above" if gap>=BAND-epsilon else "near"
     pct=(sum(v<current_pe for v in values)+.5*sum(v==current_pe for v in values))/len(values)
     return {**out,"status":"available","class":cls,"label":{"below":"Below own history","near":"Near own history","above":"Above own history"}[cls],
-        "median":mid,"gap":gap,"percentile":pct,"p25":float(np.quantile(values,.25)),"p75":float(np.quantile(values,.75)),
+        **robust_reference(values,current_pe),"median":mid,"gap":gap,"percentile":pct,"p25":float(np.quantile(values,.25)),"p75":float(np.quantile(values,.75)),
         "reason":"Current reconstructed trailing P/E compared with median of earlier month-end values; ±20% reference band."}
 
 def _filed_eps_rows(facts:dict)->list[dict]:
@@ -292,5 +293,5 @@ def filed_self_valuation(target:dict,prices:pd.DataFrame,facts:dict|None,retriev
     cls="below" if gap<=-BAND+epsilon else "above" if gap>=BAND-epsilon else "near"
     pct=(sum(v<current_pe for v in values)+.5*sum(v==current_pe for v in values))/len(values)
     return {**out,"status":"available","class":cls,"label":{"below":"Below own history","near":"Near own history","above":"Above own history"}[cls],
-        "median":mid,"gap":gap,"percentile":pct,"p25":float(np.quantile(values,.25)),"p75":float(np.quantile(values,.75)),
+        **robust_reference(values,current_pe),"median":mid,"gap":gap,"percentile":pct,"p25":float(np.quantile(values,.25)),"p75":float(np.quantile(values,.75)),
         "reason":"Current reconstructed filed EPS multiple vs earlier completed month-end median; ±20% reference band."}

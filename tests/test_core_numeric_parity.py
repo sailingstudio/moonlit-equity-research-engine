@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from scripts.build_moonlit_demo import demo_payload
 from src.research_evidence import build_evidence
-from test_terminology_compatibility import COPY_SUBSTITUTIONS
+from test_terminology_compatibility import COPY_SUBSTITUTIONS, prior_projection
 
 CASES=json.loads((Path(__file__).parent/"fixtures"/"prior-core-numeric.json").read_text())
 
@@ -28,6 +28,6 @@ def compare(a,b):
 def test_unchanged_core_and_withheld_evidence(case):
     actual=build_evidence(demo_payload(case))
     for k,v in CASES[case]["expected"].items():
-        compare(actual[k],v)
+        compare(prior_projection(actual[k]),v)
     assert "recovery_analogs" not in actual
     assert "earnings" not in actual["relative"]

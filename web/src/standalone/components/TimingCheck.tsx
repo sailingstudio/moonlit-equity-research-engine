@@ -9,8 +9,8 @@ import { displayRecoveryStage, marketStateLabel, benchmarkName, fictionalDisplay
 import { RiskAudit, BusinessModelEvidence, type RiskIntelligence, type BusinessModel } from './CommunityEvidence'
 
 export type ReviewContext = 'entry'|'downside'|'upside'
-type Risk = { grade?:string|null; vol20?:number|null; vol63?:number|null;vol126?:number|null; beta126?:number|null; downside20?:number|null;drawdown20?:number|null; grade_basis?:string;grade_reconciliation?:string|null;status?:string }
-type Lifecycle = {status:string; timing_state:string; state:string|null; reason?:string; fixed_depth?:number|null;rebound?:number|null;peak_date?:string|null;known_trough_date?:string|null;episode_start?:string|null;age_sessions?:number|null;episode_ended?:boolean;note?:string}
+type Risk = { context?:{driver?:string|null;ewma_rms?:number|null;tail_loss_5pct?:number|null}; grade?:string|null; vol20?:number|null; vol63?:number|null;vol126?:number|null; beta126?:number|null; downside20?:number|null;drawdown20?:number|null; grade_basis?:string;grade_reconciliation?:string|null;status?:string }
+type Lifecycle = {history_limited?:boolean;status:string; timing_state:string; state:string|null; reason?:string; fixed_depth?:number|null;rebound?:number|null;peak_date?:string|null;known_trough_date?:string|null;episode_start?:string|null;age_sessions?:number|null;episode_ended?:boolean;note?:string}
 type Market = {status:string; as_of:string|null;reason?:string; basis?:string; history_start?:string;history_sessions?:number;current?:{depth126:number;rsi14:number|null;rsi20_min:number|null;return5:number;return20:number;spy_excess20:number|null;quadrant:string|null;risk:Risk;lifecycle:Lifecycle}|null}
 type Observation={lane:string;kind:string;id:string;text:string}
 type Ref={class:string;value?:number|null;gap?:number|null;peer_median?:number|null;available?:number|null;expected?:number|null}

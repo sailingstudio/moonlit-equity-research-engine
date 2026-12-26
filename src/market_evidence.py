@@ -13,10 +13,11 @@ import numpy as np
 import pandas as pd
 
 from src.entry_context import current_stock_evidence, wilder_rsi, completed_date_prefix, native_ohlcv_valid
+from src.path_statistics import risk_context
 from src.market_hours import _calendar
 
 VERSION = "second-gate-market-v2-completed-prefix"
-LIFECYCLE_VERSION = "phase2-recovery-2026-12-25-v1-descriptive"
+LIFECYCLE_VERSION = "observed-recovery-v2-bounded-history"
 # Keep this immutable key for the unchanged historical builders/artifacts.
 RISK_VERSION = "second-gate-observed-risk-v1"
 LIVE_RISK_VERSION = "second-gate-observed-risk-v2-inclusive-boundary"
@@ -137,7 +138,7 @@ def risk_metrics(c: pd.Series, spy: pd.Series) -> dict:
     down = float(np.sqrt(np.mean(np.minimum(rr, 0)**2))*np.sqrt(252)) if len(rr)==19 and rr.notna().all() else None
     legacy = observed_risk_grade(dd,down)
     grade = observed_risk_grade(dd,down,corrected=True)
-    return {**vols,"beta126":beta,"downside20":down,"drawdown20":dd,"grade":grade,
+    return {**vols,"context":risk_context(c,dd,down),"beta126":beta,"downside20":down,"drawdown20":dd,"grade":grade,
             "grade_version":LIVE_RISK_VERSION,"legacy_grade":legacy,"legacy_grade_version":RISK_VERSION,
             "historical_grade_compatible":grade is not None and legacy==grade,
             "grade_basis":"20 completed closes / 19 returns; max drawdown band and annualized downside RMS band; v2 inclusive numerical boundary tolerance 1e-12. Frozen v1 references require identical v1 grade assignment.",
@@ -157,7 +158,7 @@ def lifecycle_features(c: pd.Series, native: pd.Series, volume: pd.Series, valid
         sigma20prior=r.shift(1).rolling(20,min_periods=20).std()),index=c.index)
 
 def replay_lifecycle(c: pd.Series, features: pd.DataFrame) -> pd.DataFrame:
-    """Exact threshold and priority from frozen Phase II protocol (onset=.10, early=.02).
+    """Versioned replay derived from Phase II (onset=.10, early=.02).
 
     States can recur, reverse and skip. The running trough is only known at t.
     Missing rows end the active episode. Episodes are bounded by this history.
@@ -167,18 +168,26 @@ def replay_lifecycle(c: pd.Series, features: pd.DataFrame) -> pd.DataFrame:
     vals=features[["eligible","depth126","r5","prev5","r20","ex20","volume_ratio","r1","sigma20prior"]].to_numpy()
     cc=np.asarray(c,float)
     rows=[]; ep=0; active=False; armed=True; seen=set()
+    anchored = False
+    eps = 1e-12
     for j,(valid,d,r5,prev5,r20,ex20,vr,r1,sig) in enumerate(vals):
         # Original eligible includes SPY at t; require the exact 20-close SPY
         # path comparison when categorizing 7 v 6 in the live description.
         if not valid or not np.isfinite(d):
-            active=False;armed=True
+            active=False;armed=True;anchored=False
             rows.append({"state":None,"eligible":False});continue
         if not np.isfinite([r5,prev5,r20,ex20,vr,r1,sig]).all():
-            active=False;armed=True
+            active=False;armed=True;anchored=False
             rows.append({"state":None,"eligible":False});continue
+        # A first eligible bar already in drawdown cannot establish prior repairs.
+        if not anchored:
+            if d >= .10-eps:
+                rows.append({"state":None,"eligible":True,"left_censored":True})
+                continue
+            anchored = True
         if not active:
-            if d<.10:armed=True
-            if not armed or d<.10:
+            if d<.10-eps:armed=True
+            if not armed or d<.10-eps:
                 rows.append({"state":0,"eligible":True});continue
             seg=cc[j-125:j+1];peak_j=j-125+int(np.argmax(seg));peak=cc[peak_j]
             trough_j=peak_j+int(np.argmin(cc[peak_j:j+1]));trough=cc[trough_j]
@@ -189,20 +198,20 @@ def replay_lifecycle(c: pd.Series, features: pd.DataFrame) -> pd.DataFrame:
         else:p_since_trough=max(p_since_trough,cc[j])
         if repaired:repair_peak=max(repair_peak,cc[j])
         depth=1-cc[j]/peak; reb=cc[j]/trough-1
-        if extended and reb>=.15 and cc[j]>=.98*p_since_trough and r20>0:state=10
-        elif repaired and r5<0 and cc[j]/repair_peak-1<=-.05:state=9
-        elif reb>=.15 or (depth<=.05 and reb>=.10):state=8
-        elif r20>0 and ex20>0 and reb>=.05:state=7
-        elif r5>.02 and reb>=.03:state=6
-        elif depth>=.20 and cc[j]<=1.02*trough and r5<=-.05 and (vr>=1.5 or r1<=-2*sig):state=3
-        elif r5<=-.05 or (depth>=.15 and r5<=prev5-.02):state=2
-        elif r5<=0 and r5>=prev5+.02 and cc[j]>1.005*trough:state=4
-        elif depth>=.10 and abs(r5)<=.02 and j-trough_j>=3:state=5
+        if extended and reb>=.15-eps and cc[j]/p_since_trough>=.98-eps and r20>0:state=10
+        elif repaired and r5<0 and cc[j]/repair_peak-1<=-.05+eps:state=9
+        elif reb>=.15-eps or (depth<=.05+eps and reb>=.10-eps):state=8
+        elif r20>0 and ex20>0 and reb>=.05-eps:state=7
+        elif r5>.02+eps and reb>=.03-eps:state=6
+        elif depth>=.20-eps and reb<=.02+eps and r5<=-.05+eps and (vr>=1.5-eps or r1<=-2*sig):state=3
+        elif r5<=-.05+eps or (depth>=.15-eps and r5<=prev5-.02+eps):state=2
+        elif r5<=0 and r5>=prev5+.02-eps and reb>.005+eps:state=4
+        elif depth>=.10-eps and abs(r5)<=.02+eps and j-trough_j>=3:state=5
         else:state=1
         if state in (6,7,8,10):repaired=True;repair_peak=max(repair_peak,cc[j])
         if state in (8,10):extended=True
         first=state not in seen;seen.add(state)
-        ended=depth<=.05 or j-start+1>=252
+        ended=depth<=.05+eps or j-start+1>=252
         rows.append(dict(state=state,eligible=True,episode=ep,first_visit=first,ended=ended,
             fixed_depth=float(depth),rebound=float(reb),peak_date=str(c.index[peak_j].date()),
             known_trough_date=str(c.index[trough_j].date()),episode_start=str(c.index[start].date()),
@@ -215,7 +224,10 @@ def _state(row:pd.Series)->dict:
     out={"version":LIFECYCLE_VERSION,"state":None,"timing_state":"unknown","status":"unavailable",
         "reason":"253 contiguous valid sessions, prior liquidity and matched SPY evidence required.",
         "note":"Chronological rule-based classification of the observed price path; no buy signal or future probability."}
-    if k is None:return out
+    if k is None:
+        if pd.notna(row.get("left_censored")) and row.get("left_censored"):
+            out.update(history_limited=True, reason="History begins inside a pullback. Earlier recovery is unknown.")
+        return out
     i=int(k)
     out.update(state=STATE_NAMES[i],timing_state=TIMING_MAP[i],status="observed",reason="")
     for name in ("fixed_depth","rebound","age_sessions","trough_age","peak_age"):

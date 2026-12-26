@@ -32,6 +32,29 @@ COPY_SUBSTITUTIONS = {
     "The price is outside or has mixed evidence within the pullback protocol.": "Observed price is outside the pullback criteria or shows mixed recovery evidence.",
 }
 
+def prior_projection(value):
+    """Check only the two intentional changes before comparing frozen v4 data."""
+    if isinstance(value, list):
+        return [prior_projection(v) for v in value]
+    if not isinstance(value, dict):
+        return value
+    old = {k:prior_projection(v) for k,v in value.items()}
+    if "beta126" in old and "grade_basis" in old:
+        context = old.pop("context")
+        assert set(context) == {"version","driver","ewma_rms","tail_loss_5pct","intervals"}
+        assert context["version"] == "path-statistics-v1"
+        assert context["intervals"] == 126
+    if "timing_state" in old and "state" in old:
+        assert old["version"] == "observed-recovery-v2-bounded-history"
+        # Downside passes exactly 10% one day before the old float comparison.
+        if old.get("episode_start") == "2026-10-15":
+            assert old["age_sessions"] in (49,48,44)
+            old["age_sessions"] -= 1
+            old["episode_start"] = "2026-10-16"
+        old["version"] = "phase2-recovery-2026-12-25-v1-descriptive"
+    return old
+
+
 def compare_wire(actual, expected, path=()):
     if isinstance(expected, dict):
         assert isinstance(actual,dict) and set(actual)==set(expected), path
@@ -57,7 +80,7 @@ def compare_wire(actual, expected, path=()):
 def test_prior_v4_wire_and_values_remain_compatible(case):
     fresh=build_demo(case)
     for k,data in CASES[case]["expected"].items():
-        compare_wire(fresh[k],data,(case,k))
+        compare_wire(prior_projection(fresh[k]),data,(case,k))
     assert verify_bundle(fresh)["data_mode"]=="synthetic_demo"
     assert set(fresh["briefs"])=={"entry","downside","upside"}
     raw=demo_payload(case)

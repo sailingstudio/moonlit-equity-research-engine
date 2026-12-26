@@ -250,6 +250,9 @@ def analyze_financial_health(info:dict[str,Any], financials:pd.DataFrame, balanc
                         "lower":round(points/25*100,1),"upper":round((points+(2-count)*WEIGHT)/25*100,1),
                         "points":round(points,2),"coverage":count/2,"checks_available":count})
     score=round(lower) if n==8 and age<=MAX_AGE_DAYS else None
+    if score is not None:
+        for check in checks:
+            check["score_without_check"] = round((lower-check["points"])*8/7, 2)
     # The composite cannot hide a weak pillar. Classification is separate from
     # arithmetic: the user's visible score is not invisibly capped or reweighted.
     weakest=min((x for x in pillars if x["score"] is not None),key=lambda x:x["score"],default=None)

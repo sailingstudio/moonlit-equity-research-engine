@@ -210,7 +210,8 @@
               "value": 0.25,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 90.47
         },
         {
           "id": "operating_roa",
@@ -245,7 +246,8 @@
               "value": 0.15,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 88.47
         },
         {
           "id": "fcf_margin",
@@ -280,7 +282,8 @@
               "value": 0.2,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 90.26
         },
         {
           "id": "cash_earnings",
@@ -311,7 +314,8 @@
               "value": 0.05,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 88.47
         },
         {
           "id": "debt_service",
@@ -346,7 +350,8 @@
               "value": 8,
               "score": 0
             }
-          ]
+          ],
+          "score_without_check": 90.72
         },
         {
           "id": "current_ratio",
@@ -377,7 +382,8 @@
               "value": 2,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 89.43
         },
         {
           "id": "revenue_change",
@@ -412,7 +418,8 @@
               "value": 0.15,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 89.68
         },
         {
           "id": "margin_change",
@@ -447,7 +454,8 @@
               "value": 0.08,
               "score": 100
             }
-          ]
+          ],
+          "score_without_check": 91.81
         }
       ],
       "flags": [],
@@ -648,6 +656,13 @@
           "vol20": 0.17813287084913373,
           "vol63": 0.13558958682371963,
           "vol126": 0.10174156789419071,
+          "context": {
+            "version": "path-statistics-v1",
+            "intervals": 126,
+            "ewma_rms": 0.15503422801384834,
+            "tail_loss_5pct": 0.013165485068823443,
+            "driver": "drawdown"
+          },
           "beta126": 4.392827855516185,
           "downside20": 0.11772523954070935,
           "drawdown20": 0.07659574468085106,
@@ -662,7 +677,7 @@
           "status": "observed"
         },
         "lifecycle": {
-          "version": "phase2-recovery-2026-12-25-v1-descriptive",
+          "version": "observed-recovery-v2-bounded-history",
           "state": "confirmed_observation",
           "timing_state": "confirmed_observation",
           "status": "observed",
@@ -693,6 +708,13 @@
             "vol20": 0.18198067332327925,
             "vol63": 0.13292908886149013,
             "vol126": 0.1004275358678571,
+            "context": {
+              "version": "path-statistics-v1",
+              "intervals": 126,
+              "ewma_rms": 0.1551018023524757,
+              "tail_loss_5pct": 0.013165485068823443,
+              "driver": "drawdown"
+            },
             "beta126": 4.372836445080956,
             "downside20": 0.12635891939510766,
             "drawdown20": 0.08823529411764708,
@@ -707,7 +729,7 @@
             "status": "observed"
           },
           "lifecycle": {
-            "version": "phase2-recovery-2026-12-25-v1-descriptive",
+            "version": "observed-recovery-v2-bounded-history",
             "state": "confirmed_observation",
             "timing_state": "confirmed_observation",
             "status": "observed",
@@ -737,6 +759,13 @@
             "vol20": 0.17762501343574807,
             "vol63": 0.12146735090900466,
             "vol126": 0.09503628027476932,
+            "context": {
+              "version": "path-statistics-v1",
+              "intervals": 126,
+              "ewma_rms": 0.1548437444690606,
+              "tail_loss_5pct": 0.013165485068823443,
+              "driver": "drawdown"
+            },
             "beta126": 4.264141216241581,
             "downside20": 0.15457434073041001,
             "drawdown20": 0.132,
@@ -751,7 +780,7 @@
             "status": "observed"
           },
           "lifecycle": {
-            "version": "phase2-recovery-2026-12-25-v1-descriptive",
+            "version": "observed-recovery-v2-bounded-history",
             "state": "early_repair",
             "timing_state": "early_repair",
             "status": "observed",
@@ -9645,6 +9674,8 @@
     ],
     "comparisons": {
       "trailing": {
+        "log_mad": 0.04922003640662642,
+        "log_robust_z": -3.0502484138537103,
         "value": 24.0,
         "peer_median": 30.0,
         "gap": -0.19999999999999996,
@@ -9653,6 +9684,8 @@
         "class": "below"
       },
       "forward": {
+        "log_mad": 0.041690804469525666,
+        "log_robust_z": -3.4352425407605067,
         "value": 19.0,
         "peer_median": 23.5,
         "gap": -0.19148936170212771,
@@ -9973,7 +10006,9 @@
       "reference_start": "2023-12-01",
       "reference_end": "2026-11-30",
       "first_date": "2023-12-29",
-      "last_date": "2026-11-30"
+      "last_date": "2026-11-30",
+      "log_mad": 0.023556812522018244,
+      "log_robust_z": -8.93449331715063
     },
     "research_generation": "2026-12-25T01:00:00+00:00",
     "market_as_of": "2026-12-24"

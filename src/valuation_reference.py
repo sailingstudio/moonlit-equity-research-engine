@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime,timezone
 from math import isfinite
 from statistics import median
+from src.path_statistics import robust_reference
 from zoneinfo import ZoneInfo
 from typing import Any
 from collections.abc import Mapping
@@ -172,7 +173,7 @@ def compare_valuation(target:dict[str,Any],peers:dict[str,dict[str,Any]],group:s
             gap=_num(gap)
         eps=GAP_BOUNDARY_EPSILON if business_aware else 0.
         classification="below" if gap is not None and gap<=-GAP_REFERENCE+eps else "above" if gap is not None and gap>=GAP_REFERENCE-eps else "near" if gap is not None else "unknown"
-        base["comparisons"][horizon]={"value":ratio,"peer_median":mid,"gap":gap,"available":count,"expected":len(requested),"class":classification}
+        base["comparisons"][horizon]={**(robust_reference(values,ratio) if mid is not None else {}),"value":ratio,"peer_median":mid,"gap":gap,"available":count,"expected":len(requested),"class":classification}
     a=base["comparisons"]["trailing"]["class"];b=base["comparisons"]["forward"]["class"]
     if a=="unknown" and b=="unknown":return {**base,"reason":"Target or same-date peer coverage insufficient (minimum 3 and 75%)."}
     words={"below":"Below peers","near":"Near peers","above":"Above peers"}

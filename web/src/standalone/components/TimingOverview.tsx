@@ -23,6 +23,7 @@ const lifecycle:Record<string,[string,string]> = {
 const fallback=['Not assessed','The recovery stage cannot be assessed from available data.'] as const
 const phase = (e:Evidence, fictional=false):readonly [string,string] => {
  const l=e.market.current?.lifecycle
+ if(l?.history_limited)return ["Limited history","The first usable session was already in a pullback. Earlier recovery is unknown."]
  const stage=l?.status==='observed'&&l.state?lifecycle[l.state]??fallback:fallback
  return [fictionalDisplay(stage[0],fictional)??stage[0],fictionalDisplay(stage[1],fictional)??stage[1]]
 }
@@ -78,6 +79,8 @@ export function TimingOverview({data,e,fictional=false}:{data:ResearchPayload;e:
      <div className="sg-reading-label"><span>03</span> Historical price risk</div>
      <strong className={number(r?.vol63)?"sg-reading-number":"sg-reading-state"}>{number(r?.vol63)?pct(r.vol63):'Not assessed'}</strong>
      <p>Annualized volatility · 63 daily returns</p>
+     {r?.context&&number(r.context.ewma_rms)&&number(r.context.tail_loss_5pct)&&<small>126 daily returns · Annualized RMS (20-session half-life) {pct(r.context.ewma_rms)} · Mean loss in the worst 5% of days {pct(r.context.tail_loss_5pct)}. Negative loss means a gain.</small>}
+     {r?.context?.driver&&!withheld&&<small>Band set by {r.context.driver==="both"?"both measures":r.context.driver==="downside"?"downside variation":"maximum drawdown"}.</small>}
      <div className="sg-risk-block"><span className="sg-risk-caption">Separate risk band · last 20 closes</span><RiskScale grade={r?.grade}/></div>{withheld&&<div className="sg-withheld"><span>20-close downside variability</span><b>{pct(r?.downside20)}</b></div>}
      <div className="sg-reading-foot"><span>Maximum drawdown over 20 closes</span><b>{pct(r?.drawdown20)}</b></div>
      <small>{withheld??(r?.grade?r.grade+' · Worse of the drawdown and downside-variability bands; not total investment risk. ':'')} <strong>Not a future loss probability.</strong></small>
