@@ -33,7 +33,13 @@ export type DataProvenancePayload = {
   sources:Array<{name:string;provider:string;basis:string;retrieved_at:string|null;observation:string|null;status:string;currency:string|null;observations:number|null;note?:string|null}>
 }
 
+export type LifecycleObservation={status:string;state?:string|null;timing_state?:string|null;history_limited?:boolean;fixed_depth?:number|null;rebound?:number|null;peak_date?:string|null;known_trough_date?:string|null;age_sessions?:number|null}
+export type TimelineRow={date:string;adjusted_close:number|null;depth126:number|null;return20:number|null;spy_excess20:number|null;quadrant:string|null;lifecycle:LifecycleObservation}
+export type VolatilityOutlook={version:string;status:string;reason?:string;as_of?:string;horizon?:number;annualized_volatility?:number;reference?:number;intercept?:number;contributions?:Record<string,number>;historical_range?:{lower:number;upper:number;dates:number;through:string}|null;model_sha256?:string;training_end?:string;systematic63?:number;residual63?:number}
+export type MarketPresentation={version:string;ticker:string;research_generation:string;as_of:string|null;timeline?:{version:string;as_of:string;lifecycle_version:string;rows:TimelineRow[];note:string}|null;risk_explanation?:{version:string;as_of:string;model_sha256:string;features:{name:string;group:string;value:number;standardized_clipped:number;coefficient:number;contribution:number}[]}|null}
+
 export type ResearchPayload = {
+  market_presentation?:MarketPresentation
   financial_health?:FinancialHealthPayload
   valuation_target?:ValuationQuote
   data_spine?:DataProvenancePayload

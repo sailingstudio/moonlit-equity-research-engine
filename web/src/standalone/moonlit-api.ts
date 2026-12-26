@@ -1,3 +1,6 @@
+import type { ModelValidationResult } from './components/ModelValidation'
+import type { StrategyLabResult } from './components/StrategyLab'
+import type { HistoricalPatternsResult, StudyFilters } from './components/HistoricalPatterns'
 import type { TimingPayload } from './components/TimingCheck'
 import type { ResearchPayload, ValuationPayload } from '../lib/api'
 
@@ -47,6 +50,13 @@ async function request<T>(path: string, init?: RequestInit, timeoutMs?: number):
 }
 
 export const moonlitApi = {
+  historicalPatterns: (ticker:string,asOf:string,filters:StudyFilters,fictional:boolean) => {
+    const query=new URLSearchParams({ticker,as_of:asOf,fictional:String(fictional),...Object.fromEntries(Object.entries(filters).map(([k,v])=>[k,String(v)]))});return request<HistoricalPatternsResult>(`/api/historical-patterns?${query}`,undefined,30000)
+  },
+  strategyLab: (ticker:string,asOf:string,filters:StudyFilters,costBps:number,fictional:boolean) => {
+    const query=new URLSearchParams({ticker,as_of:asOf,cost_bps:String(costBps),fictional:String(fictional),...Object.fromEntries(Object.entries(filters).map(([k,v])=>[k,String(v)]))});return request<StrategyLabResult>(`/api/strategy-lab?${query}`,undefined,60000)
+  },
+  modelValidation: (digest:string,trainingEnd:string,asOf:string)=>request<ModelValidationResult>(`/api/model-validation?${new URLSearchParams({model_sha256:digest,training_end:trainingEnd,as_of:asOf})}`,undefined,10000),
   previewConfig: () => request<PreviewConfig>('/api/preview/config'),
   authorizeProvider: (token:string) => request<PreviewConfig>('/api/preview/provider-authorization',{method:'POST',body:JSON.stringify({acknowledge_provider_rights:true,csrf_token:token})}),
   demo: (name:string) => request<TimingPayload>(`/api/demo/${encodeURIComponent(name)}`),

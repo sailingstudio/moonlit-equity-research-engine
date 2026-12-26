@@ -183,7 +183,7 @@ def load_model(path):
     return m, hashlib.sha256(raw).hexdigest()
 
 
-def readout(path, prices, spy, session):
+def readout(path, prices, spy, session, *, presentation=None):
     """An invalid or future-trained optional model never invalidates observed facts."""
     missing = dict(version=VERSION, status="unavailable", horizon=HORIZON)
     try:
@@ -225,6 +225,13 @@ def readout(path, prices, spy, session):
         contributions = {
             k: float(effects.loc[list(v)].sum()) for k, v in groups.items()
         }
+        if presentation is not None:
+            raw_values=last.iloc[0]
+            presentation.update(version="risk-explanation-v1",as_of=session,model_sha256=digest,
+                features=[{"name":name,"group":group,"value":float(raw_values[name]),
+                    "standardized_clipped":float(np.clip((raw_values[name]-model["center"][FEATURES.index(name)])/model["scale"][FEATURES.index(name)],-6,6)),
+                    "coefficient":model["coef"][FEATURES.index(name)],"contribution":float(effects[name])}
+                    for group,names in groups.items() for name in names])
         band = model.get("error_band")
         return dict(
             version=VERSION,
@@ -266,9 +273,9 @@ def readout(path, prices, spy, session):
         }
 
 
-def attach_outlook(market, prices, spy, path):
+def attach_outlook(market, prices, spy, path, *, presentation=None):
     """Only attach to a verified current equity result. No fallback to a different model."""
     current = market.get("current") or {}
     risk = current.get("risk") or {}
     if path and risk.get("grade") and market.get("as_of"):
-        risk["outlook"] = readout(path, prices, spy, market["as_of"])
+        risk["outlook"] = readout(path, prices, spy, market["as_of"], presentation=presentation)

@@ -7,4 +7,4 @@ __all__ = ['verify_bundle', 'verify_source', 'VerificationError', 'read_security
 from .agent_tools import tool_manifest, invoke_tool
 
 __all__ += ['tool_manifest', 'invoke_tool']
-__version__ = '5.1.0'
+__version__ = '5.2.0'

@@ -6,38 +6,54 @@
 
 Moonlit is a local equity research workbench and Python toolkit. Trace a stock’s decline and recovery, compare it with its industry, and inspect the earnings and assumptions behind its valuation. The browser, Python client and AI tools can all use the same dated record.
 
-[Run the offline example](#try-it-offline) · [Open the workbench](#run-the-browser-workbench) · [Explore the methods](docs/METHODOLOGY.md) · [Use the API](docs/AGENT-INTEGRATION.md)
+[Run the offline example](#try-it-offline) · [Open the workbench](#run-the-browser-workbench) · [Explore the methods](docs/METHODOLOGY.md) · [Research workbench](docs/RESEARCH-WORKBENCH.md) · [Use the API](docs/AGENT-INTEGRATION.md)
 
-## New in 5.1.0
+## Research workbench · 5.2
 
-**Estimate next-month volatility with your own data.** The [risk model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the recent price path. Test it against six alternatives on later dates and separate stocks. Inspect how often realized volatility falls inside its historical error range. Run the fictional example with `python -m scripts.demo_range_risk` after installing the workbench dependencies.
+**A clearer way to read a stock's evidence.** Four independent instruments put price position, historical risk, volatility and annual company health at a glance. Explore the chronological market structure, conditional historical patterns, company valuation and model validation without combining them into a single recommendation.
 
-**See what moves the valuation.** The [analyst comparison](docs/ANALYST-TARGETS.md) reconstructs monthly targets, caps each firm's influence and reports the assessment with and without analyst input. The example uses fictional firms.
+![Moonlit 5.2 research overview showing interactive price, risk, volatility and financial health instruments. The example uses generated data.](docs/media/market-evidence.png)
 
-![Company assessment with six monthly targets and a breakdown of the four contributing firms](docs/media/analyst-targets.png)
+*Actual desktop workbench, fictional DEMO-E data. The same calculation pipeline is available for authorized real-stock research.*
 
-[Screen factors within industries](docs/METHODOLOGY.md#testing-a-monthly-factor) · [Compare equal starting amounts after costs](docs/RANGE-RISK.md#compare-equal-starting-amounts)
+## Explore a real company
 
-## Reading a rebound
+Try **Amkor Technology (NASDAQ: AMKR)** as a research case. Open the [local workbench](http://127.0.0.1:8765/#/research/AMKR) after [starting the server](#run-the-browser-workbench), then choose **Research AMKR** and authorize the first request. The engine retrieves available market and company evidence for the latest verified completed session. No market history is bundled; users bring their own data rights.
 
-**How much of a recovery is specific to the company?** In the fictional example below, DEMO-E has gained 4.2% over 20 closes. It still trades 22.2% below its 126-session high. You can compare the move with the market and industry over the same dates, inspect recent downside risk, then check whether the valuation tells a similar story.
+Start with these questions: how far is the stock from its rolling high? Is its observed episode still declining or beginning to repair? How do historical risk, industry-relative performance and valuation disagree? If you configure a local historical dataset, explore comparable historical episodes and test frozen entry policies on that cohort.
 
-![Actual Moonlit workbench showing fictional DEMO-E: 22.2% below the recent highest adjusted close; a rebound with benchmark outperformance; and 13.6% historical annualized volatility with an observed R2 band.](docs/media/market-evidence.png)
-
-*Fictional prices and company data, processed by the same calculation code used for a real research request.*
+## From observation to research
 
 | Question | Where to look |
 | --- | --- |
-| Did the rebound hold? | **Market evidence** tracks the peak, the lowest close observed so far and any renewed decline. |
-| Has risk changed? | **Research conclusion** compares recent weighted variation with 63-session volatility and shows the average loss on the worst 5% of days. |
-| What supports the valuation? | **Company & valuation** shows dated financial checks, peer and historical P/E, and eligible firm targets with their weights. |
+| Did the rebound hold? | **Market & risk** overlays chronological lifecycle states on the adjusted-price path and separates the fixed episode peak from the rolling 126-close high. |
+| Has risk changed? | **Market & risk** separates historical risk bands from the optional, locally trained volatility estimate. Inspect the estimate, empirical error range and additive feature contributions. |
+| What followed similar market conditions? | **[Historical patterns](docs/HISTORICAL-PATTERNS.md)** queries a user-authorized local historical dataset for conditional return distributions, downside and individual event paths. The fictional example works offline. The separate [entry timing lab](docs/STRATEGY-LAB.md) compares frozen hypothetical policies using matched execution assumptions and costs. |
+| What supports the valuation? | **Company & valuation** shows dated financial checks, peer and historical P/E, and eligible firm targets with their weights, plus editable earnings/multiple scenarios. |
 | Can I check a claim? | **Evidence Passport** records the measurements, dates, source details and calculation versions in JSON. |
+
+<details>
+<summary><strong>Explore market structure, historical patterns and model reasoning</strong></summary>
+
+![Chronological market structure and recovery matrix; generated example.](docs/media/market-structure.png)
+
+![Conditional event outcomes, distribution and downside; generated example.](docs/media/historical-patterns.png)
+
+![Matched hypothetical entry-policy comparison; generated example.](docs/media/entry-lab.png)
+
+The historical event explorer and entry timing laboratory use a separate user-authorized dataset; the offline case uses generated histories.
+
+![Volatility model estimate, historical error range and additive feature contributions. A separately generated test model is used.](docs/media/risk-intelligence.png)
+
+A trained volatility model and its matching validation report can be configured locally. No trained market model or historical dataset is bundled.
+
+</details>
 
 <details>
 <summary><strong>See the mobile interface</strong></summary>
 <br/>
 <p align="center">
-  <img src="docs/media/mobile-preview.png" width="350" alt="Moonlit mobile browser interface with its offline fictional example and Evidence Passport download." />
+  <img src="docs/media/mobile-preview.png" width="350" alt="Moonlit mobile browser interface with its fictional research instruments." />
 </p>
 </details>
 
@@ -45,16 +61,20 @@ Moonlit is a local equity research workbench and Python toolkit. Trace a stock�
 <summary><strong>See the relative valuation view</strong></summary>
 <br/>
 
+![Annual financial health and eight source checks using generated financial inputs.](docs/media/financial-health.png)
+
 ![Actual relative valuation panel showing fictional peer multiples and reconstructed 36-month valuation history.](docs/media/relative-valuation.png)
 
 *Four fictional peers and 36 fictional historical month-end P/E observations use the production comparison methods. The example also includes all eight financial health checks and six dated filing-format metrics. These are not actual issuer filings.*
+
+![Selected analyst targets and firm weights for the generated miniature case.](docs/media/analyst-targets.png)
 </details>
 
-## What goes into the assessment
+## Research-derived methods
 
 Moonlit keeps the original peak fixed while a pullback unfolds. Two shares can finish 19% below their highs on different paths. A move from 100 to 90 to 81 is a continuing decline. A move from 100 to 80 to 90 to 81 includes a failed rebound. The [replay code](src/market_evidence.py) tracks that distinction using only information available at each close.
 
-The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. An analyst revision can change the valuation assessment while those accounts stay the same.
+The [local volatility model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the price path. Its optional locally trained estimate is inspectable alongside six simpler comparisons, an empirical historical error range and additive feature contributions. The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. An analyst revision can change the valuation assessment while those accounts stay the same.
 
 For independent testing, [run the offline study](docs/METHODOLOGY.md#offline-study) on your own daily data. It compares price stages and risk measurements against common baselines on later dates. The project makes no claim of excess returns.
 
@@ -118,7 +138,7 @@ unset MOONLIT_ENABLE_PROVIDER_READS MOONLIT_ENABLE_FULL_DETAIL MOONLIT_ENABLE_RE
 python -m uvicorn server.moonlit_main:app --host 127.0.0.1 --port 8765 --no-proxy-headers
 ```
 
-Open [the local workbench](http://127.0.0.1:8765) and choose **Open full fictional workbench**. To research a real company, enter its ticker, choose **Research** and confirm your data rights. The first authorized query enables Yahoo Finance via yfinance for this session. Additional context loads on request. Restarting the server clears authorization. See [data controls](docs/DATA-RIGHTS.md) for provider terms and agent configuration.
+Open [the local workbench](http://127.0.0.1:8765) and choose **Open full fictional workbench**. To research a real company, try [AMKR](http://127.0.0.1:8765/#/research/AMKR), choose **Research AMKR** and confirm your data rights. The first authorized query enables Yahoo Finance via yfinance for this session. Additional context loads on request. Restarting the server clears authorization. See [data controls](docs/DATA-RIGHTS.md) for provider terms and agent configuration.
 
 ## Use with an AI or notebook
 

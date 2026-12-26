@@ -112,3 +112,27 @@ def test_registry_no_weight_or_duplicate_rank():
     r=registry();assert len({f["id"] for f in r["factors"]})==len(r["factors"])
     assert r["timing_score"] is None and "legacy_rank_weights_changed" not in r
     assert r["exact_rank_dependency"]["same_rank_as"]=="return20"
+
+
+def test_workbench_timeline_is_additive_and_prefix_exact(bars):
+    a,m=bars; p={}
+    core=compute_market(a,{'SPY':m},spine(),instrument_scope='full_equity',currency='USD',presentation=p)
+    assert core == market(a,m)
+    assert p['version']=='market-timeline-v1' and len(p['rows'])==252
+    assert p['rows'][-1]['lifecycle']==core['current']['lifecycle']
+    assert p['rows'][-1]['return20']==core['current']['return20']
+    assert p['rows'][-1]['spy_excess20']==core['current']['spy_excess20']
+    assert p['rows'][-1]['depth126']==core['current']['depth126']
+    for i in [3,20,126,251]:
+        selected=p['rows'][i];day=selected['date']; earlier={}
+        result=compute_market(a,{'SPY':m},spine(day),instrument_scope='full_equity',currency='USD',presentation=earlier)
+        assert earlier['rows'][-1]==selected
+        assert result['current']['lifecycle']==selected['lifecycle']
+    # Display data are not included in the portable evidence contract.
+    raw=make_payload(bars); before=build_evidence(raw)
+    raw['market_presentation']={'timeline':p}
+    assert build_evidence(raw)==before
+    stale={};compute_market(a,{'SPY':m},spine(status='behind'),instrument_scope='full_equity',currency='USD',presentation=stale)
+    assert not stale
+    gap={};compute_market(a,{'SPY':m.drop(m.index[-4])},spine(),instrument_scope='full_equity',currency='USD',presentation=gap)
+    assert gap['rows'][-1]['spy_excess20'] is None and gap['rows'][-1]['quadrant'] is None

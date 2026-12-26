@@ -1,6 +1,6 @@
 # How selected analyst targets affect valuation
 
-Open **Company & valuation** or request additional context in **Market evidence**. The fictional workbench uses four invented firms. For a live USD equity, the authorized detail request uses Yahoo Finance rating events when the provider supplies dated, firm-level targets. Coverage varies. Moonlit never substitutes the provider’s aggregate target for missing firm records.
+Open **Company & valuation** or request additional context in **Overview**. The fictional workbench uses four invented firms. For a live USD equity, the authorized detail request uses Yahoo Finance rating events when the provider supplies dated, firm-level targets. Coverage varies. Moonlit never substitutes the provider’s aggregate target for missing firm records.
 
 ## Reading the result
 

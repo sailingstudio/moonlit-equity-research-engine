@@ -1,8 +1,22 @@
 # Release status
 
-**Moonlit Equity Research Engine · 5.1.0 source edition.**
+**Moonlit Equity Research Engine · 5.2.0 source edition.**
 
 Moonlit is a reproducible security evidence engine, not a financial-data subscription, personalized investment service, or validated predictor.
+
+## Changes in 5.2.0
+
+- Desktop-first instrument-led research overview, chronological price lifecycle, recovery matrix, distinct observed and estimated volatility inputs, and model contribution chart.
+- Local [conditional historical event research](HISTORICAL-PATTERNS.md) and [matched entry experiment](STRATEGY-LAB.md), using operator-authorized data or generated offline histories.
+- Editable valuation scenarios, optional matched aggregate model validation, and separate Data Spine/Evidence Passport.
+- Quiet neutral surfaces, compact fictional-data label, readable disclosure footer, and market/data-rights controls. [Workbench methods](RESEARCH-WORKBENCH.md) preserve dated evidence semantics. The local AMKR research workflow is an example of a real request; no provider snapshot or model weights are distributed.
+
+### 5.2.0 acceptance
+
+- 403 automated Python tests passed on Linux; one upstream deprecation warning. The locked frontend dependency installation, production build and offline first-use browser acceptance passed. Five frozen receipts match the selected public-source files.
+- Desktop, tablet and narrow layouts were exercised throughout instrument navigation, historical filters, valuation sensitivity, model details and Evidence Passport exports. The new offline example preserves the existing record and explicitly labels generated inputs.
+- A fresh private provider-backed AMKR research run returned a current completed-session record (24 December 2026), including the chronological timeline and matching optional local volatility estimate. The full/core records reconciled and the research view was checked using those saved same-generation responses. Its independently stored historical inputs, provider output and model remain private. Availability varies by source and entitlement.
+- Public screenshots use generated data only; the AMKR walkthrough makes an explicit local research request rather than bundling third-party quotes. No trading, brokerage or hosted service is added.
 
 ## Changes in 5.1.0
 
@@ -17,7 +31,7 @@ The [offline study](METHODOLOGY.md#offline-study) compares classification and ri
 ## Included
 
 - Local browser workbench with fictional-first onboarding and five generated cases, including a complete operating-company example. Initial Watchlist security identifiers are examples only. No automatic market-provider request on initial navigation. The default Yahoo provider is available through the normal search workflow: the first real query includes an explicit rights acknowledgment, with a session-only Workbench permission separate from the isolated agent service. No market data is fetched until the operator explicitly submits the authorized research request.
-- Dependency-free Python SDK and CLI 5.0.1 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
+- Dependency-free Python SDK and CLI 5.2.0 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
 - Dated, separate market and business observations, explicit missing evidence, opt-in completed-bar cache and separately opt-in persistent observation history.
 - Native OHLC geometry and explicit instrument identity checks; validated provider-facing ticker inputs; bounded local state and navigation generation checks.
 - No actual market-derived cohort reference data, historical research datasets or aggregate tables are bundled. Risk bands and other current observations do not depend on them.

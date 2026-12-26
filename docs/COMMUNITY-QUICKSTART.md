@@ -76,7 +76,7 @@ Open [http://127.0.0.1:8765](http://127.0.0.1:8765) in a browser on the same mac
 
 1. Choose **Open full fictional workbench**. The initial fictional case has example values in the market, company and valuation sections.
 2. Compare Entry, Downside and Upside review. The evidence identity and measurements stay the same; only research framing changes.
-3. Open Company & valuation, inspect peer and historical P/E, then view the Data Spine in the detailed evidence sections.
+3. Open **Market & risk** and move the lifecycle date slider, compare the two drawdown definitions and inspect the recovery matrix. The optional volatility estimate appears only with a valid local model. Open **Historical patterns** for generated example event distributions and the separate Entry timing lab (real event research requires a [local dataset](HISTORICAL-PATTERNS.md)). Open **Company & valuation** for peer and historical P/E and illustrative valuation scenarios, then **Evidence & validation** for measured facts, Data Spine and optional matching local model validation.
 4. Download the Evidence Passport. Use `python -m moonlit_sdk verify FILE.json` with the exported file, then run an exact claim check as above.
 5. Return to the examples and choose **Missing evidence**. Moonlit should show unavailable measurements rather than estimate them.
 6. Open Watchlist to see six editable example securities (TSM, ASML, AAPL, PFE, BN and CRH). Opening the list is offline; market refresh requires explicit permission and action. Your existing list is never replaced.

@@ -9,7 +9,7 @@ const riskBands = [
 
 export function MethodPage() {
   const [params]=useSearchParams()
-  useEffect(()=>{if(params.get("section")==="quickstart"){const timer=window.setTimeout(()=>document.getElementById("quickstart")?.scrollIntoView({block:"start"}),100);return()=>window.clearTimeout(timer)}},[params])
+  useEffect(()=>{const section=params.get("section");if(section==="quickstart"||section==="research-rights"){const timer=window.setTimeout(()=>document.getElementById(section)?.scrollIntoView({block:"start"}),100);return()=>window.clearTimeout(timer)}},[params])
   return <div className="page wb-method">
     <header className="wb-header">
       <div><span className="wb-index">Moonlit Equity Research Engine</span><h2>Method</h2><p>A research tool by Sailing Studio for investors, analysts and AI-assisted research.</p></div>
@@ -30,10 +30,10 @@ export function MethodPage() {
       <h3>Separate the evidence. Keep the judgment yours.</h3>
       <p>Moonlit measures the price path, recovery, risk, valuation and company information separately. A large decline is not proof of undervaluation, a rebound is not a forecast, and strong business results cannot cancel observed market risk.</p>
       <div className="community-method-grid">
-        <div><span>01</span><h4>Read</h4><p>In the offline preview, choose a fictional example. For a real security, an authorized local operator must enable eligible data sources. Review Market evidence and the completed evidence date, then inspect Price &amp; volume and Company &amp; valuation.</p></div>
+        <div><span>01</span><h4>Read</h4><p>Start with the fictional example, or research a real ticker and confirm your provider rights with the first request. Read Overview and its completed evidence date, then inspect Market &amp; risk, Historical patterns and Company &amp; valuation.</p></div>
         <div><span>02</span><h4>Interpret</h4><p>Entry review, Downside review and Upside review reorder the same facts and questions. The underlying measurements and record identity stay the same. Your watchlist is only a shortlist.</p></div>
-        <div><span>03</span><h4>Cross-check</h4><p>Load available industry, valuation and filing references separately. Compare the readings with your own investment thesis.</p></div>
-        <div><span>04</span><h4>Verify</h4><p>Open the evidence drawer for definitions, sources and coverage. Copy the research summary or export the exact Evidence Passport for verification.</p></div>
+        <div><span>03</span><h4>Cross-check</h4><p>Load available industry, valuation and filing references separately. Compare the readings with your own investment thesis. Historical Patterns uses a separate local dataset of authorized prices; its Entry timing lab compares frozen hypothetical entry rules with the same horizon and costs. The valuation matrix illustrates editable assumptions.</p></div>
+        <div><span>04</span><h4>Verify</h4><p>Open Evidence &amp; validation for definitions, sources and coverage. Copy the research summary or export the exact Evidence Passport for verification.</p></div>
       </div>
       <p className="wb-note">No account holdings, cost basis, order decisions, combined ranking or recommendation enter this research engine.</p>
     </section>
@@ -107,7 +107,12 @@ export function MethodPage() {
         <div><span>Accounts</span><h4>Which check drives the result?</h4><p>For complete statements, omit each of the eight checks in turn. A wide range indicates that the annual score depends heavily on individual measures. Analyst opinions never alter reported financial health.</p></div>
       </div>
       <p>Moonlit began as a personal financial analysis tool. After several rounds of experiments and revisions, the fifth generation became the first public release.</p>
-      <p className="wb-note">See docs/METHODOLOGY.md for formulas and research limits. The application does not forecast investment returns.</p>
+      <p className="wb-note">See docs/METHODOLOGY.md for formulas and research limits.</p>
+    </section>
+    <section className="wb-panel" id="research-rights">
+      <h3>Research use &amp; data rights</h3>
+      <p>Moonlit is a research tool, not investment advice or a trading service. Historical findings and fitted volatility estimates do not establish future returns. Users retain their own investment judgment.</p>
+      <p>Covered original software is licensed under Apache-2.0. Provider data, third-party materials and brand marks have separate rights. Use and redistribution of market data require appropriate authorization. See <code>docs/DATA-RIGHTS.md</code>, <code>LICENSE-SCOPE.md</code> and <code>TRADEMARKS.md</code> in the source checkout.</p>
       <p><a href="/third-party-notices.txt" target="_blank" rel="noreferrer">Third-party software and font notices</a></p>
     </section>
   </div>

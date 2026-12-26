@@ -4,6 +4,9 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import { MoonlitApp } from './standalone/MoonlitApp'
 import './standalone/moonlit-standalone.css'
+import './standalone/moonlit-editorial.css'
+import './standalone/moonlit-chromatic.css'
+import './standalone/moonlit-instruments.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -1,6 +1,7 @@
 """Train and evaluate a private 21-session risk model on authorized daily OHLCV."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -201,16 +202,39 @@ if __name__ == "__main__":
     cli.add_argument("bars", type=Path)
     cli.add_argument("--first-year", type=int, required=True)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--validation-report", type=Path, help="Optional aggregate walk-forward validation JSON sidecar")
     cli.add_argument(
         "--start", help="First training signal date (supply earlier bars for lookback)"
     )
     args = cli.parse_args()
+    from src.model_validation import file_sha256, make_validation_report
+
+    if args.validation_report and (args.validation_report.exists() or args.validation_report.resolve() == args.output.resolve()):
+        cli.error("Validation report output must be a new file, separate from the model")
+    dataset_digest = file_sha256(args.bars) if args.validation_report else None
     bars = pd.read_csv(args.bars, parse_dates=["date"], dtype={"ticker": str})
+    if dataset_digest is not None and dataset_digest != file_sha256(args.bars):
+        cli.error("Input CSV changed while being read")
     data = panel(bars)
     if args.start:
         data = data[data.date >= pd.Timestamp(args.start)]
     folds = walk_forward(data, args.first_year)
-    print(json.dumps(summarize(folds), indent=2, allow_nan=False))
+    scores = summarize(folds)
+    print(json.dumps(scores, indent=2, allow_nan=False))
     model = final_model(data, folds, bars.date.max())
-    with args.output.open("x", encoding="utf-8") as file:
-        json.dump(model, file, allow_nan=False, indent=2)
+    model_bytes = json.dumps(model, allow_nan=False, indent=2).encode("utf-8")
+    report_bytes = None
+    if args.validation_report:
+        report = make_validation_report(
+            model=model, model_sha256=hashlib.sha256(model_bytes).hexdigest(),
+            dataset_sha256=dataset_digest, data_start=str(bars.date.min().date()),
+            data_end=str(bars.date.max().date()), first_test_year=args.first_year,
+            training_signal_start=str(pd.Timestamp(args.start).date()) if args.start else None,
+            folds=folds, scores=scores,
+        )
+        report_bytes = json.dumps(report, allow_nan=False, indent=2).encode("utf-8")
+    with args.output.open("xb") as file:
+        file.write(model_bytes)
+    if args.validation_report:
+        with args.validation_report.open("xb") as file:
+            file.write(report_bytes)

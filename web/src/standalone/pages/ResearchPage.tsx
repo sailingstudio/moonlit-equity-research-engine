@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowRight, Building2, ChartNoAxesCombined, MoonStar, Star, ShieldCheck, Target, TrendingUp } from 'lucide-react'
+import { ArrowRight, Star, ShieldCheck, Target, TrendingUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ErrorState, LoadingState } from '../../components/States'
@@ -8,19 +8,16 @@ import { moonlitApi, type IntradayPayload, type WatchlistPayload } from '../moon
 import { SourceAccess } from '../components/SourceAccess'
 import { SecuritySearch } from '../components/SecuritySearch'
 import { OfflineDemo } from '../components/OfflineDemo'
+import { HistoricalPatterns } from '../components/HistoricalPatterns'
 import { TimingCheck } from '../components/TimingCheck'
 import { DataProvenance } from '../components/DataProvenance'
-import { PriceSignalsTab, FundamentalsTab } from '../components/ResearchEvidenceTabs'
+import { FundamentalsTab } from '../components/ResearchEvidenceTabs'
 import { quotePrice, savedMarketObservation, marketStateLabel } from '../workbench-evidence'
 import { fullMoonAsset } from '../moon-phases'
 import { allowResearchRequest, researchWasRequested, rememberResearchTicker } from '../research-session'
 import { Wordmark } from '../MoonlitShell'
 
-const researchTabs = [
-  { id: 'timing', label: 'Market evidence', icon: MoonStar },
-  { id: 'signals', label: 'Price & volume', icon: ChartNoAxesCombined },
-  { id: 'fundamentals', label: 'Company & valuation', icon: Building2 },
-] as const
+import { ResearchSectionNav, researchTabs } from '../components/ResearchSectionNav'
 
 export function ResearchPage() {
   const { ticker: rawTicker } = useParams()
@@ -36,6 +33,7 @@ export function ResearchPage() {
   const startResearch=()=>{allowResearchRequest(ticker);setIntentVersion(x=>x+1)}
   const openResearch=(next:string)=>{allowResearchRequest(next);navigate(`/research/${next}`)}
   const activeTab = researchTabs.some((tab) => tab.id === searchParams.get('tab')) ? searchParams.get('tab')! : 'timing'
+  const selectTab=(id:string)=>{setSearchParams({tab:id});window.scrollTo({top:0});requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.moonlit-research-tabs button[aria-current="page"]')?.focus({preventScroll:true}))}
   const query = useQuery({ queryKey: ['moonlit-research', ticker], queryFn: () => moonlitApi.research(ticker), enabled: providerRequestAllowed, staleTime: Infinity, refetchOnMount:false, retryOnMount:false, retry:false })
   const valuationQuery=useQuery({queryKey:['moonlit-valuation',ticker,query.data?.fetched_at],queryFn:()=>moonlitApi.valuation(ticker),enabled:providerRequestAllowed&&!!query.data&&activeTab==='fundamentals',staleTime:Infinity,refetchOnMount:false,retryOnMount:false,retry:false})
   const intradayQuery = useQuery({ queryKey: ['moonlit-intraday', ticker], queryFn: () => moonlitApi.intraday(ticker), enabled: providerRequestAllowed, staleTime: Infinity, refetchOnMount:false, retryOnMount:false, retry: false })
@@ -93,12 +91,10 @@ export function ResearchPage() {
     </header>
 
 
-    <nav className="moonlit-research-tabs" aria-label="Research sections">
-      {researchTabs.map((tab) => { const Icon = tab.icon; return <button type="button" key={tab.id} className={activeTab === tab.id ? 'active' : ''} aria-current={activeTab===tab.id?'page':undefined} onClick={() => setSearchParams({ tab: tab.id })}><Icon size={20} strokeWidth={1.7} aria-hidden="true" /><span>{tab.label}</span></button> })}
-    </nav>
+    <ResearchSectionNav active={activeTab} onSelect={selectTab}/>
 
-    {activeTab==='timing'&&<TimingCheck key={data.ticker} data={data} onRefresh={()=>refresh.mutate({symbol:ticker,previousDate:data.data_spine?.completed_market_date})}/>}
-    {activeTab==='signals'&&<PriceSignalsTab data={data}/>}
+    <div hidden={activeTab==='fundamentals'||activeTab==='patterns'}><TimingCheck view={activeTab==='signals'?'market':activeTab==='evidence'?'evidence':'overview'} key={data.ticker} data={data} onNavigate={selectTab} onRefresh={()=>refresh.mutate({symbol:ticker,previousDate:data.data_spine?.completed_market_date})}/></div>
+    <div hidden={activeTab!=='patterns'}><HistoricalPatterns active={activeTab==='patterns'} key={data.ticker+':'+data.fetched_at} data={data}/></div>
     {activeTab==='fundamentals'&&<FundamentalsTab data={data} valuation={valuation} valuationLoading={valuationPending} valuationError={valuationError} onRetryValuation={()=>candidate&&!valuation?query.refetch():valuationQuery.refetch()}/>}
     <DataProvenance spine={data.data_spine} busy={query.isFetching||(refresh.isPending&&refresh.variables?.symbol===ticker)} error={(refresh.variables?.symbol===ticker?refresh.error?.message:null)??query.error?.message} checked={refresh.isSuccess&&refresh.variables?.symbol===ticker?(refresh.data.data_spine?.completed_market_date===refresh.variables.previousDate?'Sources checked · same completed session':'Sources checked · market date updated'):null} onRefresh={()=>refresh.mutate({symbol:ticker,previousDate:data.data_spine?.completed_market_date})}/>
     <footer className="moonlit-provenance"><span><b>Research engine</b>{data.model_identity?.model_version??"Moonlit"}</span><span><b>Research</b>Updated {formatDateTime(data.fetched_at)}</span><span><b>Market data</b>As of {quoteAsOf}</span><strong>{preview.data?.research_history_enabled===true?'Local history enabled':'Temporary research results'}</strong></footer>

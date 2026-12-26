@@ -45,8 +45,8 @@ try:
         pg.get_by_role('button',name='Research '+p['ticker'],exact=True).wait_for(timeout=15000)
         assert not provider_calls,provider_calls
         pg.get_by_role('button',name='Research '+p['ticker'],exact=True).click()
-        pg.get_by_role('heading',name='Market evidence').wait_for(timeout=15000)
-        body=pg.locator("body").inner_text();assert "Sailing Studio" in body and "Sailing Studio Lab" not in body and "Historical price risk" in body and not _retired(body)
+        pg.get_by_role('heading',name='Research overview').wait_for(timeout=15000)
+        body=pg.locator("body").inner_text();assert "Sailing Studio" in body and "Sailing Studio Lab" not in body and "Risk outlook" in body and not _retired(body)
         pg.get_by_role('button',name='Copy Research summary for AI').wait_for(timeout=15000);pg.wait_for_timeout(150);prior=list(provider_calls);pg.evaluate("window.dispatchEvent(new Event('offline'));window.dispatchEvent(new Event('online'));document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('focus'))");pg.wait_for_timeout(250);pg.clock.fast_forward(301_000);pg.wait_for_timeout(150);assert provider_calls==prior,provider_calls;pg.get_by_role('button',name='Copy Research summary for AI').click()
         clip=pg.evaluate('navigator.clipboard.readText()');assert all(x in clip for x in ('Evidence ID','FICTIONAL DEMO','Research generation timestamp:','Evidence Passport checksum:','display-rounded discussion summary'))
         before=len(timing_calls);pg.get_by_role('button',name='Upside',exact=False).click();pg.get_by_role('button',name='Copy Research summary for AI').click();assert case['core']['evidence']['evidence_id'] in pg.evaluate('navigator.clipboard.readText()') and len(timing_calls)==before
@@ -57,8 +57,8 @@ try:
         pg.locator('.sg-evidence-drawer summary').first.click();pg.screenshot(path=str(OUT/f'{name}-{w}-details.png'),full_page=True)
         assert not pg.evaluate('document.documentElement.scrollWidth > window.innerWidth')
         pg.wait_for_timeout(150);prior_after_detail=list(provider_calls)
-        pg.get_by_role('button',name='Price & volume').click();pg.get_by_role('heading',name='Price & volume').wait_for(timeout=10000);assert pg.get_by_text('MACD',exact=True).count()==0
-        pg.get_by_role('button',name='Market evidence').click();pg.get_by_role('heading',name='Market evidence').wait_for(timeout=10000);pg.wait_for_timeout(150);assert provider_calls==prior_after_detail,provider_calls
+        pg.get_by_role('button',name='Market & risk').click();pg.get_by_role('heading',name='Price & volume').wait_for(timeout=10000);assert pg.get_by_text('MACD',exact=True).count()==0
+        pg.get_by_role('button',name='Overview').click();pg.get_by_role('heading',name='Research overview').wait_for(timeout=10000);pg.wait_for_timeout(150);assert provider_calls==prior_after_detail,provider_calls
         pg.get_by_role('button',name='Company & valuation').click();pg.get_by_role('heading',name='Company & valuation').wait_for(timeout=10000)
         pg.goto(f'http://127.0.0.1:{port}/#/method');pg.get_by_role('heading',name='Challenge one exact claim.').wait_for(timeout=10000);assert not _retired(pg.locator("body").inner_text());assert not err,err
         results.append({'case':name,'width':w,'page_errors':err,'overflow':False,'clipboard':True,'download_exact':True,'context_same_core_no_fetch':True,'direct_url_requires_click':True,'focus_reconnect_no_read':True,'five_minute_idle_no_read':True,'tab_remount_no_read':True,'method_page':True,'retired_MACD_absent':True});c.close()

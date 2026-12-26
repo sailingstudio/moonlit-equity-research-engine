@@ -59,7 +59,11 @@ The final JSON uses training names with labels ending strictly before the last i
 export MOONLIT_RISK_MODEL=/absolute/path/to/new-model.json
 ```
 
-For eligible current USD equities the conclusion compares the estimate to the mean of the three trailing windows. The Evidence Passport records the model digest, training cutoff, forecast, error range when available and grouped contributions in market.current.risk.outlook. Same-day or later training cutoffs, missing required history, incompatible parameters and withheld risk grades suppress the estimate. Without the variable the workbench retains its observed risk assessment. The JSON digest identifies the model bytes but cannot verify their provenance.
+For eligible current USD equities, **Market & risk** displays the estimate beside the mean of the three trailing windows. Its waterfall plots additive grouped contributions; the expandable explanation displays 24 raw inputs, clipped standardized values, coefficients and their contributions. This optional display extension is keyed by the model digest and research generation and is withheld if it cannot be reconciled. The portable Evidence Passport retains its existing schema. The Evidence Passport records the model digest, training cutoff, forecast, error range when available and grouped contributions in market.current.risk.outlook. Same-day or later training cutoffs, missing required history, incompatible parameters and withheld risk grades suppress the estimate. Without the variable the workbench retains its observed risk assessment. The JSON digest identifies the model bytes but cannot verify their provenance.
+
+## Inspect historical model validation
+
+Pass `--validation-report /absolute/path/to/validation.json` alongside the existing training command to create an aggregate-only sidecar, then configure it with `MOONLIT_RISK_VALIDATION=/absolute/path/to/validation.json` in the same local process as `MOONLIT_RISK_MODEL`. Evidence & validation will show held-out-stock and development-universe date-weighted RMSE/MAE, paired block intervals and empirical historical error-range coverage only when the model digest, training cutoff and evaluation dates match the current estimate. No private observations or final weights are bundled. Evaluated forecasts come from earlier frozen annual fits, not the final deployed weights on unseen future dates. The local report is not a signed independent audit or a directional return-prediction claim.
 
 ## Compare equal starting amounts
 

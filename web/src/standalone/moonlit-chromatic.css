@@ -1,0 +1,497 @@
+/*
+ * Moonlit / CHROMATIC RESEARCH
+ * Original, HIG-informed desktop visual system.
+ * Moonlight blue: brand, observed price / interaction. Amber: stress,
+ * downside observations and uncertainty. Cyan: observed recovery/comparison
+ * series. Teal: annual company evidence. Indigo: optional models and
+ * experimental scenarios. Neutral: references, provenance, unavailable.
+ * Each data color is accompanied by a number, label or distinct mark.
+ */
+.moonlit-chromatic{
+ --ch-ink:#182d43;--ch-body:#3d5267;--ch-muted:#4f657c;
+ --ch-paper:#ffffff;--ch-canvas:#f2f7fc;--ch-border:#d8e4ef;
+ --ch-blue:#146cba;--ch-blue-mark:#1678c9;--ch-sky:#e4f2ff;--ch-sky-2:#cfe7fc;
+ --ch-cyan:#006f81;--ch-cyan-soft:#dcf4f7;
+ --ch-amber:#935014;--ch-amber-mark:#cf771b;--ch-amber-soft:#fff0df;
+ --ch-teal:#006e64;--ch-teal-soft:#e0f5f0;
+ --ch-indigo:#5745be;--ch-indigo-mark:#6854d9;--ch-indigo-soft:#eeebff;
+ --ch-reference:#7890a6;--ch-neutral:#edf1f5;
+ --ch-radius:18px;--ch-space:clamp(22px,3vw,42px);
+ --moonlit-ink:var(--ch-ink);--moonlit-blue:var(--ch-blue);
+ --moonlit-blue-soft:var(--ch-sky);--moonlit-rule:var(--ch-border);
+ --qb-ink:var(--ch-ink);--qb-text:var(--ch-body);--qb-muted:var(--ch-muted);
+ --qb-line:var(--ch-border);--qb-wash:#f5f8fb;--qb-blue:var(--ch-blue);
+ --moonlit-sidebar:194px;
+ font-family:-apple-system,BlinkMacSystemFont,"Manrope","Segoe UI",sans-serif;
+ color:var(--ch-ink);background:var(--ch-canvas);
+}
+.moonlit-chromatic .moonlit-main,.moonlit-chromatic .moonlit-research-page{background:var(--ch-canvas)}
+.moonlit-chromatic .moonlit-sidebar{background:linear-gradient(180deg,#edf7ff 0%,#f8fbff 43%,#f6f9fc 100%);border-right:1px solid #d6e5f1;padding:22px 13px}
+.moonlit-chromatic .moonlit-wordmark{height:80px;margin:0 6px 24px}
+.moonlit-chromatic .moonlit-type-mark>span{font-weight:770;color:#174e83;letter-spacing:-.063em}
+.moonlit-chromatic .moonlit-mark-dot{color:#67aeee}
+.moonlit-chromatic .moonlit-nav-item{font-size:15px;min-height:48px;color:var(--ch-body);border-radius:11px;padding:0 13px}
+.moonlit-chromatic .moonlit-nav-item.active{color:#125ea6;background:#d9ecfd;box-shadow:inset 0 0 0 1px #cee4f8;border:0}
+.moonlit-chromatic .moonlit-nav-item:hover{background:#e5f1fb;color:#125ea6}
+.moonlit-chromatic .moonlit-local-status small{color:var(--ch-muted);font-size:11px}
+.moonlit-chromatic .moonlit-research-header{background:linear-gradient(110deg,#f9fcff 0%,#e8f4ff 100%);padding:27px var(--ch-space) 21px;gap:14px}
+.moonlit-chromatic .moonlit-security h1{font-size:clamp(27px,2.6vw,42px);font-weight:720;letter-spacing:-.05em}
+.moonlit-chromatic .moonlit-security p{font-size:13px;color:var(--ch-muted)}
+.moonlit-chromatic .moonlit-quote strong{font-size:clamp(23px,2.4vw,36px);font-weight:720;color:#164b7c}
+.moonlit-chromatic .moonlit-quote span,.moonlit-chromatic .moonlit-quote small,.moonlit-chromatic .moonlit-mini-trend span,.moonlit-chromatic .moonlit-mini-trend small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .moonlit-watch-action,.moonlit-chromatic .moonlit-ticker-search .moonlit-search-field,.moonlit-chromatic .moonlit-ticker-search>button{background:#fff;border-color:#c3d9ec}
+.moonlit-chromatic .moonlit-research-tabs{background:#f8fbff;padding:6px var(--ch-space) 10px;gap:6px;border-bottom:1px solid var(--ch-border)}
+.moonlit-chromatic .moonlit-research-tabs button{border:0;border-radius:10px;font-size:14px;font-weight:600;min-height:46px;color:var(--ch-muted)}
+.moonlit-chromatic .moonlit-research-tabs button.active{border:0;background:#dceeff;color:#115a9c;box-shadow:inset 0 0 0 1px #c7e0f8;font-weight:720}
+.moonlit-chromatic .moonlit-research-tabs button svg{width:19px;height:19px}
+.moonlit-chromatic .market-evidence,.moonlit-chromatic .wb-page{padding:var(--ch-space);margin:0;background:transparent;border:0;--sg-ink:var(--ch-ink);--sg-muted:var(--ch-muted);--sg-rule:var(--ch-border);--sg-accent:var(--ch-blue);--sg-wash:#e8f2fc;color:var(--ch-ink)}
+.moonlit-chromatic .market-evidence>.sg-header,.moonlit-chromatic .wb-page>.wb-header{margin:0 0 24px;align-items:flex-start}
+.moonlit-chromatic .sg-header h2,.moonlit-chromatic .wb-header h2{color:var(--ch-ink);font-weight:740;font-size:clamp(30px,3.8vw,48px);line-height:1.04;letter-spacing:-.055em;margin:6px 0 8px}
+.moonlit-chromatic .sg-header p,.moonlit-chromatic .wb-header p{font-size:15px;line-height:1.48;color:var(--ch-muted);max-width:780px}
+.moonlit-chromatic .sg-header .wb-index,.moonlit-chromatic .wb-index,.moonlit-chromatic .rw-kicker,.moonlit-chromatic .hp-kicker,.moonlit-chromatic .mv-kicker{font-size:12px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ch-muted)}
+.moonlit-chromatic .sg-header .sg-pill,.moonlit-chromatic .wb-pill{font-size:12px;line-height:1.35;color:#345a7f;background:#e7f2fc;padding:8px 11px;border:0;border-radius:8px}
+.moonlit-chromatic .wb-action,.moonlit-chromatic .hp-navigation button{border:1px solid #c9ddeb;background:#fff;color:#155d9d;font-size:13px;min-height:44px;border-radius:9px;font-weight:650}
+.moonlit-chromatic .wb-action:hover,.moonlit-chromatic .hp-navigation button:hover{background:#e3f1fc;border-color:#9bbfdf}
+.moonlit-chromatic .wb-panel{background:white;border:1px solid var(--ch-border);border-radius:var(--ch-radius);padding:clamp(16px,2.4vw,28px);margin-bottom:20px;box-shadow:0 6px 22px #24476b08}
+.moonlit-chromatic .wb-panel h3,.moonlit-chromatic .wb-section-head h3{font-size:clamp(20px,2vw,28px);font-weight:720;letter-spacing:-.035em;color:var(--ch-ink)}
+.moonlit-chromatic .wb-panel p,.moonlit-chromatic .wb-details p,.moonlit-chromatic .wb-note,.moonlit-chromatic .rw-note,.moonlit-chromatic .hp-note,.moonlit-chromatic .mv-note{font-size:13px;line-height:1.58;color:var(--ch-muted)}
+.moonlit-chromatic .wb-details{border:0;border-top:1px solid var(--ch-border);border-radius:0;padding:12px 0;margin-top:8px}
+.moonlit-chromatic .wb-details>summary{font-size:14px;font-weight:650;color:#165b94;min-height:44px;align-items:center}
+.moonlit-chromatic .wb-details small{color:var(--ch-muted);font-size:12px}
+.moonlit-chromatic .wb-table th{color:#46607a;font-size:12px}
+.moonlit-chromatic .wb-table td{font-size:13px;color:var(--ch-ink)}
+.moonlit-chromatic .wb-table td small{color:var(--ch-muted);font-size:11px}
+.moonlit-chromatic .wb-section-head small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .wb-metric-grid{gap:10px;margin-bottom:20px}
+.moonlit-chromatic .wb-metric{background:white;border:1px solid var(--ch-border);padding:16px;border-radius:14px}
+.moonlit-chromatic .wb-metric span,.moonlit-chromatic .wb-metric small{color:var(--ch-muted);font-size:12px}
+.moonlit-chromatic .wb-metric strong{font-weight:720;color:#165b94;font-size:clamp(24px,3vw,36px);letter-spacing:-.045em}
+
+/* Overview: the first glance is a designed observation surface, not four
+   separate judgement scores. Sparse marks convey distinct data families. */
+.moonlit-chromatic .qb-overview>.sg-header{margin:0 0 13px}
+.moonlit-chromatic .qb-overview>.sg-header h2{font-size:16px;color:#245b8d;letter-spacing:0}
+.moonlit-chromatic .qb-picture{padding:clamp(20px,2.5vw,36px);background:#fff;border:1px solid #d2e4f4;border-radius:24px;box-shadow:0 14px 42px #346d9b0c}
+.moonlit-chromatic .qb-headline{max-width:900px;margin-bottom:25px;padding:0}
+.moonlit-chromatic .qb-headline h3{font-family:"Manrope",-apple-system,sans-serif;font-size:clamp(35px,4.4vw,60px);font-weight:710;color:#173b60;letter-spacing:-.055em;line-height:1.04}
+.moonlit-chromatic .qb-headline .rw-kicker{font-size:13px;color:#2d6c9e;font-weight:700}
+.moonlit-chromatic .qb-headline p{font-size:16px;color:var(--ch-muted);line-height:1.44}
+.moonlit-chromatic .qb-statements{gap:11px}
+.moonlit-chromatic .qb-statements .rw-statement{padding:17px 15px;border-radius:16px;background:#eff6fc}
+.moonlit-chromatic .qb-statements .qb-market{background:linear-gradient(140deg,#dceeff,#f2f8ff)}
+.moonlit-chromatic .qb-statements .qb-risk.risk-elevated{background:var(--ch-amber-soft)}
+.moonlit-chromatic .qb-statements .qb-risk.risk-neutral{background:var(--ch-indigo-soft)}
+.moonlit-chromatic .qb-statements .qb-health{background:var(--ch-teal-soft)}
+.moonlit-chromatic .qb-statements .qb-value{background:#edf4fc}
+.moonlit-chromatic .qb-label>span:first-child{font-size:14px;color:var(--ch-body)}
+.moonlit-chromatic .qb-label .qb-status{font-size:11px;color:var(--ch-muted)}
+.moonlit-chromatic .qb-statements .rw-statement>strong{font-size:clamp(30px,3.5vw,47px);letter-spacing:-.045em;color:#165b94}
+.moonlit-chromatic .qb-statements .qb-risk>strong{color:var(--ch-indigo)}
+.moonlit-chromatic .qb-statements .qb-health>strong{color:var(--ch-teal)}
+.moonlit-chromatic .qb-risk.risk-elevated .qb-status,.moonlit-chromatic .qb-stage.stress{color:var(--ch-amber);font-weight:750}
+.moonlit-chromatic .qb-stage.repair{color:var(--ch-cyan);font-weight:750}
+.moonlit-chromatic .qb-health-track{background:#badfd8;height:9px}
+.moonlit-chromatic .qb-health-track i{background:var(--ch-teal)}
+.moonlit-chromatic .qb-statements .rw-statement p,.moonlit-chromatic .qb-statements .rw-statement small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .qb-stage{font-size:13px}
+.moonlit-chromatic .qb-visuals{grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,.82fr);gap:12px;margin-top:16px}
+.moonlit-chromatic .qb-visual{padding:18px;background:#f7fbff;border:1px solid #e0ebf5;border-radius:15px}
+.moonlit-chromatic .qb-visual+.qb-visual{border-left:1px solid #e0ebf5;padding:18px}
+.moonlit-chromatic .qb-visual-risk{background:#f8f6ff;border-color:#e8e2fb}
+.moonlit-chromatic .qb-visual-company{background:#f4f9fe}
+.moonlit-chromatic .qb-visual-heading h4{font-size:17px;color:var(--ch-ink)}
+.moonlit-chromatic .qb-trend svg{max-height:175px}
+.moonlit-chromatic .qb-risk-chart .qb-track{background:#e4dfef;height:12px}
+.moonlit-chromatic .qb-error-range{background:#f6cb97;outline-color:var(--ch-amber-mark)}
+.moonlit-chromatic .qb-estimate,.moonlit-chromatic .qb-key i{background:var(--ch-indigo-mark)}
+.moonlit-chromatic .qb-reference{background:#59758e}
+.moonlit-chromatic .qb-compare>div b{background:var(--ch-blue-mark)}
+.moonlit-chromatic .qb-compare>div+div b{background:var(--ch-reference)}
+.moonlit-chromatic .qb-link{color:#165b94;border-color:#dbe7f0;font-size:13px;min-height:44px}
+.moonlit-chromatic .qb-review-context{padding:26px 0 4px}
+.moonlit-chromatic .sg-review-nav{background:#e0edf9;padding:5px;border-radius:13px}
+.moonlit-chromatic .sg-review-nav button{min-height:50px;border-radius:9px}
+.moonlit-chromatic .sg-review-nav button b{font-size:15px}
+.moonlit-chromatic .sg-review-nav button small{font-size:12px}
+.moonlit-chromatic .sg-focus,.moonlit-chromatic .sg-crosschecks,.moonlit-chromatic .sg-evidence-drawer,.moonlit-chromatic .sg-export{background:white;border:1px solid var(--ch-border);padding:20px;border-radius:var(--ch-radius);margin:14px 0}
+.moonlit-chromatic .sg-focus h3,.moonlit-chromatic .sg-crosschecks h3{font-size:23px}
+.moonlit-chromatic .sg-focus li,.moonlit-chromatic .sg-cross-rows strong{font-size:14px}
+.moonlit-chromatic .sg-cross-rows small{font-size:12px}
+.moonlit-chromatic .sg-copy-reading{background:#fff;border-color:var(--ch-border);border-radius:10px}
+.moonlit-chromatic .sg-observation{font-size:13px}
+
+/* Market: place the timeline and distinct reference geometry on one
+   dedicated canvas, with the risk model in an indigo-accented workspace. */
+.moonlit-chromatic .rw-section{background:white;border:1px solid var(--ch-border);border-radius:22px;padding:clamp(18px,2.5vw,30px);margin-bottom:20px;box-shadow:0 7px 25px #24476b08}
+.moonlit-chromatic .rw-section h3{font-size:clamp(28px,3.2vw,42px);font-family:"Manrope",-apple-system,sans-serif;letter-spacing:-.045em;line-height:1.1;margin:7px 0 22px}
+.moonlit-chromatic .rw-section h4{font-size:18px;font-weight:700}
+.ch-market-overview{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:10px;margin:0 0 18px}
+.ch-market-overview>div{background:#edf5fe;border-radius:13px;padding:14px;min-width:0}
+.ch-market-overview>div>span,.ch-market-overview>div>small{display:block;color:var(--ch-muted);font-size:12px;line-height:1.4}
+.ch-market-overview>div>strong{display:block;color:#175b94;font-size:clamp(22px,2.5vw,35px);line-height:1.13;letter-spacing:-.035em;margin:6px 0 5px;overflow-wrap:anywhere}
+.ch-market-overview .ch-market-stage>strong{font-size:clamp(19px,2vw,27px);line-height:1.16}
+.ch-market-stage.stress{background:var(--ch-amber-soft)}.ch-market-stage.stress>strong{color:var(--ch-amber)}
+.ch-market-stage.repair{background:var(--ch-cyan-soft)}.ch-market-stage.repair>strong{color:var(--ch-cyan)}
+.moonlit-chromatic .ch-market-views{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:14px}
+.moonlit-chromatic .ch-market-views>div{background:#f5faff;border:1px solid #e0ebf6;border-radius:17px;padding:20px;min-width:0}
+.moonlit-chromatic .ch-market-views>div+div{background:#fff;border-color:#dbe7f1}
+.moonlit-chromatic .rw-chart svg{max-height:320px;min-height:180px}
+.moonlit-chromatic .rw-matrix svg{max-height:310px}
+.moonlit-chromatic .rw-chart svg text,.moonlit-chromatic .rw-matrix svg text{font-size:12px;fill:var(--ch-body)}
+.moonlit-chromatic .rw-gridline{stroke:#dbe8f3}
+.moonlit-chromatic .rw-slider{font-size:13px;color:var(--ch-muted)}
+.moonlit-chromatic .rw-slider input{accent-color:var(--ch-blue-mark)}
+.moonlit-chromatic .rw-selected span{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .rw-selected strong{font-size:17px}
+.moonlit-chromatic .rw-legend{font-size:12px;gap:8px 14px}
+.moonlit-chromatic .rw-legend i{width:13px;height:8px}
+.moonlit-chromatic .ch-risk-observed{border:0;gap:10px;padding:0;margin-bottom:16px}
+.moonlit-chromatic .ch-risk-observed>div{background:#edf5fe;border-radius:12px;padding:14px}
+.moonlit-chromatic .ch-risk-observed>div:nth-child(n+3){background:#fff2e4}
+.moonlit-chromatic .ch-risk-observed strong{font-size:clamp(23px,2.7vw,34px);color:#175b94}
+.moonlit-chromatic .ch-risk-observed>div:nth-child(n+3) strong{color:var(--ch-amber)}
+.ch-grade-scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.ch-grade-scale i{font-style:normal;text-align:center;padding:4px 1px;background:#e1e9f1;border-radius:4px;font-size:11px;color:var(--ch-muted)}
+.ch-grade-scale i.selected{background:#2169ab;color:#fff;font-weight:750}
+.ch-grade-scale i.selected.stress{background:#a25b18;color:#fff}
+.moonlit-chromatic .rw-model{background:linear-gradient(110deg,#f2efff,#fbfaff);border:1px solid #e4dff8;padding:26px;border-radius:18px}
+.moonlit-chromatic .rw-model .rw-kicker{color:var(--ch-indigo);font-weight:700}
+.moonlit-chromatic .rw-model .rw-large{font-size:clamp(50px,5.8vw,78px);color:var(--ch-indigo);letter-spacing:-.055em}
+.moonlit-chromatic .rw-model p{font-size:14px}
+.moonlit-chromatic .rw-model .rw-split{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px}
+.moonlit-chromatic .rw-band>div:first-child{background:#fff0dc;color:var(--ch-amber)}
+.moonlit-chromatic .rw-band-track{background:#f1d0a6}
+.moonlit-chromatic .rw-band-track i{background:var(--ch-indigo-mark);box-shadow:0 0 0 1px var(--ch-indigo-mark)}
+.moonlit-chromatic .rw-waterfall-row,.moonlit-chromatic .rw-waterfall-row b{font-size:12px;color:var(--ch-body)}
+.moonlit-chromatic .rw-waterfall-track{height:25px;background:#e9e5f4}
+.moonlit-chromatic .rw-waterfall-row:last-child{font-weight:740}
+.moonlit-chromatic .rw-detail summary{font-size:15px;color:#164e82}
+.moonlit-chromatic .rw-detail table{font-size:13px}
+
+/* Historical pattern research: categorical outcomes, not a histogram density.
+   The observed outcome comparison is blue versus amber; experiment controls
+   use indigo to signal the different epistemic status. */
+.moonlit-chromatic .hp-page>.sg-header h2{color:#173b60}
+.moonlit-chromatic .sl-mode{border:0;padding:5px;background:#e5eef9;border-radius:12px;width:fit-content;gap:4px;margin:0 0 15px}
+.moonlit-chromatic .sl-mode button{border:0;background:transparent;color:var(--ch-muted);border-radius:8px;font-size:14px;min-height:44px}
+.moonlit-chromatic .sl-mode button[aria-pressed=true]{background:white;color:#1b60a1;box-shadow:0 2px 6px #19344f12}
+.moonlit-chromatic .sl-mode button:last-child[aria-pressed=true]{color:var(--ch-indigo)}
+.moonlit-chromatic .hp-definition{background:#fff;border:1px solid var(--ch-border);border-radius:16px;padding:19px;margin:5px 0 20px}
+.moonlit-chromatic .hp-definition-head h3{font-size:24px}
+.moonlit-chromatic .hp-definition-head .hp-note{font-size:12px}
+.moonlit-chromatic .hp-groups label,.moonlit-chromatic .hp-filters label{font-size:13px;color:var(--ch-muted)}
+.moonlit-chromatic .hp-segments{background:#eaf3fc;border:0;border-radius:9px;padding:3px;gap:3px}
+.moonlit-chromatic .hp-segments button{background:transparent;color:#365b7b;border:0;border-radius:7px;font-size:13px}
+.moonlit-chromatic .hp-segments button[aria-pressed=true]{background:#d7eaff;color:#105da5;font-weight:730}
+.moonlit-chromatic .hp-segments button+button{border:0}
+.moonlit-chromatic .hp-run .wb-action{background:#166abb;color:white;border:0}
+.moonlit-chromatic .hp-section,.moonlit-chromatic .sl-section{background:white;border:1px solid var(--ch-border);padding:clamp(18px,2.2vw,28px);border-radius:20px;margin-bottom:18px}
+.moonlit-chromatic .hp-section h3,.moonlit-chromatic .sl-section h3{font-size:clamp(27px,3vw,39px);line-height:1.12}
+.moonlit-chromatic .hp-stats{border:0;gap:9px;margin:14px 0 20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.moonlit-chromatic .hp-stat{background:#edf5fe;border-radius:13px;border:0;padding:15px}
+.moonlit-chromatic .hp-stat+.hp-stat,.moonlit-chromatic .hp-stat:first-child{border:0;padding:15px}
+.moonlit-chromatic .hp-stat strong{font-size:clamp(26px,3.4vw,43px);color:#165b94}
+.moonlit-chromatic .hp-stat span,.moonlit-chromatic .hp-stat small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .hp-stats:not(.hp-stats-3)>.hp-stat:last-child{background:var(--ch-amber-soft)}
+.moonlit-chromatic .hp-stats:not(.hp-stats-3)>.hp-stat:last-child strong{color:var(--ch-amber)}
+.moonlit-chromatic .qb-frequency{background:#d7e6f4}
+.moonlit-chromatic .qb-frequency.ch-observed-frequency i{background:var(--ch-blue-mark)}
+.moonlit-chromatic .qb-frequency.ch-stress-frequency{background:#f4dcbc}
+.moonlit-chromatic .qb-frequency.ch-stress-frequency i{background:var(--ch-amber-mark)}
+.moonlit-chromatic .hp-analysis{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:start}
+.moonlit-chromatic .hp-analysis>div{min-width:0;background:#f7fbff;border-radius:15px;padding:17px}
+.moonlit-chromatic .hp-analysis .hp-tail{background:#fff8ef}
+.moonlit-chromatic .hp-analysis h4{margin-top:0;font-size:18px}
+.ch-distribution{margin:16px 0 0;min-width:0}
+.ch-dist-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ch-muted);margin-bottom:10px}
+.ch-dist-legend span{display:inline-flex;align-items:center;gap:6px}
+.ch-dist-legend i{width:12px;height:8px;background:var(--ch-amber-mark);border-radius:2px}.ch-dist-legend span+span i{background:var(--ch-blue-mark)}
+.moonlit-chromatic .ch-histogram{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;align-items:end;overflow:visible}
+.moonlit-chromatic .ch-histogram .hp-hist-row{display:flex;flex-direction:column;gap:6px;min-width:0;align-items:stretch}
+.moonlit-chromatic .ch-histogram .hp-hist-row b{order:0;text-align:center;font-size:14px;font-weight:700;color:var(--ch-ink)}
+.moonlit-chromatic .ch-histogram .hp-track{order:1;height:160px;display:flex;align-items:flex-end;background:#e7eef6;border-radius:5px;padding:0}
+.moonlit-chromatic .ch-histogram .hp-track i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--ch-blue-mark)}
+.moonlit-chromatic .ch-histogram .ch-negative .hp-track i{background:var(--ch-amber-mark)}
+.moonlit-chromatic .ch-histogram .hp-hist-row span{order:2;text-align:center;font-size:10px;line-height:1.3;min-height:30px;color:var(--ch-muted);overflow-wrap:anywhere}
+.ch-distribution figcaption{font-size:11px;color:var(--ch-muted);line-height:1.4;margin-top:8px}
+.moonlit-chromatic .hp-tail .hp-stat,.moonlit-chromatic .hp-tail .hp-stat+.hp-stat{background:transparent;border:0;border-bottom:1px solid #f0dfc8;border-radius:0;padding:10px 0}
+.moonlit-chromatic .hp-tail .hp-stat strong{font-size:24px}
+.moonlit-chromatic .hp-tail .hp-stat:nth-of-type(3) strong{color:var(--ch-amber)}
+.moonlit-chromatic .hp-event-list button{border:0;background:#eef5fd;border-radius:10px;font-size:14px;padding:12px}
+.moonlit-chromatic .hp-event-list button[aria-pressed=true]{background:#d9ecff;outline:1px solid #8fc1e9}
+.moonlit-chromatic .hp-event-path{background:#f5faff;border-radius:15px;padding:15px}
+.moonlit-chromatic .hp-event-path svg{max-height:270px}
+.moonlit-chromatic .hp-stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.moonlit-chromatic .hp-stats-3 .hp-stat strong{font-size:22px}
+
+/* Experimental entry policies: primary chart on left, readable policy
+   inspector on right. Indigo identifies models, not a bullish signal. */
+.moonlit-chromatic .sl-intro{background:#f0edff;border:1px solid #e4defa;border-radius:18px;padding:20px;margin:0 0 18px}
+.moonlit-chromatic .sl-intro .hp-kicker{color:var(--ch-indigo);font-weight:730}
+.moonlit-chromatic .sl-intro h3{font-size:31px;color:#493b9f;letter-spacing:-.04em}
+.moonlit-chromatic .sl-intro>p{font-size:14px}
+.moonlit-chromatic .sl-assumptions{background:#fff;border:0;border-radius:12px}
+.moonlit-chromatic .ch-experiment{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.moonlit-chromatic .ch-experiment .sl-chart{grid-column:1;grid-row:1;background:#f0f7ff;border:1px solid #d8e7f6;margin:0;padding:20px;border-radius:15px}
+.moonlit-chromatic .ch-experiment .sl-policies{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:8px}
+.moonlit-chromatic .sl-policy{padding:14px;border:1px solid #dce8f4;border-radius:13px;background:#f4f9ff}
+.moonlit-chromatic .sl-policy:nth-child(2){background:#edf9fb;border-color:#d4edf1}
+.moonlit-chromatic .sl-policy:nth-child(3){background:#f3efff;border-color:#e1daf9}
+.moonlit-chromatic .sl-policy-name{font-size:14px}
+.moonlit-chromatic .sl-policy>strong{font-size:clamp(28px,3vw,40px);color:#165b94;margin:5px 0}
+.moonlit-chromatic .sl-policy:nth-child(2)>strong{color:var(--ch-cyan)}
+.moonlit-chromatic .sl-policy:nth-child(3)>strong{color:var(--ch-indigo)}
+.moonlit-chromatic .qb-policy-risk{padding:7px 0 3px}
+.moonlit-chromatic .qb-policy-risk>span{font-size:12px}
+.moonlit-chromatic .qb-policy-risk strong{font-size:17px}
+.moonlit-chromatic .qb-policy-risk>span:first-child strong{color:var(--ch-amber)}
+.moonlit-chromatic .qb-policy-detail summary{font-size:13px}
+.moonlit-chromatic .sl-path svg{max-height:340px}
+.moonlit-chromatic .sl-path figcaption{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .sl-chart>h4{font-size:18px}
+.moonlit-chromatic .sl-paired,.moonlit-chromatic .sl-extra{margin-top:20px;padding:20px 0 0}
+.moonlit-chromatic .sl-pair>strong{color:var(--ch-indigo);font-size:26px}
+.moonlit-chromatic .sl-pair b,.moonlit-chromatic .sl-event-table th,.moonlit-chromatic .sl-event-table td{font-size:13px}
+.moonlit-chromatic .sl-pair span{font-size:12px}
+.moonlit-chromatic .sl-warning{background:#fff2e3;color:var(--ch-amber);border-left-color:var(--ch-amber-mark);border-radius:8px}
+
+/* Company observations: separate issuer facts in teal from price references
+   in blue and editable scenario arithmetic in indigo. */
+.moonlit-chromatic .ch-company-page>.wb-header h2{color:#173b60}
+.moonlit-chromatic .ch-company-reading{background:#fff;border:1px solid var(--ch-border)}
+.moonlit-chromatic .ch-company-reading>.wb-index{font-weight:700;color:var(--ch-teal)}
+.moonlit-chromatic .health-panel,.moonlit-chromatic .valuation-panel,.moonlit-chromatic .valuation-sensitivity{padding:clamp(20px,2.3vw,29px)!important;gap:19px}
+.moonlit-chromatic .health-panel-title h3{font-size:clamp(25px,3vw,37px);letter-spacing:-.04em;margin:6px 0}
+.moonlit-chromatic .health-panel .wb-index{color:var(--ch-teal)}
+.moonlit-chromatic .health-panel-title p{font-size:14px;line-height:1.5;color:var(--ch-muted)}
+.moonlit-chromatic .health-overview{background:linear-gradient(110deg,#dff4ef,#f4fbf9);border:1px solid #cee8e2;padding:25px;border-radius:18px;gap:22px;grid-template-columns:minmax(210px,1fr) minmax(0,2.3fr)}
+.moonlit-chromatic .health-total{border:0;padding:0 18px 0 0;gap:9px}
+.moonlit-chromatic .health-total .health-number{font-size:clamp(50px,6.8vw,86px);color:var(--ch-teal);letter-spacing:-.065em;font-weight:720}
+.moonlit-chromatic .health-total .health-number small{font-size:24px;color:var(--ch-teal)}
+.moonlit-chromatic .health-total>span:first-child,.moonlit-chromatic .health-total>small,.moonlit-chromatic .health-pillar-grid span,.moonlit-chromatic .health-pillar-grid small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .health-total>strong{font-size:17px;color:var(--ch-teal)}
+.moonlit-chromatic .health-total .health-track{height:10px}
+.moonlit-chromatic .health-track{background:#d1e8e3}
+.moonlit-chromatic .health-track>i{background:#158e80}
+.moonlit-chromatic .health-track>i.health-known{background:#4b9e91}
+.moonlit-chromatic .health-track>i.health-unknown{background:repeating-linear-gradient(-45deg,#bfd5d0,#bfd5d0 3px,#e9f2ef 3px,#e9f2ef 6px)}
+.moonlit-chromatic .health-pillar-grid{gap:11px}
+.moonlit-chromatic .health-pillar-grid>div{background:#fff;border-radius:12px;padding:15px}
+.moonlit-chromatic .health-pillar-grid b{font-size:30px;color:var(--ch-teal);letter-spacing:-.04em}
+.moonlit-chromatic .health-pillar-grid .health-track{height:10px}
+.moonlit-chromatic .health-check-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.moonlit-chromatic .health-check-groups section{padding:14px;background:#f8fbfa;border-color:#dceae6;border-radius:12px}
+.moonlit-chromatic .health-check-groups h4{font-size:15px;color:var(--ch-teal)}
+.moonlit-chromatic .health-check summary{min-height:48px;grid-template-columns:minmax(0,1.55fr) minmax(67px,.8fr) minmax(60px,.75fr) 13px}
+.moonlit-chromatic .health-check summary b{font-size:12px}
+.moonlit-chromatic .health-check summary small,.moonlit-chromatic .health-check-score span{font-size:11px;color:var(--ch-muted)}
+.moonlit-chromatic .health-check summary>strong{font-size:14px}
+.moonlit-chromatic .health-flags{border:0;background:#fff0dd;color:var(--ch-amber)}
+.moonlit-chromatic .health-method-line b{font-size:17px}
+.moonlit-chromatic .health-method-line span,.moonlit-chromatic .health-method-line small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .valuation-panel .wb-index{color:var(--ch-blue)}
+.moonlit-chromatic .valuation-panel-intro{background:linear-gradient(110deg,#e1f0ff,#f6faff);padding:22px;border:0;border-radius:16px}
+.moonlit-chromatic .valuation-panel-intro h3{font-size:clamp(26px,3vw,36px);color:#165b94}
+.moonlit-chromatic .valuation-panel-intro b{font-size:30px;color:#165b94}
+.moonlit-chromatic .valuation-panel-intro span,.moonlit-chromatic .valuation-panel-intro small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .value-comparison{background:#f6faff;border-color:#e1ebf5;border-radius:15px;padding:18px}
+.moonlit-chromatic .value-comparison-head{font-size:16px}
+.moonlit-chromatic .value-comparison-head strong{font-size:14px;color:#165b94}
+.moonlit-chromatic .value-bars>div{grid-template-columns:88px minmax(0,1fr) 56px}
+.moonlit-chromatic .value-bars span,.moonlit-chromatic .value-comparison small{font-size:12px;color:var(--ch-muted)}
+.moonlit-chromatic .value-bars b{font-size:15px}
+.moonlit-chromatic .value-bars>div>div{height:15px;background:#dfeaf4}
+.moonlit-chromatic .value-bars i{background:var(--ch-blue-mark)}
+.moonlit-chromatic .value-bars i.peer{background:var(--ch-reference)}
+.moonlit-chromatic .self-valuation-block{background:#f5faff;border:0;border-radius:16px;padding:20px}
+.moonlit-chromatic .self-valuation-title b{font-size:19px}
+.moonlit-chromatic .self-valuation-chart{background:white;padding:13px;border-radius:12px}
+.moonlit-chromatic .self-valuation-chart svg{max-height:260px}
+.moonlit-chromatic .valuation-sensitivity{--vs-ink:var(--ch-ink);--vs-muted:var(--ch-muted);--vs-line:#e3e1ef;--vs-blue:#e3dcff;--vs-below:#fff0dc;--vs-near:#e6edf2}
+.moonlit-chromatic .valuation-sensitivity .wb-index{color:var(--ch-indigo)}
+.moonlit-chromatic .vs-matrix button{min-height:50px;border-radius:8px;font-size:16px}
+.moonlit-chromatic .vs-matrix button[aria-pressed=true]{border:2px solid var(--ch-indigo);box-shadow:inset 0 0 0 2px white}
+.moonlit-chromatic .vs-selected{background:#efebff;border:0;padding:19px;border-radius:13px}
+.moonlit-chromatic .vs-selected strong{color:var(--ch-indigo);font-size:clamp(28px,3vw,42px)}
+.moonlit-chromatic .vs-reference span,.moonlit-chromatic .vs-assumptions label,.moonlit-chromatic .vs-selected span,.moonlit-chromatic .vs-legend{font-size:12px}
+.moonlit-chromatic .vs-reference strong{font-size:29px}
+
+/* Evidence is an audit view: neutral records, indigo model comparisons,
+   amber incomplete states. Keep record identity and numeric sources visible. */
+.moonlit-chromatic .qb-evidence>.rw-section{background:#fff}
+.moonlit-chromatic .mv-section{padding:26px;background:white;border:1px solid var(--ch-border);border-radius:20px;margin:0 0 20px}
+.moonlit-chromatic .mv-kicker{color:var(--ch-indigo);font-weight:700}
+.moonlit-chromatic .mv-section h3{font-size:clamp(26px,3vw,39px);letter-spacing:-.045em}
+.moonlit-chromatic .mv-cohort-controls{background:#efebfb;padding:4px;border-radius:11px;width:fit-content}
+.moonlit-chromatic .mv-cohort-controls button{border:0;background:transparent;border-radius:8px;color:var(--ch-indigo);min-height:44px}
+.moonlit-chromatic .mv-cohort-controls button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #2b254f12}
+.moonlit-chromatic .mv-facts{gap:10px}
+.moonlit-chromatic .mv-facts div{background:#eff5fc;border:0;border-radius:12px;padding:15px}
+.moonlit-chromatic .mv-facts div:nth-child(n+3){background:#f0ecff}
+.moonlit-chromatic .mv-facts strong{font-size:clamp(25px,3.1vw,38px);color:#165b94}
+.moonlit-chromatic .mv-facts div:nth-child(n+3) strong{color:var(--ch-indigo)}
+.moonlit-chromatic .mv-facts span,.moonlit-chromatic .mv-facts small{color:var(--ch-muted);font-size:12px}
+.moonlit-chromatic .mv-facts .ch-model-gain{margin-top:7px;color:var(--ch-indigo);font-size:11px;font-weight:650}
+.moonlit-chromatic .mv-chart{background:#f7f5ff;padding:24px;border:1px solid #e9e4fc;border-radius:16px}
+.moonlit-chromatic .mv-chart h4{font-size:19px;letter-spacing:-.025em}
+.moonlit-chromatic .mv-bar-row{font-size:13px;margin:12px 0}
+.moonlit-chromatic .mv-track{height:16px;background:#e3e0ef}
+.moonlit-chromatic .mv-track i{background:#a9bad0}
+.moonlit-chromatic .mv-complete{color:var(--ch-indigo)}
+.moonlit-chromatic .mv-complete .mv-track i{background:var(--ch-indigo-mark)}
+.moonlit-chromatic .mv-bar-row b{font-size:13px}
+.moonlit-chromatic .mv-detail{background:#fdfdff;border-color:var(--ch-border);padding:15px;border-radius:11px}
+.moonlit-chromatic .mv-detail summary{font-size:14px}
+.moonlit-chromatic .mv-table-scroll table{font-size:13px}
+.moonlit-chromatic .spine-section{background:#fff;border:1px solid var(--ch-border);border-radius:18px;margin:14px var(--ch-space);padding:20px}
+.moonlit-chromatic .spine-symbol{background:#dceeff;border:0;color:#155d9d;border-radius:12px}
+.moonlit-chromatic .spine-limited .spine-symbol{background:var(--ch-amber-soft);color:var(--ch-amber)}
+.moonlit-chromatic .spine-title h3{font-size:20px;letter-spacing:-.025em}
+.moonlit-chromatic .spine-title p{font-size:13px;color:var(--ch-muted);opacity:1}
+.moonlit-chromatic .spine-receipts summary{font-size:14px;color:#165b94}
+.moonlit-chromatic .spine-receipt-grid article{background:#f6f9fc;border-color:#e1e9f1;border-radius:12px;padding:14px}
+.moonlit-chromatic .spine-receipt-grid strong{font-size:15px}
+.moonlit-chromatic .moonlit-provenance{border:0;margin:0 var(--ch-space);padding:12px 0;color:var(--ch-muted);font-size:10px}
+
+/* Adjacent pages use the same typography and surfaces, but no unnecessary
+   decorative data colors. */
+.moonlit-chromatic .moonlit-research-landing{background:radial-gradient(ellipse at 50% 0%,#dceeff 0,transparent 58%),linear-gradient(150deg,#f9fcff,#eaf5ff);padding:44px var(--ch-space)}
+.moonlit-chromatic .moonlit-landing-hero>p{font-size:clamp(18px,2vw,27px);color:#315d83;line-height:1.35;font-weight:550}
+.moonlit-chromatic .moonlit-landing-lenses{margin-top:38px;gap:12px}
+.moonlit-chromatic .moonlit-landing-lenses article{background:#ffffffa8;border:1px solid #d6e7f5;border-radius:16px;padding:21px}
+.moonlit-chromatic .moonlit-landing-lenses h2{font-size:16px;color:#165b94}
+.moonlit-chromatic .moonlit-landing-lenses p{font-size:13px;color:var(--ch-muted)}
+.moonlit-chromatic .moonlit-suggestion-card{background:white;border-radius:13px;border:1px solid #d8e6f1}
+.moonlit-chromatic .wb-watchlist,.moonlit-chromatic .wb-method{padding:var(--ch-space);background:var(--ch-canvas)}
+.moonlit-chromatic .wb-watchlist .wb-metric:nth-child(2){background:var(--ch-amber-soft)}
+.moonlit-chromatic .wb-watchlist .wb-metric:nth-child(2)>strong{color:var(--ch-amber)}
+.moonlit-chromatic .wb-watchlist .wb-metric:nth-child(3){background:#eef1f5}
+.moonlit-chromatic .wb-watch-table tbody tr:hover{background:#f2f8fd}
+.moonlit-chromatic .wb-risk-pill.caution{background:var(--ch-amber-soft);color:var(--ch-amber)}
+.moonlit-chromatic .wb-method .wb-panel p{max-width:1000px}
+.moonlit-chromatic .wb-method #quickstart{background:linear-gradient(135deg,#ddecff,#fff)}
+.moonlit-chromatic .community-method-grid>div{background:#eff6fc;border:0;border-radius:12px;padding:16px}
+.moonlit-chromatic .community-method-grid>div>span{color:#1b6bb2;font-weight:700}
+.moonlit-chromatic .wb-flow .wb-panel{background:#f8fbff}
+.moonlit-chromatic button:focus-visible,.moonlit-chromatic a:focus-visible,.moonlit-chromatic summary:focus-visible,.moonlit-chromatic input:focus-visible,.moonlit-chromatic select:focus-visible{outline:2px solid #135eaa;outline-offset:3px}
+@media(min-width:1200px){.moonlit-chromatic .qb-statements .rw-statement>strong{font-size:45px}.moonlit-chromatic .qb-statements .qb-health>strong,.moonlit-chromatic .qb-statements .qb-value>strong{font-size:41px}}
+@media(max-width:1100px){
+ .moonlit-chromatic .qb-visuals{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .moonlit-chromatic .qb-visual-company{grid-column:1/-1;border:1px solid #e0ebf5!important;padding:18px!important}
+ .moonlit-chromatic .qb-statements .rw-statement>strong{font-size:31px}
+ .moonlit-chromatic .ch-market-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .moonlit-chromatic .ch-market-views,.moonlit-chromatic .rw-model .rw-split,.moonlit-chromatic .hp-analysis{grid-template-columns:1fr}
+ .moonlit-chromatic .health-check-groups{grid-template-columns:1fr}
+ .moonlit-chromatic .health-overview{grid-template-columns:minmax(0,1fr);padding:18px}
+ .moonlit-chromatic .health-total{padding:0}
+ .moonlit-chromatic .ch-experiment{grid-template-columns:1fr}
+ .moonlit-chromatic .ch-experiment .sl-chart{grid-column:1;grid-row:1}.moonlit-chromatic .ch-experiment .sl-policies{grid-column:1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:820px){
+ .moonlit-chromatic{--ch-space:16px}
+ .moonlit-chromatic .moonlit-sidebar{padding:2px 8px 0;background:#f3f9ff}
+ .moonlit-chromatic .moonlit-mobile-header{background:#f3f9ff}
+ .moonlit-chromatic .moonlit-nav-item{min-height:43px;font-size:12px}
+ .moonlit-chromatic .moonlit-research-header{padding:10px 13px}
+ .moonlit-chromatic .moonlit-security h1{font-size:24px}
+ .moonlit-chromatic .moonlit-quote strong{font-size:23px}
+ .moonlit-chromatic .moonlit-research-tabs{padding:5px 8px;gap:3px}
+ .moonlit-chromatic .moonlit-research-tabs button{font-size:12px;min-height:48px}
+ .moonlit-chromatic .moonlit-research-tabs button svg{width:16px;height:16px}
+ .moonlit-chromatic .qb-picture{padding:16px;border-radius:16px}
+ .moonlit-chromatic .qb-statements .rw-statement{padding:12px}
+ .moonlit-chromatic .qb-headline h3{font-size:35px}
+ .moonlit-chromatic .hp-stats,.moonlit-chromatic .ch-risk-observed{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .moonlit-chromatic .mv-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .moonlit-chromatic .ch-experiment .sl-policies{grid-template-columns:1fr}
+ .moonlit-chromatic .moonlit-landing-lenses{grid-template-columns:1fr}
+ .moonlit-chromatic .health-panel-title h3{font-size:27px}
+ .moonlit-chromatic .health-panel .health-check summary{grid-template-columns:minmax(0,1.3fr) minmax(52px,.6fr) minmax(56px,.7fr) 12px}
+}
+@media(max-width:480px){
+ .moonlit-chromatic{--ch-space:10px}
+ .moonlit-chromatic .moonlit-research-header,.moonlit-chromatic .timing-review-page .moonlit-research-header{padding:9px 12px}
+ .moonlit-chromatic .moonlit-security h1,.moonlit-chromatic .timing-review-page .moonlit-security h1{font-size:21px}
+ .moonlit-chromatic .moonlit-research-tabs,.moonlit-chromatic .timing-review-page .moonlit-research-tabs{height:auto;min-height:48px}
+ .moonlit-chromatic .moonlit-research-tabs button,.moonlit-chromatic .timing-review-page .moonlit-research-tabs button{font-size:11px}
+ .moonlit-chromatic .market-evidence,.moonlit-chromatic .timing-review-page .market-evidence,.moonlit-chromatic .wb-page{padding:14px 10px}
+ .moonlit-chromatic .qb-headline h3{font-size:29px}
+ .moonlit-chromatic .qb-headline p{font-size:13px}
+ .moonlit-chromatic .qb-picture{padding:12px}
+ .moonlit-chromatic .qb-statements{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .moonlit-chromatic .qb-statements .rw-statement{padding:9px;border-radius:11px}
+ .moonlit-chromatic .qb-label>span:first-child{font-size:11px}
+ .moonlit-chromatic .qb-label .qb-status{font-size:9px}
+ .moonlit-chromatic .qb-statements .rw-statement>strong{font-size:26px}
+ .moonlit-chromatic .qb-statements .rw-statement p,.moonlit-chromatic .qb-statements .rw-statement small,.moonlit-chromatic .qb-stage{font-size:11px}
+ .moonlit-chromatic .qb-visuals{grid-template-columns:1fr;gap:8px}
+ .moonlit-chromatic .qb-visual,.moonlit-chromatic .qb-visual+.qb-visual{padding:12px!important;border:1px solid #e0ebf5!important}
+ .moonlit-chromatic .sg-review-nav button b{font-size:12px}
+ .moonlit-chromatic .sg-review-nav button{min-height:44px}
+ .moonlit-chromatic .sg-focus,.moonlit-chromatic .sg-crosschecks,.moonlit-chromatic .sg-evidence-drawer,.moonlit-chromatic .sg-export{padding:12px}
+ .moonlit-chromatic .rw-section,.moonlit-chromatic .hp-section,.moonlit-chromatic .sl-section,.moonlit-chromatic .mv-section{border-radius:14px;padding:12px}
+ .ch-market-overview>div{padding:9px}
+ .ch-market-overview>div>span,.ch-market-overview>div>small{font-size:11px}
+ .ch-market-overview>div>strong{font-size:23px}
+ .ch-market-overview .ch-market-stage>strong{font-size:18px}
+ .moonlit-chromatic .ch-market-views>div,.moonlit-chromatic .rw-model,.moonlit-chromatic .hp-analysis>div,.moonlit-chromatic .sl-intro,.moonlit-chromatic .ch-experiment .sl-chart{padding:12px}
+ .moonlit-chromatic .rw-chart svg{min-height:0}
+ .moonlit-chromatic .hp-stat,.moonlit-chromatic .hp-stat:first-child,.moonlit-chromatic .hp-stat+.hp-stat{padding:10px}
+ .moonlit-chromatic .hp-stat strong{font-size:26px}
+ .moonlit-chromatic .hp-histogram.ch-histogram{overflow-x:auto;grid-template-columns:repeat(11,minmax(35px,1fr));padding-bottom:5px}
+ .moonlit-chromatic .hp-histogram .hp-track{height:110px}
+ .moonlit-chromatic .hp-analysis h4{font-size:16px}
+ .moonlit-chromatic .hp-stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .moonlit-chromatic .hp-stats-3 .hp-stat strong{font-size:18px}
+ .moonlit-chromatic .health-panel,.moonlit-chromatic .valuation-panel,.moonlit-chromatic .valuation-sensitivity{padding:13px!important}
+ .moonlit-chromatic .health-overview{padding:12px}
+ .moonlit-chromatic .health-pillar-grid>div{padding:10px}
+ .moonlit-chromatic .health-pillar-grid b{font-size:25px}
+ .moonlit-chromatic .health-total .health-number{font-size:51px}
+ .moonlit-chromatic .health-check-groups section{padding:10px}
+ .moonlit-chromatic .health-check summary b,.moonlit-chromatic .health-check summary small,.moonlit-chromatic .health-check-score span{font-size:10px}
+ .moonlit-chromatic .health-check summary>strong{font-size:11px}
+ .moonlit-chromatic .vs-matrix button{font-size:12px}
+ .moonlit-chromatic .vs-reference strong{font-size:19px}
+ .moonlit-chromatic .mv-chart{padding:12px}
+ .moonlit-chromatic .mv-bar-row,.moonlit-chromatic .mv-bar-row b{font-size:11px}
+ .moonlit-chromatic .mv-facts div{padding:10px}
+ .moonlit-chromatic .mv-facts strong{font-size:24px}
+ .moonlit-chromatic .spine-section{padding:13px;margin:10px}
+}
+@media(prefers-reduced-motion:reduce){.moonlit-chromatic *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Refinement after actual viewport review: observed volatility is blue, not
+   the indigo reserved for experimental estimates; historical downside
+   observations are amber. Fictional data mode is a neutral label. */
+.moonlit-chromatic .qb-statements .qb-risk.risk-observed.risk-neutral{background:#e5f1fd}
+.moonlit-chromatic .qb-statements .qb-risk.risk-observed>strong{color:#165b94}
+.moonlit-chromatic .qb-statements .qb-risk.risk-observed.risk-elevated>strong{color:var(--ch-amber)}
+.moonlit-chromatic .qb-visual-risk.risk-observed{background:#f5faff;border-color:#e0ebf5}
+.moonlit-chromatic .qb-risk-chart.is-observed .qb-estimate{background:var(--ch-blue-mark)}
+.moonlit-chromatic .qb-risk-chart.is-observed .qb-track{background:#dce9f5}
+.moonlit-chromatic .hp-tail .hp-stat:nth-of-type(3) strong{color:#165b94}
+.moonlit-chromatic .hp-stat.ch-stress-stat strong,.moonlit-chromatic .hp-tail .hp-stat.ch-stress-stat strong{color:var(--ch-amber)}
+.moonlit-chromatic .ch-fictional-mode{background:#eaf0f6;color:#41576d;border-left-color:#8399ad}
+.moonlit-chromatic .qb-market>.sg-header,.moonlit-chromatic .qb-evidence>.sg-header{margin-bottom:16px}
+.moonlit-chromatic .qb-market>.sg-header h2,.moonlit-chromatic .qb-evidence>.sg-header h2{font-size:23px;letter-spacing:-.025em}
+.moonlit-chromatic .qb-market>.sg-header p,.moonlit-chromatic .qb-evidence>.sg-header p{font-size:13px}
+.moonlit-chromatic .spine-dates{flex-wrap:wrap;min-width:0}
+.moonlit-chromatic .spine-dates .wb-pill{white-space:normal;max-width:100%}
+@media(max-width:480px){.moonlit-chromatic .spine-dates{gap:7px}.moonlit-chromatic .spine-dates .wb-pill{font-size:11px}}
+.moonlit-chromatic .ch-experiment-canvas{grid-column:1;grid-row:1;min-width:0;display:grid;align-content:start;gap:12px}
+.moonlit-chromatic .ch-experiment-canvas .sl-paired{margin:0;padding:16px;background:#faf8ff;border:1px solid #e8e2f8;border-radius:15px}
+.moonlit-chromatic .ch-experiment-canvas .sl-pair{grid-template-columns:minmax(0,1.1fr) minmax(0,.65fr) minmax(0,1fr)}
+.moonlit-chromatic .ch-experiment-canvas .sl-pair>strong{font-size:23px}
+@media(max-width:1100px){.moonlit-chromatic .ch-experiment-canvas{grid-column:1;grid-row:1}.moonlit-chromatic .ch-experiment .sl-policies{grid-row:2}}
+@media(max-width:480px){.moonlit-chromatic .ch-experiment-canvas .sl-pair{grid-template-columns:minmax(0,1fr) auto}.moonlit-chromatic .ch-experiment-canvas .sl-pair>div:last-child{grid-column:1/-1}}
+/* Company opening screen: accounting and valuation take precedence over
+   the optional broker-target reading. Do not equate any of these measures. */
+.ch-company-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.ch-company-glance>article{background:#e2effd;border:1px solid #d5e7f7;border-radius:15px;min-width:0;padding:17px}
+.ch-company-glance>article>span,.ch-company-glance>article>small{display:block;color:var(--ch-muted);font-size:13px;line-height:1.4}
+.ch-company-glance>article>strong{display:block;color:#165b94;font-size:clamp(25px,3vw,39px);line-height:1.08;letter-spacing:-.04em;margin:8px 0;overflow-wrap:anywhere}
+.ch-company-glance>article.ch-company-health{background:var(--ch-teal-soft);border-color:#cfe7df}
+.ch-company-glance>article.ch-company-health>strong{color:var(--ch-teal)}
+.ch-company-glance>article:nth-child(3)>strong{font-size:clamp(21px,2.4vw,32px)}
+.moonlit-chromatic .ch-company-reading .sg-analysts{background:#f5f8fc;padding:14px;border:0;border-radius:13px}
+@media(max-width:480px){.ch-company-glance{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ch-company-glance>article{padding:10px}.ch-company-glance>article:nth-child(3){grid-column:1/-1}.ch-company-glance>article>span,.ch-company-glance>article>small{font-size:11px}.ch-company-glance>article>strong{font-size:25px}}

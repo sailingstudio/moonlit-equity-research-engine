@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from importlib.resources import files
 import re
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse,JSONResponse
 from pydantic import BaseModel,Field,StrictBool,StrictStr,ConfigDict
@@ -28,6 +29,10 @@ from src.market_hours import latest_daily_volume_context
 import pandas as pd
 from src.evidence_store import load_latest_research_evidence, load_research_evidence_history, normalize_research_frame, save_research_evidence
 from src.evidence_store import RETENTION
+from src.historical_patterns import local_study, demo_study, STATE_NAMES
+from src.strategy_lab import local_experiment, demo_experiment
+from src.model_validation import load_validation_report
+from src.range_risk import load_model
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -116,6 +121,55 @@ async def demo_workbench() -> dict[str, Any]:
     """Bundled synthetic inputs only; no provider, cache or watchlist operations."""
     payload = json.loads(files("moonlit_sdk").joinpath("fixtures","showcase_workbench.json").read_text(encoding="utf-8"))
     return {**payload, "bundle": load_demo("showcase")}
+
+
+@app.get("/api/historical-patterns")
+async def historical_patterns(ticker:str,as_of:str, horizon:int=63,
+    depth:int=Query(40,ge=10,le=80),state:str="retest",risk:Literal["any","R1","R2","R3","R4"]="R4",
+    scope:Literal["all","same_industry","own"]="all",weak_rebound:bool=True,negative_industry:bool=True,
+    page:int=Query(0,ge=0,le=10000),fictional:bool=False)->dict[str,Any]:
+    """Explicit local research only; never triggers provider requests or accesses account data."""
+    from datetime import date
+    try:valid_date=date.fromisoformat(as_of).isoformat()==as_of
+    except (ValueError,TypeError):valid_date=False
+    if not valid_date or horizon not in (21,63,126) or state not in ("any",*list(STATE_NAMES.values())[1:]) or (fictional and ticker!="DEMO-E") or (not fictional and not real_security_symbol(ticker)):
+        raise HTTPException(status_code=400,detail="Invalid historical event study parameters.")
+    params=dict(ticker=ticker,as_of=as_of,horizon=horizon,depth=depth,state=state,risk=risk,scope=scope,weak_rebound=weak_rebound,negative_industry=negative_industry,page=page)
+    if fictional:return await asyncio.to_thread(demo_study,**params)
+    return await asyncio.to_thread(local_study,os.getenv("MOONLIT_EVENT_DATASET"),**params)
+
+
+@app.get("/api/strategy-lab")
+async def strategy_lab(ticker:str,as_of:str,horizon:int=63,depth:int=Query(40,ge=10,le=80),state:str="retest",
+    risk:Literal["any","R1","R2","R3","R4"]="R4",scope:Literal["all","same_industry","own"]="all",
+    weak_rebound:bool=True,negative_industry:bool=True,cost_bps:int=Query(25,ge=0,le=100),page:int=Query(0,ge=0,le=10000),fictional:bool=False)->dict[str,Any]:
+    """Independent local matched-event experiments. No provider or execution access."""
+    from datetime import date
+    try:valid_date=date.fromisoformat(as_of).isoformat()==as_of
+    except (ValueError,TypeError):valid_date=False
+    if not valid_date or horizon not in (21,63,126) or state not in ("any",*list(STATE_NAMES.values())[1:]) or (fictional and ticker!="DEMO-E") or (not fictional and not real_security_symbol(ticker)):
+        raise HTTPException(status_code=400,detail="Invalid entry experiment parameters.")
+    params=dict(ticker=ticker,as_of=as_of,horizon=horizon,depth=depth,state=state,risk=risk,scope=scope,weak_rebound=weak_rebound,negative_industry=negative_industry,page=page,cost_bps=cost_bps)
+    if fictional:return await asyncio.to_thread(demo_experiment,**params)
+    return await asyncio.to_thread(local_experiment,os.getenv("MOONLIT_EVENT_DATASET"),**params)
+
+
+@app.get("/api/model-validation")
+async def model_validation(model_sha256:str,training_end:str,as_of:str)->dict[str,Any]:
+    """Read only the operator-configured report bound to the current local model bytes."""
+    from datetime import date
+    if not re.fullmatch(r"[a-f0-9]{64}",model_sha256):raise HTTPException(status_code=400,detail="Invalid model digest.")
+    try:
+        if any(date.fromisoformat(x).isoformat()!=x for x in (training_end,as_of)):raise ValueError()
+    except (ValueError,TypeError):raise HTTPException(status_code=400,detail="Invalid model dates.")
+    def read():
+        path=os.getenv("MOONLIT_RISK_MODEL");report=os.getenv("MOONLIT_RISK_VALIDATION")
+        if not path or not report:return {"status":"unavailable","reason":"No matching local validation report configured."}
+        try:model,digest=load_model(path)
+        except (OSError,ValueError,TypeError,KeyError,AttributeError,ArithmeticError,RecursionError):return {"status":"unavailable","reason":"Configured model could not be verified."}
+        if digest!=model_sha256 or model.get("trained_through")!=training_end:return {"status":"unavailable","reason":"Configured model differs from this research generation."}
+        return load_validation_report(report,model_sha256,training_end=training_end,as_of=as_of)
+    return await asyncio.to_thread(read)
 
 
 @app.get("/api/health")

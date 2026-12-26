@@ -256,6 +256,7 @@ def revalidate_market_date(payload:dict)->dict:
     result={**payload,"data_spine":spine,"risk_reconciliation":risk_grade_reconciliation(spine,payload.get("price_setup"))}
     if spine["market_status"]!="current" and "second_gate_market" in payload:
         result["second_gate_market"]=unavailable_market_evidence(spine,reason="A newer completed session is expected or the exchange date is unverified.")
+        result.pop("market_presentation",None)
     if spine["market_status"]!="current":
         availability=payload.get("availability") or {}
         result["availability"]={**availability,"status":"limited","reasons":[*availability.get("reasons",[]),"Current completed session not verified."]}
@@ -316,13 +317,15 @@ def _build_research_payload(ticker: str, period: str, *, completed_cache_refresh
     else:
         valuation=valuation_quote(data.info,symbol,expected if matched_native_bar else None,
             (getattr(data,"provenance",{}) or {}).get("profile",{}).get("retrieved_at"),completed_close)
+    timeline={};risk_explanation={}
     try:
-        market_evidence=compute_market_evidence(data.prices,benchmarks,spine,instrument_scope=scope,currency=str(data.info.get("currency") or "").upper())
+        market_evidence=compute_market_evidence(data.prices,benchmarks,spine,instrument_scope=scope,currency=str(data.info.get("currency") or "").upper(),presentation=timeline)
     except (ValueError,KeyError,TypeError,IndexError,ArithmeticError,AttributeError,ImportError):
         market_evidence=unavailable_market_evidence(spine,reason="Verified security evidence could not be computed.")
-    attach_outlook(market_evidence, data.prices, benchmarks.get("SPY"), os.getenv("MOONLIT_RISK_MODEL"))
+    attach_outlook(market_evidence, data.prices, benchmarks.get("SPY"), os.getenv("MOONLIT_RISK_MODEL"),presentation=risk_explanation)
     common = {
         "second_gate_market":market_evidence,
+        "market_presentation":{"version":"workbench-presentation-v1","ticker":symbol,"research_generation":fetched_at.isoformat(),"as_of":spine.get("completed_market_date"),"timeline":timeline or None,"risk_explanation":risk_explanation or None},
         "financial_health":health,
         "valuation_target":valuation,
         "data_spine": spine,

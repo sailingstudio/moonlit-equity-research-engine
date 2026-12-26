@@ -1,12 +1,24 @@
 # README visuals
 
-- `moonlit-brand.png`: Sailing Studio promotional layout using a user-supplied lunar visual and Manrope type. It contains no market chart or simulated interface. The graphic is a code-assembled brand composition, not a purported product screenshot. Its source is `moonlit-brand.html`; render at 1600 × 500 CSS pixels, device scale 1, with the bundled Manrope font loaded. The background source is `moonlit-brand-background.jpg`, supplied and confirmed by the project owner as their own original art direction and generated visual. It is reserved brand artwork, not part of the Apache software license. Public inclusion is subject to final project publication approval.
-- `market-evidence.png` and `mobile-preview.png`: fresh browser captures of the complete fictional example served locally by the 0.5.0 source release candidate offline application (renumbered 5.0.0 before first public release); mobile capture refreshed with the 5.0.0 first-query Yahoo authorization workflow. No live provider requests, account records or personal watchlist are included.
-- `data-spine.png`: actual UI section captured from the same locally served fictional fixture. Eight generated input roles and the 252-row inspection window are recorded; history diagnostics are computed from the generated sample bars. The source remains explicitly synthetic.
-- `relative-valuation.png`: actual valuation panel rendered with fictional peer quotes and reconstructed fictional earnings history.
-- The in-app decorative moon is `web/src/standalone/assets/moonlit-orb.svg`: a newly drawn original vector illustration made for Moonlit from gradients, hand-authored abstract shapes and deterministic procedural grain. It is not a lunar photograph, map, reused external visual, or derivative of the excluded previous PNG.
-- `evidence-flow.svg`: original, simplified explanatory diagram. It depicts the shared calculation core and versioned evidence, not a deployment topology or a prediction.
+All interface captures were produced by the 5.2.0 Workbench, not image generation or mockups. They use deliberately generated market, company, analyst and event-study inputs, with the fictional label visible on full-page captures. No personal holdings, provider records or private model weights are included. The real AMKR research workflow is documented in the README, but its source-restricted snapshot is not embedded in this repository.
 
-The screenshots do not prove forecast skill or real-provider coverage. Reproduce the example UI from the checkout using the documented offline browser QA scripts. Captured at 1280 × 1200 (market), 390 × 1550 (mobile), and the native UI panel bounds (Data Spine and relative valuation), CSS pixels at device scale 1, using locally bundled fonts and UTC timezone. No personal records appear in the captures; the screenshots illustrate the interface, not investment results. Artwork, font, dependency and data rights remain subject to the separate [public release review](../RELEASE-READINESS.md). The original software license does not grant rights to the media assets and brand artwork; see [license scope](../../LICENSE-SCOPE.md) and [brand guidance](../../TRADEMARKS.md).
+| Asset | Capture |
+| --- | --- |
+| market-evidence.png | 1440 × 1000 desktop overview, after computing the generated default event study. Ordinary offline mode, no model estimate. |
+| market-structure.png | Chronological lifecycle and recovery matrix from the same generated input. |
+| historical-patterns.png | Generated conditional outcomes and interim downside. |
+| entry-lab.png | Generated matched-event policy comparison, identical fees and exit horizon. |
+| financial-health.png | Annual financial health and eight generated checks. |
+| relative-valuation.png | Fictional peer and reconstructed historical multiples. |
+| analyst-targets.png | Fictional monthly target reconstructions and the four contributing firms, not real analyst opinions. |
+| risk-intelligence.png | A separately trained, completely fictional test model showing the optional 21-session estimate, empirical error range and additive grouped contributions. Not the default offline result. |
+| mobile-preview.png | 390 × 844 responsive overview featuring the same generated test model. |
+| data-spine.png | Generated source statuses, dates and price basis; no market source is connected. |
 
-The analyst-targets.png screenshot shows the expanded Company & valuation panel at a 1280-pixel browser width in 5.1.0. All four research firms and all six monthly observations are fictional. Recreate it with scripts/qa_offline_preview.py.
+Reproduce the ordinary offline example through `scripts/qa_offline_preview.py`; reproduce the generated test model through `scripts/qa_model_validation.py`. The screens illustrate calculation and presentation, not future performance or market data rights. Device scale 1, bundled fonts, local browser.
+
+- `moonlit-brand.png`: Sailing Studio promotional layout using owner-supplied original lunar visual and Manrope type; source `moonlit-brand.html`, background `moonlit-brand-background.jpg`. The graphic is a code-assembled brand composition, not a purported screenshot. Reserved brand artwork; not part of the Apache software license.
+- `evidence-flow.svg`: Original explanatory diagram, not a deployment topology or prediction.
+- The in-app decorative moon is an original vector illustration in `web/src/standalone/assets/moonlit-orb.svg`.
+
+See [license scope](../../LICENSE-SCOPE.md), [brand guidance](../../TRADEMARKS.md), and [data rights](../DATA-RIGHTS.md).

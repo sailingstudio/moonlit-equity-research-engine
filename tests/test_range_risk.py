@@ -174,3 +174,19 @@ def test_calibration_excludes_unfinished_outcomes_and_check_stocks(sample):
     assert (test.band_through < cutoff).all()
     np.testing.assert_allclose(test.lower, test.complete * band["low"])
     np.testing.assert_allclose(test.upper, test.complete * band["high"])
+
+
+def test_workbench_feature_explanation_is_additive_and_bound_to_model(live):
+    path, stock, spy, model = live
+    detail={};actual=readout(path,stock,spy,DATE,presentation=detail)
+    assert actual==readout(path,stock,spy,DATE)
+    assert detail['model_sha256']==actual['model_sha256'] and detail['as_of']==DATE
+    assert len(detail['features'])==len(FEATURES)==24
+    for k in actual['contributions']:
+        group=[f for f in detail['features'] if f['group']==k]
+        assert sum(f['contribution'] for f in group)==pytest.approx(actual['contributions'][k])
+    for f in detail['features']:
+        assert -6<=f['standardized_clipped']<=6
+        assert f['contribution']==pytest.approx(f['coefficient']*f['standardized_clipped'])
+    absent={};assert readout(path.with_name('absent.json'),stock,spy,DATE,presentation=absent)['status']=='unavailable'
+    assert not absent

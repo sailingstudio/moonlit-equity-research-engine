@@ -1,0 +1,299 @@
+/* Design B | An editorial research instrument.
+   HIG-informed: content first, adaptable layouts, disclosure, legible controls.
+   No changes to data requests, evidence schemas or research calculations. */
+.moonlit-editorial {
+ --moonlit-ink:#193653; --moonlit-blue:#305f8e; --moonlit-blue-soft:#eaf1f8; --moonlit-rule:#dbe4ed;
+ --qb-ink:#193653; --qb-text:#354f65; --qb-muted:#526b80; --qb-line:#dde6ee; --qb-wash:#f5f8fb; --qb-blue:#315f8a; --qb-amber:#8b5a2e;
+ --moonlit-sidebar:184px;
+ color:var(--qb-ink);
+}
+.moonlit-editorial .moonlit-sidebar{background:#f6f9fc;padding:18px 12px 20px;border-color:#e4ebf2}
+.moonlit-editorial .moonlit-wordmark{height:67px;width:auto;margin-bottom:19px}
+.moonlit-editorial .moonlit-type-mark>span{color:#193653}
+.moonlit-editorial .moonlit-nav-item{border-left:0;border-radius:8px;min-height:44px;color:#425d76;font-weight:600}
+.moonlit-editorial .moonlit-nav-item.active{color:#214e7b;background:#e4edf7;font-weight:750}
+.moonlit-editorial .moonlit-local-status{border:0}
+.moonlit-editorial .moonlit-research-page{max-width:1800px;margin-inline:auto}
+.moonlit-editorial .moonlit-research-header{grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(115px,.72fr) auto;grid-template-rows:auto;gap:16px;padding:24px clamp(22px,3vw,52px) 20px;align-items:center;min-height:0;border-bottom:0}
+.moonlit-editorial .moonlit-security{grid-column:1;grid-row:1;padding:0;min-height:0;border:0}
+.moonlit-editorial .moonlit-security h1{font-size:clamp(23px,2.4vw,36px);line-height:1.13;white-space:normal;overflow:visible;letter-spacing:-.043em;font-weight:700}
+.moonlit-editorial .moonlit-security p{font-size:12px;line-height:1.44;white-space:normal;overflow:visible;color:var(--qb-muted);margin:7px 0 0}
+.moonlit-editorial .moonlit-quote{grid-column:2;grid-row:1;padding:0;min-height:0;border:0;white-space:normal;gap:2px}
+.moonlit-editorial .moonlit-quote strong{font-size:clamp(20px,2.2vw,29px);line-height:1.2;color:var(--qb-ink);font-weight:730;letter-spacing:-.035em}
+.moonlit-editorial .moonlit-quote span,.moonlit-editorial .moonlit-mini-trend span{font-size:11px;color:var(--qb-muted)}
+.moonlit-editorial .moonlit-quote small,.moonlit-editorial .moonlit-mini-trend small{font-size:11px;color:var(--qb-muted);white-space:normal;line-height:1.4}
+.moonlit-editorial .moonlit-mini-trend{grid-column:3;grid-row:1;padding:0;min-height:0;width:auto;height:auto;border:0;align-content:center}
+.moonlit-editorial .moonlit-mini-trend.unavailable{gap:4px}
+.moonlit-editorial .moonlit-header-search{grid-column:4;grid-row:1;margin:0}
+.moonlit-editorial .moonlit-watch-action{grid-column:5;grid-row:1;min-height:44px;margin:0;width:auto;padding-inline:12px;color:#315d85;border-color:#cddce9;font-size:12px;white-space:nowrap;border-radius:8px}
+.moonlit-editorial .moonlit-ticker-search,.moonlit-editorial .moonlit-ticker-search label{min-height:44px;border-radius:8px 0 0 8px}
+.moonlit-editorial .moonlit-ticker-search input{font-size:14px}
+.moonlit-editorial .moonlit-ticker-search>button{border-radius:0 8px 8px 0}
+.moonlit-editorial .moonlit-research-tabs{height:auto;min-height:48px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;padding:0 clamp(22px,3vw,52px);border-bottom:1px solid var(--qb-line);position:relative}
+.moonlit-editorial .moonlit-research-tabs button{min-width:0;min-height:48px;padding:8px 8px;gap:7px;border-radius:6px 6px 0 0;color:var(--qb-muted);font-size:13px;font-weight:620;line-height:1.2}
+.moonlit-editorial .moonlit-research-tabs button.active{background:#eef4f9;color:#24527d;border-bottom-color:#315f8a}
+.moonlit-editorial .moonlit-research-tabs button svg{width:17px;flex-shrink:0}
+.moonlit-editorial .market-evidence{padding:clamp(18px,3.2vw,44px) clamp(22px,3vw,52px);border:0;border-radius:0;margin:0;--sg-ink:var(--qb-ink);--sg-muted:var(--qb-muted);--sg-rule:var(--qb-line);--sg-wash:var(--qb-wash);--sg-accent:var(--qb-blue)}
+.moonlit-editorial .sg-header{margin:0 0 14px;gap:12px}
+.moonlit-editorial .sg-header .wb-index{font-size:11px;letter-spacing:.025em;text-transform:none;color:var(--qb-muted);font-weight:630}
+.moonlit-editorial .sg-header h2{color:var(--qb-ink);font-size:clamp(25px,3vw,38px);font-weight:710;letter-spacing:-.045em;line-height:1.1;margin:6px 0}
+.moonlit-editorial .sg-header p{font-size:14px;line-height:1.5;color:var(--qb-muted)}
+.moonlit-editorial .sg-header .sg-pill{font-size:12px;color:var(--qb-muted)}
+.moonlit-editorial .qb-overview .sg-header{align-items:center;margin-bottom:12px}
+.moonlit-editorial .qb-overview .sg-header h2{font-size:15px;font-weight:700;letter-spacing:0;margin:0}
+.moonlit-editorial .qb-overview .sg-header .wb-index,.moonlit-editorial .qb-overview .sg-header>div>p{display:none}
+.moonlit-editorial .qb-overview .sg-header .sg-pill{font-size:11px;max-width:none}
+.moonlit-editorial .qb-picture{padding:0 0 28px;border-bottom:1px solid var(--qb-line);color:var(--qb-ink)}
+.moonlit-editorial .qb-headline{max-width:900px;margin-bottom:24px;padding-top:5px}
+.moonlit-editorial .qb-headline .rw-kicker{font-size:12px;color:var(--qb-muted);font-weight:650;letter-spacing:0;text-transform:none}
+.moonlit-editorial .qb-headline h3{font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.05em;max-width:850px;margin:6px 0 10px;font-weight:700;color:var(--qb-ink);text-wrap:balance}
+.moonlit-editorial .qb-headline p{font-size:15px;line-height:1.5;color:var(--qb-muted);margin:0;max-width:680px}
+.moonlit-editorial .qb-statements{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.24fr) minmax(0,.95fr) minmax(0,1fr);gap:10px;border:0;align-items:stretch}
+.moonlit-editorial .qb-statements .rw-statement{position:relative;background:var(--qb-wash);border:0;border-radius:12px;min-width:0;display:flex;flex-direction:column;padding:17px 15px 10px;overflow:hidden}
+.moonlit-editorial .qb-statements .qb-market{background:#eaf1f8}
+.moonlit-editorial .qb-statements .qb-risk{background:#f6f1eb}
+.moonlit-editorial .qb-label{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:32px}
+.moonlit-editorial .qb-label>span:first-child{color:var(--qb-text);font-weight:700;font-size:13px;line-height:1.28}
+.moonlit-editorial .qb-label .qb-status{font-size:10px;color:var(--qb-muted);line-height:1.3;text-align:right}
+.moonlit-editorial .qb-statements .rw-statement>strong{font-variant-numeric:tabular-nums;font-weight:720;font-size:clamp(28px,3.6vw,48px);letter-spacing:-.052em;line-height:1.08;margin:4px 0 4px;color:var(--qb-ink);overflow-wrap:normal}
+.moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:clamp(26px,3vw,39px)}
+.moonlit-editorial .qb-statements .rw-statement p{color:var(--qb-text);font-size:12px;line-height:1.38;margin:2px 0 8px}
+.moonlit-editorial .qb-stage{font-weight:700;color:var(--qb-ink);font-size:13px;margin:0 0 3px;line-height:1.3}
+.moonlit-editorial .qb-statements .rw-statement small{font-size:11px;color:var(--qb-muted);line-height:1.4;margin:2px 0 8px}
+.moonlit-editorial .qb-link{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;background:transparent;border:0;border-top:1px solid #d5e0e9;text-align:left;color:#24527d;font-weight:700;font-size:12px;line-height:1.25;cursor:pointer}
+.moonlit-editorial .qb-link:hover{color:#102f51;text-decoration:underline}
+.moonlit-editorial .qb-link span{font-size:16px;color:inherit}
+.moonlit-editorial .qb-link+.qb-link{margin-top:0}
+.moonlit-editorial .qb-link:disabled{opacity:.65;cursor:progress}
+.moonlit-editorial .qb-trend{margin:8px 0 9px;width:100%;min-width:0}
+.moonlit-editorial .qb-trend svg{display:block;width:100%;height:auto;overflow:visible}
+.moonlit-editorial .qb-trend svg text{font-size:12px;fill:#415c74;font-variant-numeric:tabular-nums}
+.moonlit-editorial .qb-trend figcaption,.moonlit-editorial .qb-chart-note{font-size:10.5px;color:var(--qb-muted);line-height:1.4}
+.moonlit-editorial .qb-risk-chart{padding:13px 0 8px}
+.moonlit-editorial .qb-track{height:11px;border-radius:3px;background:#e0e3e3;position:relative;margin:0 8px}
+.moonlit-editorial .qb-error-range{position:absolute;height:6px;top:2.5px;background:#d9cbb9;outline:1px solid #9a7e5d;border-radius:2px}
+.moonlit-editorial .qb-estimate,.moonlit-editorial .qb-reference{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#875522;transform:translate(-50%,-50%);border:2px solid #fff}
+.moonlit-editorial .qb-reference{border-radius:0;background:#405c75;width:3px;height:18px;border:0}
+.moonlit-editorial .qb-axis{display:flex;justify-content:space-between;color:var(--qb-muted);font-size:10.5px;margin:4px 3px 8px}
+.moonlit-editorial .qb-key{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;line-height:1.35;color:var(--qb-text)}
+.moonlit-editorial .qb-key span{display:inline-flex;align-items:center;gap:4px;color:inherit;font-size:inherit}
+.moonlit-editorial .qb-key i{width:8px;height:8px;border-radius:50%;background:#875522}
+.moonlit-editorial .qb-key span:nth-child(2) i{width:3px;height:10px;border-radius:0;background:#405c75}
+.moonlit-editorial .qb-statements .qb-chart-note{font-size:10.5px;color:var(--qb-muted);margin:7px 0 0}
+.moonlit-editorial .qb-health-track{height:8px;background:#dce7ef;border-radius:4px;margin:11px 0 8px}
+.moonlit-editorial .qb-health-track i{height:100%;display:block;background:#47769e;border-radius:4px}
+.moonlit-editorial .qb-compare{display:grid;gap:8px;margin:7px 0 9px}
+.moonlit-editorial .qb-compare>div{display:grid;grid-template-columns:minmax(60px,1fr) minmax(20px,1fr) auto;gap:5px;align-items:center}
+.moonlit-editorial .qb-compare>div span{font-size:10.5px;color:var(--qb-muted)}
+.moonlit-editorial .qb-compare>div strong{font-size:11px;letter-spacing:0;color:var(--qb-ink);margin:0}
+.moonlit-editorial .qb-compare>div i{height:8px;background:#e2eaf1;border-radius:3px}
+.moonlit-editorial .qb-compare>div b{height:100%;display:block;border-radius:3px;background:#3d6c95}
+.moonlit-editorial .qb-compare>div+div b{background:#7892ae}
+.moonlit-editorial .qb-picture>.rw-note{font-size:12px;line-height:1.55;color:var(--qb-muted);margin:12px 0 0}
+.moonlit-editorial .qb-review-context{padding:25px 0 0}
+.moonlit-editorial .qb-review-context>h3{font-size:19px;color:var(--qb-ink);margin:0 0 8px}
+.moonlit-editorial .sg-review-nav{border:0;gap:5px;margin:0;background:#f0f4f8;border-radius:10px;padding:4px}
+.moonlit-editorial .sg-review-nav button{min-height:46px;border:0;border-radius:7px;padding:7px 10px;color:var(--qb-muted)}
+.moonlit-editorial .sg-review-nav button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #1a365324;color:var(--qb-ink)}
+.moonlit-editorial .sg-review-nav button b{font-size:13px}
+.moonlit-editorial .sg-review-nav button small{font-size:11px;line-height:1.35}
+.moonlit-editorial .rw-section{color:var(--qb-ink);border-color:var(--qb-line);padding:30px 0}
+.moonlit-editorial .rw-section h3{font-size:clamp(27px,3.2vw,40px);max-width:900px;color:var(--qb-ink)}
+.moonlit-editorial .rw-section h4,.moonlit-editorial .hp-section h4,.moonlit-editorial .sl-section h4{font-size:17px;color:var(--qb-ink);font-weight:700}
+.moonlit-editorial .rw-model{background:#f5f8fb;border-radius:12px}
+.moonlit-editorial .rw-waterfall-track{height:20px;background:#e5edf4}
+.moonlit-editorial .rw-selected span,.moonlit-editorial .rw-note,.moonlit-editorial .hp-note,.moonlit-editorial .hp-kicker,.moonlit-editorial .rw-kicker{color:var(--qb-muted)}
+.moonlit-editorial .rw-note,.moonlit-editorial .hp-note{font-size:13px;line-height:1.55}
+.moonlit-editorial .wb-action,.moonlit-editorial .hp-navigation button{border-radius:7px;min-height:44px}
+.moonlit-editorial .hp-definition{padding:18px;background:#f6f8fb;border:0;border-radius:12px}
+.moonlit-editorial .hp-segments button,.moonlit-editorial .sl-mode button{min-height:44px}
+.moonlit-editorial .hp-filters select,.moonlit-editorial .sl-assumptions select{min-height:44px}
+.moonlit-editorial .hp-checks label{min-height:44px;align-items:center}
+.moonlit-editorial .hp-section h3,.moonlit-editorial .sl-section h3{letter-spacing:-.035em;font-weight:700}
+.moonlit-editorial .hp-hist-row b,.moonlit-editorial .hp-stat strong,.moonlit-editorial .sl-policy>strong{font-variant-numeric:tabular-nums;color:var(--qb-ink)}
+.moonlit-editorial .hp-analysis{gap:30px}
+.moonlit-editorial .hp-histogram{gap:5px}
+.moonlit-editorial .hp-track{height:14px;border-radius:3px;background:#eef2f6}
+.moonlit-editorial .hp-track>i{border-radius:3px}
+.moonlit-editorial .sl-policy{border:0;background:#f5f8fb;border-radius:10px;padding:16px}
+.moonlit-editorial .sl-policies{gap:10px}
+.moonlit-editorial .sl-chart{border:0;background:#f8fafc;padding:18px;border-radius:12px}
+.moonlit-editorial .sg-evidence-drawer>summary,.moonlit-editorial .rw-detail summary,.moonlit-editorial .hp-provenance summary{min-height:44px;align-content:center}
+.moonlit-editorial button:focus-visible,.moonlit-editorial a:focus-visible,.moonlit-editorial summary:focus-visible,.moonlit-editorial input:focus-visible,.moonlit-editorial select:focus-visible{outline:2px solid #235789;outline-offset:3px}
+@media(max-width:1150px){
+ .moonlit-editorial .moonlit-research-header{grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(120px,.8fr) auto;gap:9px 14px}
+ .moonlit-editorial .moonlit-security{grid-column:1/3;grid-row:1}
+ .moonlit-editorial .moonlit-quote{grid-column:1;grid-row:2}
+ .moonlit-editorial .moonlit-mini-trend{grid-column:2;grid-row:2}
+ .moonlit-editorial .moonlit-header-search{grid-column:3;grid-row:1}
+ .moonlit-editorial .moonlit-watch-action{grid-column:4;grid-row:1}
+ .moonlit-editorial .qb-statements{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .moonlit-editorial .qb-trend{max-width:300px}
+ .moonlit-editorial .qb-statements .rw-statement>strong{font-size:38px}
+ .moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:34px}
+}
+@media(max-width:820px){
+ .moonlit-editorial .moonlit-mobile-header{height:44px;background:white;border-bottom:0;padding:0 14px}
+ .moonlit-editorial .moonlit-mobile-caption{font-size:9px}
+ .moonlit-editorial .moonlit-mobile-mark .moonlit-type-mark>span{font-size:25px}
+ .moonlit-editorial .moonlit-sidebar{background:white;padding:2px 10px 0;border-bottom:1px solid var(--qb-line)}
+ .moonlit-editorial .moonlit-nav-item{min-height:44px;justify-content:center}
+ .moonlit-editorial .moonlit-research-header{padding:13px 16px 9px;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) auto;grid-template-rows:auto auto;gap:6px 8px}
+ .moonlit-editorial .moonlit-security{grid-column:1/3;grid-row:1}
+ .moonlit-editorial .moonlit-security h1{font-size:22px}
+ .moonlit-editorial .moonlit-security p{font-size:11px;margin:3px 0 0}
+ .moonlit-editorial .moonlit-watch-action{grid-column:3;grid-row:1;height:auto}
+ .moonlit-editorial .moonlit-header-search{grid-column:3;grid-row:2;min-width:95px}
+ .moonlit-editorial .moonlit-quote{grid-column:1;grid-row:2}
+ .moonlit-editorial .moonlit-quote strong{font-size:20px}
+ .moonlit-editorial .moonlit-mini-trend{grid-column:2;grid-row:2}
+ .moonlit-editorial .moonlit-research-tabs{padding:0 10px;gap:2px}
+ .moonlit-editorial .moonlit-research-tabs button{font-size:12px;gap:4px;padding:7px 4px;min-height:48px;overflow-wrap:normal}
+ .moonlit-editorial .market-evidence{padding:20px 16px}
+ .moonlit-editorial .qb-headline{margin-bottom:14px}
+ .moonlit-editorial .qb-headline h3{font-size:clamp(30px,5vw,43px)}
+}
+@media(max-width:480px){
+ .moonlit-editorial .moonlit-research-header,.moonlit-editorial .timing-review-page .moonlit-research-header{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);grid-template-rows:auto auto auto;gap:5px 9px;padding:9px 12px 6px}
+ .moonlit-editorial .moonlit-security,.moonlit-editorial .timing-review-page .moonlit-security{grid-column:1/-1;grid-row:1;min-height:0;padding:0}
+ .moonlit-editorial .moonlit-security h1,.moonlit-editorial .timing-review-page .moonlit-security h1{font-size:21px;white-space:normal;line-height:1.1}
+ .moonlit-editorial .moonlit-security p,.moonlit-editorial .timing-review-page .moonlit-security p{font-size:10.5px;white-space:normal;line-height:1.3}
+ .moonlit-editorial .moonlit-header-search,.moonlit-editorial .timing-review-page .moonlit-header-search{grid-column:1;grid-row:3;margin:0}
+ .moonlit-editorial .moonlit-watch-action,.moonlit-editorial .timing-review-page .moonlit-watch-action{grid-column:2;grid-row:3;width:100%;min-width:0;min-height:44px;height:44px;padding:0}
+ .moonlit-editorial .moonlit-quote,.moonlit-editorial .timing-review-page .moonlit-quote{grid-column:1;grid-row:2;display:grid;gap:1px;padding:3px 0;min-height:0}
+ .moonlit-editorial .moonlit-quote strong,.moonlit-editorial .timing-review-page .moonlit-quote strong{font-size:19px;line-height:1.1}
+ .moonlit-editorial .moonlit-quote span,.moonlit-editorial .moonlit-quote small,.moonlit-editorial .timing-review-page .moonlit-quote span,.moonlit-editorial .timing-review-page .moonlit-quote small{font-size:10px;line-height:1.25}
+ .moonlit-editorial .moonlit-mini-trend,.moonlit-editorial .timing-review-page .moonlit-mini-trend{grid-column:2;grid-row:2;min-height:0;padding:3px 0;gap:1px}
+ .moonlit-editorial .moonlit-mini-trend span,.moonlit-editorial .moonlit-mini-trend small{font-size:10px}
+ .moonlit-editorial .moonlit-mini-trend svg{height:20px}
+ .moonlit-editorial .moonlit-research-tabs,.moonlit-editorial .timing-review-page .moonlit-research-tabs{padding:0 7px;min-height:46px;height:auto;gap:1px}
+ .moonlit-editorial .moonlit-research-tabs button,.moonlit-editorial .timing-review-page .moonlit-research-tabs button{font-size:11px;min-height:46px;height:auto;gap:3px;padding:5px 1px;flex-direction:column}
+ .moonlit-editorial .moonlit-research-tabs button svg{width:15px;height:15px}
+ .moonlit-editorial .market-evidence,.moonlit-editorial .timing-review-page .market-evidence{padding:14px 12px;margin:0}
+ .moonlit-editorial .qb-overview .sg-header{margin-bottom:7px}
+ .moonlit-editorial .qb-overview .sg-header h2{font-size:13px}
+ .moonlit-editorial .qb-overview .sg-header .sg-pill{font-size:10px;line-height:1.3;max-width:130px}
+ .moonlit-editorial .qb-headline .rw-kicker{font-size:11px}
+ .moonlit-editorial .qb-headline h3{font-size:30px;margin:4px 0 6px}
+ .moonlit-editorial .qb-headline p{font-size:12px;line-height:1.35}
+ .moonlit-editorial .qb-statements{gap:7px}
+ .moonlit-editorial .qb-statements .rw-statement{padding:11px 9px 5px;border-radius:9px}
+ .moonlit-editorial .qb-label{display:block;min-height:29px}
+ .moonlit-editorial .qb-label>span:first-child{font-size:12px}
+ .moonlit-editorial .qb-label .qb-status{text-align:left;font-size:10px}
+ .moonlit-editorial .qb-statements .rw-statement>strong{font-size:29px;margin:4px 0 3px;overflow-wrap:anywhere}
+ .moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:28px}
+ .moonlit-editorial .qb-statements .rw-statement p,.moonlit-editorial .qb-stage{font-size:11px;margin:0 0 5px;line-height:1.28}
+ .moonlit-editorial .qb-statements .rw-statement small{font-size:10.5px;line-height:1.3}
+ .moonlit-editorial .qb-trend figcaption{font-size:10px}
+ .moonlit-editorial .qb-risk-chart{padding:8px 0 4px}
+ .moonlit-editorial .qb-key{font-size:10px;gap:3px 5px}
+ .moonlit-editorial .qb-statements .qb-chart-note{font-size:10px}
+ .moonlit-editorial .qb-link{font-size:11px;line-height:1.25;min-height:44px}
+ .moonlit-editorial .qb-compare>div{grid-template-columns:minmax(40px,1fr) minmax(12px,.55fr) auto;gap:3px}
+ .moonlit-editorial .qb-compare>div span,.moonlit-editorial .qb-compare>div strong{font-size:10px}
+ .moonlit-editorial .qb-review-context{padding:19px 0 0}
+ .moonlit-editorial .sg-review-nav button{min-height:44px;padding:7px 2px}
+ .moonlit-editorial .sg-review-nav button b{font-size:12px}
+ .moonlit-editorial .rw-section{padding:22px 0}
+ .moonlit-editorial .hp-definition{padding:12px}
+ .moonlit-editorial .hp-analysis{gap:15px}
+ .moonlit-editorial .sl-policy{padding:12px}
+ .moonlit-editorial .sl-chart{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.moonlit-editorial *, .moonlit-editorial *::before,.moonlit-editorial *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Refinement 2: four observations are visible before any detailed chart.
+   The visual layer below is deliberately weighted toward the price path. */
+.moonlit-editorial .qb-statements{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.moonlit-editorial .qb-statements .rw-statement{padding:14px 14px 13px;border-radius:10px}
+.moonlit-editorial .qb-label{min-height:25px}
+.moonlit-editorial .qb-statements .rw-statement>strong{font-size:clamp(28px,3.8vw,46px)}
+.moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:clamp(27px,3.2vw,38px)}
+.moonlit-editorial .qb-statements .rw-statement>small:last-child{margin-bottom:0}
+.moonlit-editorial .qb-health-track{margin:5px 0 5px}
+.moonlit-editorial .qb-visuals{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,.82fr);gap:22px;margin-top:24px;align-items:stretch}
+.moonlit-editorial .qb-visual{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.moonlit-editorial .qb-visual+.qb-visual{border-left:1px solid var(--qb-line);padding-left:20px}
+.moonlit-editorial .qb-visual-heading h4{font-size:15px;font-weight:720;color:var(--qb-ink);margin:0 0 4px;line-height:1.28}
+.moonlit-editorial .qb-visual-heading>span{display:block;color:var(--qb-muted);font-size:12px;line-height:1.35}
+.moonlit-editorial .qb-visuals .qb-trend{max-width:none;margin:0 0 3px}
+.moonlit-editorial .qb-visuals .qb-trend svg{max-height:138px}
+.moonlit-editorial .qb-visuals .qb-risk-chart{padding:17px 0 4px}
+.moonlit-editorial .qb-visuals .qb-chart-note{font-size:11.5px}
+.moonlit-editorial .qb-visuals .qb-key{font-size:12px}
+.moonlit-editorial .qb-visuals .qb-link{margin-top:auto}
+.moonlit-editorial .qb-visuals .qb-link+.qb-link{margin-top:0}
+.moonlit-editorial .qb-visuals .qb-visual-company .qb-link:first-of-type{margin-top:auto}
+@media(min-width:821px) and (max-width:1150px){
+ .moonlit-editorial .qb-statements .rw-statement{padding:12px 9px}
+ .moonlit-editorial .qb-label{display:block;min-height:39px}
+ .moonlit-editorial .qb-label .qb-status{text-align:left}
+ .moonlit-editorial .qb-statements .rw-statement>strong{font-size:32px}
+ .moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:30px}
+ .moonlit-editorial .qb-visuals{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+ .moonlit-editorial .qb-visual-company{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:1px solid var(--qb-line);padding-top:12px}
+}
+@media(min-width:481px) and (max-width:820px){
+ .moonlit-editorial .qb-statements .rw-statement{padding:12px 10px}
+ .moonlit-editorial .qb-label{display:block;min-height:35px}
+ .moonlit-editorial .qb-label .qb-status{text-align:left}
+ .moonlit-editorial .qb-statements .rw-statement>strong{font-size:32px}
+ .moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:29px}
+ .moonlit-editorial .qb-visuals{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+ .moonlit-editorial .qb-visual-company{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:1px solid var(--qb-line);padding-top:12px}
+}
+@media(max-width:480px){
+ .moonlit-editorial .qb-headline{margin-bottom:12px}
+ .moonlit-editorial .qb-headline h3{font-size:clamp(26px,7vw,30px);text-wrap:initial}
+ .moonlit-editorial .qb-statements{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .moonlit-editorial .qb-statements .rw-statement{padding:10px 9px;border-radius:8px}
+ .moonlit-editorial .qb-label{min-height:25px;display:flex;align-items:flex-start;gap:3px}
+ .moonlit-editorial .qb-label .qb-status{text-align:right;font-size:9.5px}
+ .moonlit-editorial .qb-label>span:first-child{font-size:11.5px}
+ .moonlit-editorial .qb-statements .rw-statement>strong,.moonlit-editorial .qb-statements .qb-health>strong,.moonlit-editorial .qb-statements .qb-value>strong{font-size:28px;line-height:1.1;margin:2px 0 4px}
+ .moonlit-editorial .qb-stage{margin-bottom:0}
+ .moonlit-editorial .qb-visuals{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+ .moonlit-editorial .qb-visual+.qb-visual{border-left:0;border-top:1px solid var(--qb-line);padding:13px 0 0}
+ .moonlit-editorial .qb-visual-heading h4{font-size:16px}
+ .moonlit-editorial .qb-visuals .qb-link{font-size:13px}
+ .moonlit-editorial .qb-visuals .qb-trend svg{max-height:115px}
+ .moonlit-editorial .qb-visuals .qb-risk-chart{padding-top:8px}
+ .moonlit-editorial .qb-visuals .qb-chart-note{font-size:12px}
+}
+/* Research results before elaborate controls; applied filter summary remains
+   visible, advanced configuration is discoverable and keyboard accessible. */
+.moonlit-editorial .hp-definition{margin:8px 0 15px;padding:14px 18px}
+.moonlit-editorial .hp-definition-head{margin:0 0 8px;align-items:center}
+.moonlit-editorial .hp-definition-head h3{font-size:20px;margin:2px 0 0}
+.moonlit-editorial .hp-definition-head .hp-note{font-size:11px}
+.moonlit-editorial .hp-groups{margin:7px 0 0}
+.moonlit-editorial .qb-event-filters{margin-top:9px}
+.moonlit-editorial .qb-event-filters summary{min-height:44px;display:list-item;padding:8px 0;font-weight:700;cursor:pointer;font-size:13px;color:var(--qb-ink)}
+.moonlit-editorial .qb-event-filters summary span{font-weight:500;display:inline;margin-left:5px;font-size:12px;color:var(--qb-muted);line-height:1.45}
+.moonlit-editorial .hp-run{margin-top:0;padding-top:0}
+.moonlit-editorial .qb-frequency{height:7px;border-radius:4px;background:#dce7ef;margin:9px 0 3px}
+.moonlit-editorial .qb-frequency>i{display:block;height:100%;border-radius:4px;background:#527ba0}
+.moonlit-editorial .hp-stat:last-child .qb-frequency>i{background:#a57548}
+.moonlit-editorial .sl-intro h3{font-size:24px;margin:4px 0}
+.moonlit-editorial .sl-intro{padding:10px 0 12px}
+.moonlit-editorial .sl-intro>p{font-size:13px;line-height:1.4;margin:4px 0 10px}
+.moonlit-editorial .qb-policy-risk{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 7px}
+.moonlit-editorial .qb-policy-risk>span{display:block;font-size:11px;line-height:1.3;color:var(--qb-muted)}
+.moonlit-editorial .qb-policy-risk strong{display:block;font-size:17px;margin-top:3px;color:var(--qb-ink);font-weight:700}
+.moonlit-editorial .qb-policy-detail summary{font-size:12px;font-weight:700;min-height:44px;align-content:center;cursor:pointer;border-top:1px solid var(--qb-line);margin-top:6px;color:#24527d}
+.moonlit-editorial .qb-policy-detail[open]{margin-bottom:8px}
+@media(max-width:480px){
+ .moonlit-editorial .sg-header:not(.qb-overview .sg-header){display:flex;flex-direction:column;align-items:stretch;gap:2px}
+ .moonlit-editorial .sg-header:not(.qb-overview .sg-header) .sg-pill{text-align:left;max-width:none;font-size:11px}
+ .moonlit-editorial .sg-header:not(.qb-overview .sg-header) p{font-size:13px;line-height:1.4}
+ .moonlit-editorial .hp-definition{padding:10px 12px}
+ .moonlit-editorial .hp-definition-head{margin:0}
+ .moonlit-editorial .hp-definition-head h3{font-size:18px}
+ .moonlit-editorial .hp-definition-head .hp-note{font-size:11px;margin:3px 0 5px}
+ .moonlit-editorial .qb-event-filters summary span{display:block;font-size:11.5px;margin:2px 0 0}
+}
+.moonlit-editorial .qb-valuation-figure{margin:4px 0 0}
+.moonlit-editorial .qb-valuation-figure figcaption{font-size:12px;color:var(--qb-muted);line-height:1.35}
+.moonlit-editorial .qb-valuation-figure .qb-chart-note{font-size:11.5px;color:var(--qb-muted);line-height:1.4;margin:0}
+@media(min-width:1440px){.moonlit-editorial .qb-visuals .qb-trend svg{max-height:180px}}

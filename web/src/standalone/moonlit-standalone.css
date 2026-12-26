@@ -536,3 +536,4 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .moonlit-search-source .moonlit-source-access,.moonlit-search-source .moonlit-offline-note{margin:0 auto}
 .moonlit-search-source .moonlit-offline-note{max-width:760px}
 .moonlit-landing-search>button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){.moonlit-research-tabs button,.timing-review-page .moonlit-research-tabs button{font-size:10px;min-height:54px;line-height:1.15;padding:6px 2px;flex-direction:column;gap:3px;word-break:normal;overflow-wrap:anywhere}}

@@ -1,0 +1,239 @@
+/* D — approved instrument-led presentation. Data and calculation contracts
+   remain owned by the research engine; SVG geometry encodes existing values. */
+.moonlit-instruments{
+ --di-ink:#17232e;--di-muted:#647583;--di-blue:#1268a8;--di-stress:#b54f38;--di-model:#5848ba;--di-company:#087e6b;
+ --ch-ink:var(--di-ink);--ch-muted:var(--di-muted);--ch-canvas:#fff;--ch-paper:#fff;--ch-border:#e6edf2;
+ --ch-blue-mark:#278fea;--ch-indigo-mark:#8372e7;--ch-indigo:#5848ba;--ch-amber-mark:#ef9238;--ch-teal:#087e6b;
+ --moonlit-sidebar:218px;background:#fff;color:var(--di-ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+.moonlit-instruments .moonlit-main,.moonlit-instruments .moonlit-research-page{background:#fff}
+.moonlit-instruments .moonlit-sidebar{background:#f3f8fc;border-color:#e6edf2;box-shadow:none;padding:26px 16px}
+.moonlit-instruments .moonlit-wordmark{height:65px;margin-bottom:23px}
+.moonlit-instruments .moonlit-type-mark>span{color:#17232e;font-weight:720}
+.moonlit-instruments .moonlit-mark-dot{color:#89c7fc}
+.moonlit-instruments .moonlit-nav-item{font-size:14px;min-height:44px}
+.moonlit-instruments .moonlit-nav-item.active{box-shadow:none}
+.moonlit-instruments .di-nav-slot:empty{display:none}
+.moonlit-instruments .di-nav-slot{margin-top:24px;min-height:0;overflow:auto}
+.moonlit-instruments .di-nav-slot::before{content:"Research sections";display:block;color:#647583;font-size:11px;padding:0 12px 9px}
+.moonlit-instruments .di-nav-slot .moonlit-research-tabs,.moonlit-instruments .di-nav-slot .moonlit-research-tabs button{border:0;box-shadow:none;height:auto}
+.moonlit-instruments .di-nav-slot .moonlit-research-tabs{display:grid;grid-template-columns:1fr;background:transparent;padding:0;gap:3px}
+.moonlit-instruments .di-nav-slot .moonlit-research-tabs button{justify-content:flex-start;align-items:center;text-align:left;padding:10px 12px;min-height:44px;line-height:1.26;font-weight:500;gap:10px;font-size:13px;border-radius:10px}
+.moonlit-instruments .di-nav-slot .moonlit-research-tabs button.active{background:#dceeff;color:#1668ae;font-weight:650}
+.moonlit-instruments .di-nav-slot .moonlit-research-tabs button svg{flex:none}
+.moonlit-instruments .moonlit-research-header,.moonlit-instruments .demo-workbench-header{background:#fff;border-bottom:0}
+.moonlit-instruments .moonlit-security h1,.moonlit-instruments .demo-workbench-header h1{color:#17232e;font-weight:650;letter-spacing:-.05em}
+.moonlit-instruments .moonlit-quote strong,.moonlit-instruments .demo-workbench-quote strong{color:#17232e;font-weight:600;letter-spacing:-.045em}
+.moonlit-instruments .moonlit-research-tabs{background:white}
+.moonlit-instruments .moonlit-local-status{border-top:0}
+.moonlit-instruments .qb-overview>.sg-header{margin-bottom:13px}
+.moonlit-instruments .qb-overview>.sg-header h2{color:#647583;font-size:15px;letter-spacing:0;font-weight:620}
+.moonlit-instruments .qb-overview>.sg-header .wb-index,.moonlit-instruments .qb-overview>.sg-header p{display:none}
+.moonlit-instruments .di-picture{background:#fff;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 24px}
+.moonlit-instruments .di-heading{display:flex;align-items:baseline;gap:14px;margin:12px 0 15px}
+.moonlit-instruments .di-heading h3{margin:0;color:var(--di-ink);font-weight:620;font-size:clamp(23px,2.1vw,30px);letter-spacing:-.045em}
+.moonlit-instruments .di-heading span{font-size:13px;color:var(--di-muted)}
+.moonlit-instruments .di-instruments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.moonlit-instruments .di-instrument{font:inherit;min-width:0;width:100%;border:0;background:transparent;border-radius:22px;padding:10px 4px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;color:var(--di-ink);transition:background .15s,transform .15s}
+.moonlit-instruments button.di-instrument:hover{background:#f3f8fc;transform:translateY(-2px)}
+.moonlit-instruments button.di-instrument:focus-visible{outline:3px solid #347fc9;outline-offset:3px}
+.moonlit-instruments .di-title{font-size:15px;font-weight:630;line-height:1.3}
+.moonlit-instruments .di-sub{font-size:12px;line-height:1.42;color:var(--di-muted);min-height:32px;max-width:95%;display:flex;align-items:center;justify-content:center}
+.moonlit-instruments .di-detail{font-size:12px;line-height:1.35;color:var(--di-blue);font-weight:530;min-height:18px}
+.moonlit-instruments .di-tone-stress .di-detail{color:var(--di-stress)}
+.moonlit-instruments .di-tone-model .di-detail{color:var(--di-model)}
+.moonlit-instruments .di-tone-company .di-detail{color:var(--di-company)}
+.moonlit-instruments .di-gauge{display:block;width:min(100%,240px);height:auto;overflow:visible;margin:0 auto}
+.moonlit-instruments .di-gauge text,.moonlit-instruments .di-mini-svg text{fill:var(--di-ink);font-variant-numeric:tabular-nums;font-family:Manrope,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.moonlit-instruments .di-gauge .di-measure{font-size:46px;font-weight:520;letter-spacing:-2.7px}
+.moonlit-instruments .di-gauge .di-measure-small{font-size:34px}
+.moonlit-instruments .di-gauge .di-unit{font-size:12px;font-weight:500;fill:var(--di-muted);letter-spacing:0}
+.moonlit-instruments .di-gauge .di-tick-label{font-size:10px;fill:var(--di-muted)}
+.moonlit-instruments .di-tension{display:flex;align-items:center;gap:12px;background:#f1f8fe;border-radius:15px;padding:15px 20px;margin:13px 0 27px;color:#224e72;font-size:15px}
+.moonlit-instruments .di-tension p{margin:0;font-size:14px;line-height:1.45}
+.moonlit-instruments .di-tension i{height:9px;width:9px;border-radius:50%;background:#278fea;flex:none}
+.moonlit-instruments .di-tension i.stress{background:#ef9238}
+.moonlit-instruments .di-closer{justify-content:space-between;margin-top:8px}
+.moonlit-instruments .di-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;align-items:start}
+.moonlit-instruments .di-mini-grid .di-instrument{align-items:flex-start;text-align:left;border-radius:18px;padding:11px 9px;min-height:200px}
+.moonlit-instruments .di-mini-grid .di-sub{min-height:20px;justify-content:flex-start}
+.moonlit-instruments .di-mini-grid .di-sub,.moonlit-instruments .di-mini-grid .di-detail{max-width:100%;text-align:left}
+.moonlit-instruments .di-mini-svg{display:block;width:100%;height:auto;max-height:153px}
+.moonlit-instruments .di-mini-svg .di-mini-number{font-size:31px;letter-spacing:-1px;font-weight:550}
+.moonlit-instruments .di-mini-svg .di-reference-number{font-size:22px;fill:var(--di-muted)}
+.moonlit-instruments .di-mini-svg .di-mini-label{font-size:10px;fill:var(--di-muted);letter-spacing:0}
+.moonlit-instruments .di-mini-with-action{min-width:0}
+.moonlit-instruments .di-mini-with-action .qb-link{margin:0 9px 10px}
+.moonlit-instruments .di-history-preview{width:100%;min-height:100px;padding:4px 0;display:grid;align-content:center;gap:5px}
+.moonlit-instruments .di-history-preview>strong{font-family:Manrope,sans-serif;font-size:30px;font-weight:550;color:var(--di-ink);letter-spacing:-1px}
+.moonlit-instruments .di-history-preview>strong small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--di-muted)}
+.moonlit-instruments .di-dot-grid{width:100%;height:auto;max-height:105px;display:block;margin:6px 0}
+.moonlit-instruments .di-history-empty{padding:0}
+.moonlit-instruments .di-picture>.rw-note{margin-top:14px}
+.moonlit-instruments .ch-grade .di-gauge{max-width:145px;margin:0 auto}
+.moonlit-instruments .ch-grade>strong{font-size:18px}
+.moonlit-instruments .di-model-dial{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.moonlit-instruments .di-model-dial .di-gauge{max-width:220px;margin:0}
+.moonlit-instruments .di-model-dial>p{font-size:14px;max-width:140px}
+.moonlit-instruments .health-total .di-gauge{max-width:220px;margin:0 auto}
+.moonlit-instruments .health-total{background:white}
+.moonlit-instruments .health-overview{background:white}
+.moonlit-instruments .wb-panel,.moonlit-instruments .rw-section,.moonlit-instruments .hp-section,.moonlit-instruments .hp-definition{box-shadow:none}
+.moonlit-instruments .hp-stat .di-dot-grid{max-height:62px}
+@media(min-width:1500px){.moonlit-instruments .di-instruments{gap:26px}.moonlit-instruments .di-gauge{width:min(100%,252px)}}
+@media (min-width:821px) and (max-width:1179px){.moonlit-instruments{--moonlit-sidebar:174px}.moonlit-instruments .moonlit-sidebar{padding:20px 10px}.moonlit-instruments .di-instruments{gap:4px}.moonlit-instruments .di-title{font-size:14px}.moonlit-instruments .di-mini-grid{gap:10px}}
+@media(max-width:820px){.moonlit-instruments .moonlit-sidebar{padding:2px 8px 0}.moonlit-instruments .di-instruments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.moonlit-instruments .di-gauge{max-width:190px}.moonlit-instruments .di-heading{align-items:flex-start;gap:4px;flex-direction:column;margin:8px 0 15px}.moonlit-instruments .di-closer span{font-size:12px}.moonlit-instruments .di-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moonlit-instruments .di-mini-grid>.di-instrument:last-child{grid-column:1/-1}.moonlit-instruments .di-mini-grid .di-instrument{min-height:0;padding:9px 3px}.moonlit-instruments .di-title{font-size:13px}.moonlit-instruments .di-sub,.moonlit-instruments .di-detail{font-size:11px}.moonlit-instruments .di-tension{padding:12px 14px;margin:8px 0 20px}.moonlit-instruments .di-tension p{font-size:13px}.moonlit-instruments .di-mini-svg{max-height:125px}}
+@media(prefers-reduced-motion:reduce){.moonlit-instruments .di-instrument{transition:none!important}}
+/* Avoid duplicated large neutral boxes. The risk-detail row uses the same
+   measured geometry as overview; its loss/RMS dials have distinct definitions. */
+.moonlit-instruments .di-risk-observed{margin:8px 0 24px}
+.moonlit-instruments .di-risk-observed .di-gauge{max-width:183px}
+.moonlit-instruments .di-risk-observed .di-instrument{padding:10px 4px 12px}
+.moonlit-instruments .di-risk-observed .di-sub{min-height:22px}
+@media(min-width:1180px){
+ .moonlit-instruments .demo-workbench-header{padding:20px var(--ch-space) 14px;min-height:94px}
+ .moonlit-instruments .demo-workbench-header h1{font-size:clamp(30px,2.7vw,44px)}
+ .moonlit-instruments .demo-workbench-quote strong{font-size:clamp(26px,2.4vw,36px)}
+ .moonlit-instruments .demo-workbench-note{padding:7px var(--ch-space)}
+ .moonlit-instruments .qb-overview{padding-top:22px}
+ .moonlit-instruments .qb-overview>.sg-header{margin-bottom:6px}
+ .moonlit-instruments .qb-overview>.sg-warning{margin:6px 0 8px;padding:5px 9px}
+ .moonlit-instruments .di-heading{margin-top:8px;margin-bottom:8px}
+ .moonlit-instruments .di-instruments .di-instrument{padding-top:5px;padding-bottom:8px}
+ .moonlit-instruments .di-tension{margin:8px 0 22px}
+}
+.moonlit-instruments .di-waterfall{width:100%;height:auto;max-height:300px;display:block;margin:10px 0}
+.moonlit-instruments .di-waterfall text{font-family:Manrope,-apple-system,Arial,sans-serif;fill:var(--di-ink);font-variant-numeric:tabular-nums}
+.moonlit-instruments .di-waterfall .di-water-value{font-size:12px;font-weight:650}
+.moonlit-instruments .di-waterfall .di-water-label{font-size:11px;fill:var(--di-muted)}
+.moonlit-instruments .di-check-dots{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}
+.moonlit-instruments .di-check-dots i{width:12px;height:12px;border-radius:50%;background:#e2e8eb}
+.moonlit-instruments .di-check-dots i.available{background:#24b99c}
+.moonlit-instruments .di-dot-figure{margin:0;width:100%}
+.moonlit-instruments .di-dot-figure figcaption{font-size:10px;color:var(--di-muted);margin:0 0 3px}
+
+/* Quiet surfaces — color belongs to the evidence, not its container.
+   Neutral canvas, white reading surfaces, shallow neutral separators.
+   Selected controls, warning rules, data marks and comparison cells keep
+   their existing semantic hue. Do not blanket-recolor SVG or data tracks. */
+.moonlit-instruments{
+ --di-surface:#f5f5f7;
+ --di-surface-subtle:#f8f8f9;
+ --di-surface-edge:#e5e5e8;
+ --ch-border:var(--di-surface-edge);
+ --moonlit-rule:var(--di-surface-edge);
+}
+.moonlit-instruments .moonlit-sidebar,
+.moonlit-instruments .moonlit-mobile-header,
+.moonlit-instruments .moonlit-research-landing,
+.moonlit-instruments .moonlit-demo,
+.moonlit-instruments .demo-workbench-note,
+.moonlit-instruments .di-tension,
+.moonlit-instruments button.di-instrument:hover,
+.moonlit-instruments .sg-review-nav,
+.moonlit-instruments .sg-value,
+.moonlit-instruments .sg-community-block,
+.moonlit-instruments .ch-fictional-mode,
+.moonlit-instruments .ch-market-overview>div,
+.moonlit-instruments .ch-market-overview .ch-market-stage.stress,
+.moonlit-instruments .ch-market-overview .ch-market-stage.repair,
+.moonlit-instruments .ch-market-views>div,
+.moonlit-instruments .rw-model,
+.moonlit-instruments .hp-stat,
+.moonlit-instruments .hp-stats:not(.hp-stats-3)>.hp-stat:last-child,
+.moonlit-instruments .hp-analysis>div,
+.moonlit-instruments .hp-analysis .hp-tail,
+.moonlit-instruments .hp-event-path,
+.moonlit-instruments .hp-event-list button,
+.moonlit-instruments .sl-intro,
+.moonlit-instruments .ch-experiment .sl-chart,
+.moonlit-instruments .ch-experiment-canvas .sl-paired,
+.moonlit-instruments .sl-policy,
+.moonlit-instruments .sl-policy:nth-child(2),
+.moonlit-instruments .sl-policy:nth-child(3),
+.moonlit-instruments .ch-company-glance>article,
+.moonlit-instruments .ch-company-glance>article.ch-company-health,
+.moonlit-instruments .health-check-groups section,
+.moonlit-instruments .health-anchors>div,
+.moonlit-instruments .valuation-panel-intro,
+.moonlit-instruments .value-comparison,
+.moonlit-instruments .value-assumption,
+.moonlit-instruments .value-assumption.attention,
+.moonlit-instruments .self-valuation-block,
+.moonlit-instruments .vs-selected,
+.moonlit-instruments .ch-company-reading .sg-analysts,
+.moonlit-instruments .mv-facts div,
+.moonlit-instruments .mv-facts div:nth-child(n+3),
+.moonlit-instruments .mv-chart,
+.moonlit-instruments .mv-detail,
+.moonlit-instruments .mv-empty,
+.moonlit-instruments .spine-receipt-grid article,
+.moonlit-instruments .wb-watchlist .wb-metric:nth-child(2),
+.moonlit-instruments .wb-watchlist .wb-metric:nth-child(3),
+.moonlit-instruments .wb-watch-table tbody tr,
+.moonlit-instruments .wb-watch-table tbody tr:hover,
+.moonlit-instruments .wb-method #quickstart,
+.moonlit-instruments .community-method-grid>div,
+.moonlit-instruments .wb-method-quads>div,
+.moonlit-instruments .wb-flow .wb-panel,
+.moonlit-instruments .wb-empty,
+.moonlit-instruments .wb-table th,
+.moonlit-instruments .moonlit-source-access.source-active{
+ background:var(--di-surface);
+ border-color:var(--di-surface-edge);
+}
+.moonlit-instruments .ch-market-views>div+div,
+.moonlit-instruments .health-overview,
+.moonlit-instruments .health-total{
+ background:white;
+ border-color:var(--di-surface-edge);
+}
+.moonlit-instruments .hp-tail .hp-stat,
+.moonlit-instruments .hp-tail .hp-stat+.hp-stat{background:transparent;border-color:var(--di-surface-edge)}
+.moonlit-instruments .hp-event-list button[aria-pressed=true]{background:white;outline:2px solid #78b8e9}
+.moonlit-instruments .di-tension{color:var(--di-ink)}
+.moonlit-instruments .sg-warning,
+.moonlit-instruments .sl-warning,
+.moonlit-instruments .health-flags,
+.moonlit-instruments .sg-observation.sg-caution,
+.moonlit-instruments .sg-observation.sg-conflict,
+.moonlit-instruments .sg-observation.sg-supporting_observation,
+.moonlit-instruments .vs-invalid,
+.moonlit-instruments .rw-band>div:first-child{background:var(--di-surface-subtle)}
+.moonlit-instruments .sl-mode,
+.moonlit-instruments .hp-segments,
+.moonlit-instruments .mv-cohort-controls{background:#eeeef0}
+.moonlit-instruments .rw-waterfall-track,
+.moonlit-instruments .ch-histogram .hp-track,
+.moonlit-instruments .value-bars>div>div,
+.moonlit-instruments .health-track,
+.moonlit-instruments .mv-track,
+.moonlit-instruments .qb-frequency{background:#e5e5e8}
+.moonlit-instruments .qb-frequency.ch-stress-frequency{background:#e5e5e8}
+
+/* Quiet copy hierarchy. The footer is for general use/rights notices.
+   Time, units, missing evidence, actual risk, model status and chart
+   interpretation remain in normal-size visible labels; never hide alerts. */
+.moonlit-instruments .di-legal-footer{
+ display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;
+ padding:17px var(--ch-space) 24px;margin-top:8px;border-top:1px solid var(--di-surface-edge);
+ color:#686d75;background:#fff;font-size:11px;line-height:1.55;
+}
+.moonlit-instruments .di-legal-footer>a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.moonlit-instruments .di-legal-footer>a:hover{color:var(--di-blue)}
+.moonlit-instruments .di-evidence-note,
+.moonlit-instruments .rw-note,
+.moonlit-instruments .hp-note,
+.moonlit-instruments .mv-note,
+.moonlit-instruments .wb-note,
+.moonlit-instruments .sg-small{
+ color:#646d77;font-size:12px;line-height:1.5;
+}
+.moonlit-instruments .sg-export>span{font-size:12px;color:#646d77}
+.moonlit-instruments .demo-workbench-note{font-size:12px;line-height:1.4}
+.moonlit-instruments #research-rights{scroll-margin-top:16px}
+@media(max-width:820px){.moonlit-instruments .di-legal-footer{padding:14px 14px 28px;gap:6px 12px}}
+.moonlit-instruments .di-demo-label{display:inline-block;background:var(--di-surface);border:1px solid var(--di-surface-edge);border-radius:8px;padding:4px 8px;font-size:11px;color:#646d77;font-weight:600;line-height:1.3}
+.moonlit-instruments .di-analyst-history{min-width:0;align-self:stretch}
+.moonlit-instruments .di-analyst-history>small{display:block;color:#646d77;font-size:11px;text-align:right;margin-top:3px}

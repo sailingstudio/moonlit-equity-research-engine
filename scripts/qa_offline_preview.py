@@ -63,14 +63,16 @@ with tempfile.TemporaryDirectory() as home:
      p.get_by_role('link',name='Open setup and verification instructions.').click()
      p.get_by_role('heading',name='Try the fictional examples first.').wait_for()
      p.get_by_role('link',name='Open the complete fictional workbench').click()
-     p.get_by_role('heading',name='Market evidence').wait_for(timeout=15000)
+     p.get_by_role('heading',name='Research overview').wait_for(timeout=15000)
+     assert p.get_by_text('Fictional demo · generated data',exact=True).is_visible()
+     assert p.locator('.demo-workbench-note').count()==0
      assert p.get_by_text('R2',exact=False).count()>0
      assert p.get_by_text('Additional data loaded',exact=True).is_visible()
      assert '106.15' in p.locator('.sg-synthesis').inner_text()
      assert p.get_by_text('Frozen example session matched',exact=True).is_visible()
      assert p.get_by_text('Fictional market reference',exact=False).count()>0
      assert p.get_by_text('fictional estimated forward P/E',exact=False).count()>0
-     assert p.get_by_text('not total investment risk',exact=False).count()>0
+     assert p.get_by_text('no verified model estimate',exact=False).count()>0
      assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
      # Verify all tabs fit rather than only allowing horizontal hidden-overflow.
      assert p.locator('.moonlit-research-tabs').evaluate('(n)=>n.scrollWidth<=n.clientWidth+1')
@@ -93,14 +95,31 @@ with tempfile.TemporaryDirectory() as home:
      p.get_by_role('button',name='Downside review',exact=False).click()
      with p.expect_download() as downloaded:p.get_by_role('button',name='Download Evidence Passport JSON').click()
      chosen=json.loads(Path(downloaded.value.path()).read_text());assert verify_bundle(chosen)['evidence_id']==load_demo('showcase')['evidence']['evidence_id'] and chosen['brief']['context']=='downside'
-     p.get_by_role('button',name='Price & volume').click();p.get_by_role('heading',name='Price & volume').wait_for()
+     p.get_by_role('button',name='Market & risk').click();p.get_by_role('heading',name='Price & volume').wait_for()
+     slider=p.get_by_role('slider',name='Inspect lifecycle date');slider.wait_for();assert slider.get_attribute('max')=='251';slider.fill('220');assert p.locator('.rw-slider strong').inner_text()!='2026-12-24';slider.fill('251');assert p.locator('.rw-slider strong').inner_text()=='2026-12-24';assert p.get_by_role('heading',name='Model not configured').is_visible()
+     p.get_by_role('button',name='Evidence & validation').click();p.get_by_role('heading',name='Evidence & validation').wait_for();assert p.get_by_role('button',name='Download Evidence Passport JSON').is_visible();p.get_by_role('button',name='Market & risk').click()
      p.evaluate('window.scrollTo(0,0)');p.wait_for_timeout(120);p.screenshot(path=str(audit/f'showcase-price-{width}.png'),full_page=False)
+     p.get_by_role('button',name='Historical patterns').click();p.get_by_role('heading',name='When history rhymes.').wait_for()
+     p.locator('.hp-stat').filter(has_text='Historical events').get_by_text('35',exact=True).wait_for(timeout=20000)
+     p.evaluate('window.scrollTo(0,0)');p.wait_for_timeout(120);p.screenshot(path=str(audit/f'showcase-patterns-{width}.png'),full_page=False);p.locator('.hp-section').first.screenshot(path=str(audit/f'showcase-patterns-distribution-{width}.png'))
+     assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+     p.get_by_role('button',name='Same industry').click();p.get_by_role('button',name='Run event study').click();p.locator('.hp-stat').filter(has_text='Historical events').get_by_text('20',exact=True).wait_for(timeout=10000)
+     with p.expect_download() as downloaded:p.get_by_role('button',name='Export study JSON').click()
+     study=json.loads(Path(downloaded.value.path()).read_text());assert study['dataset']['mode']=='synthetic_demo' and study['summary']['n']==20 and all(x['ticker']!='DEMO-E' for x in study['events'])
+     p.get_by_role('button',name='Entry timing lab').click();p.get_by_role('heading',name='20 matched events').wait_for(timeout=20000)
+     p.locator('.sl-policies').screenshot(path=str(audit/f'showcase-lab-policies-{width}.png'));p.locator('.sl-chart').screenshot(path=str(audit/f'showcase-lab-path-{width}.png'))
+     assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), p.evaluate('Array.from(document.querySelectorAll("body *")).filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=="none").slice(0,12).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])')
+     p.get_by_label('Transaction cost per side').select_option('50');p.get_by_role('heading',name='20 matched events').wait_for(timeout=10000)
+     with p.expect_download() as downloaded:p.get_by_role('button',name='Export experiment JSON').click()
+     experiment=json.loads(Path(downloaded.value.path()).read_text());assert experiment['dataset']['mode']=='synthetic_demo' and experiment['summary']['n']==20 and experiment['parameters']['cost_bps']==50
+     assert experiment['summary']['policies']['immediate']['benchmark_excess']['market']['n']==20
+     p.get_by_role('button',name='Historical events',exact=True).click()
      p.get_by_role('button',name='Company & valuation').click();p.get_by_role('heading',name='Company & valuation').wait_for()
      assert p.get_by_text('Financial health',exact=False).count()>0
      p.evaluate('window.scrollTo(0,0)');p.wait_for_timeout(120);p.screenshot(path=str(audit/f'showcase-company-{width}.png'),full_page=False)
      assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
-     p.get_by_text('Review firm weights and sensitivity',exact=True).click()
-     panel=p.locator('.market-evidence').filter(has=p.locator('.sg-analysts')).first
+     p.locator('.market-evidence:visible').get_by_text('Review firm weights and sensitivity',exact=True).click()
+     panel=p.locator('.market-evidence:visible').filter(has=p.locator('.sg-analysts')).first
      assert '106.15' in panel.inner_text() and panel.locator('tbody tr').count()==4
      assert panel.locator('.sg-monthly > div').count()==6
      assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')

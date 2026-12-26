@@ -112,6 +112,7 @@ def test_pre_rename_receipt_integrity_and_exact_claim(version,sha):
 
 def test_route_method_and_tools_wire_contract():
     expected_app={
+        ("/api/historical-patterns","GET"),("/api/model-validation","GET"),("/api/strategy-lab","GET"),
         ("/api/preview/config","GET"),("/api/preview/provider-authorization","POST"),("/api/demo/{case}","GET"),("/api/demo-workbench/showcase","GET"),("/api/health","GET"),
         ("/api/moonlit/search","GET"),("/api/research/{ticker}/progress","GET"),("/api/research/{ticker}","GET"),
         ("/api/research/{ticker}/timing","GET"),("/api/research/{ticker}/valuation","GET"),

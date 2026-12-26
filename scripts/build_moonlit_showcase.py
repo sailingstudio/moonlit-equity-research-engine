@@ -195,7 +195,8 @@ def showcase_inputs():
            ("Fictional valuation references","Generated same-date per-share inputs",DATE,len(PEERS)+1),
            ("Fictional reported earnings events","Generated quarterly earnings observations","2026-11-15",len(dates)),
            ("Fictional filing-format facts","Generated prior-filed period inputs","2026-09-30",3)]]}
-    core=compute_market(a,{"SPY":market},spine,instrument_scope="full_equity",currency="USD")
+    timeline={}
+    core=compute_market(a,{"SPY":market},spine,instrument_scope="full_equity",currency="USD",presentation=timeline)
     old=compute_entry_context(a,spine,ticker=SYMBOL,instrument_scope="full_equity",currency="USD")
     ratings=risk_grade_reconciliation(spine,old)
     assert ratings["risk"]["grade"] is not None
@@ -204,6 +205,7 @@ def showcase_inputs():
         "fetched_at":GENERATED,"expires_at":GENERATED,"as_of":DATE,"price":price,"change":price/last-1,
         "data_mode":"synthetic_demo","data_spine":spine,"financial_health":health,
         "valuation_target":target,"second_gate_market":core,"risk_reconciliation":ratings,
+        "market_presentation":{"version":"workbench-presentation-v1","ticker":SYMBOL,"research_generation":GENERATED,"as_of":DATE,"timeline":timeline,"risk_explanation":None},
         "price_history":[{"date":str(d.date()),"close":float(row["Close"]),"adjusted_close":float(row["Adj Close"]),
           "volume":int(row["Volume"]),"completed":True} for d,row in a.iterrows()]}
     relative={"ticker":SYMBOL,"date":DATE,"status":"observed","benchmark":"DEMO-IND",

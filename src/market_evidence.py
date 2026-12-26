@@ -252,7 +252,7 @@ def unavailable_market(spine:dict|None, *, reason:str)->dict:
     return {"version":VERSION,"status":"unavailable","as_of":s.get("completed_market_date"),"expected_session":s.get("expected_completed_date"),
         "reason":reason,"basis":BASIS,"risk_version":LIVE_RISK_VERSION,"historical_risk_version":RISK_VERSION,"current":None,"prior":{}}
 
-def compute_market(prices:pd.DataFrame, benchmarks:dict, spine:dict, *, instrument_scope:str,currency:str|None)->dict:
+def compute_market(prices:pd.DataFrame, benchmarks:dict, spine:dict, *, instrument_scope:str,currency:str|None,presentation:dict|None=None)->dict:
     base=unavailable_market(spine,reason="Current verified adjusted stock history required.")
     if instrument_scope!="full_equity" or currency!="USD" or spine.get("calendar")!="XNYS":
         return {**base,"reason":"Price recovery analysis is currently scoped to USD-listed individual equities on the verified US calendar."}
@@ -269,6 +269,23 @@ def compute_market(prices:pd.DataFrame, benchmarks:dict, spine:dict, *, instrume
     path=replay_lifecycle(c,f)
     c0=_context(c,spy,path.iloc[-1])
     if c0 is None:return base
+    if presentation is not None:
+        # A bounded, display-only replay from the same chronological calculation.
+        # This is deliberately separate from the existing portable evidence schema.
+        rows=[]
+        stock_count=c.rolling(20,min_periods=20).count()
+        market_count=spy.rolling(20,min_periods=20).count()
+        for dt in c.index[-252:]:
+            state=_state(path.loc[dt]); row=f.loc[dt]
+            absolute=finite(row["r20"]); excess=finite(row["ex20"])
+            if stock_count.loc[dt]!=20:absolute=excess=None
+            elif market_count.loc[dt]!=20:excess=None
+            quadrant=None if absolute is None or excess is None else ("A" if absolute>0 and excess>0 else "B" if absolute>0 else "C" if excess>0 else "D")
+            rows.append({"date":str(dt.date()),"adjusted_close":finite(c.loc[dt]),
+                "depth126":finite(row["depth126"]),"return20":absolute,"spy_excess20":excess,
+                "quadrant":quadrant,"lifecycle":state})
+        presentation.update(version="market-timeline-v1",as_of=day,lifecycle_version=LIFECYCLE_VERSION,
+            rows=rows,note="Chronological replay from the retrieved completed history; earlier vendor vintages are not reproduced.")
     prior={}
     for nlag in (1,5):
         if len(c)>nlag:
