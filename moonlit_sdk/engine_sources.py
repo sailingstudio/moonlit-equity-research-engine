@@ -1,5 +1,5 @@
 """Selected reviewed source identities. Historical path sets are immutable allowlists."""
-ENGINE_FILES = ('src/path_statistics.py','src/research_evidence.py','src/market_evidence.py','src/evidence_registry.py',
+ENGINE_FILES = ('src/range_risk.py','src/analyst_targets.py','src/path_statistics.py','src/research_evidence.py','src/market_evidence.py','src/evidence_registry.py',
     'src/historical_risk_reference.json','src/entry_context.py','src/risk_reconciliation.py',
     'src/financial_health.py','src/filed_quarterly.py','src/relative_evidence.py','src/valuation_history.py',
     'src/valuation_reference.py','src/market_hours.py','src/business_model.py','src/gfs_interim.py','src/issuer_release.py',

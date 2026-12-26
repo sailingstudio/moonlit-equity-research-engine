@@ -20,7 +20,7 @@ FULL_ONLY_BY_EVIDENCE = {
     'second-gate-evidence-v4': {'filed_context','business_model'},
 }
 SELECTED_ONLY = {'core_evidence_id','observations','detail_requested'}
-VALUATION_DETAIL_KEYS={'detail_status','detail_reason','group','reference_version','group_caveat','peer_receipts','historical_reference_status','historical_reference_reason','peer_comparison_method','history_comparison_method'}
+VALUATION_DETAIL_KEYS={'analyst_targets','balance','detail_status','detail_reason','group','reference_version','group_caveat','peer_receipts','historical_reference_status','historical_reference_reason','peer_comparison_method','history_comparison_method'}
 
 class VerificationError(ValueError):
     """Evidence is unverified, unsupported or internally inconsistent."""

@@ -1,3 +1,4 @@
+import { AnalystPanel } from './AnalystPanel'
 import { useId } from 'react'
 import type { ResearchPayload } from '../../lib/api'
 import type { Evidence, ReviewContext } from './TimingCheck'
@@ -87,6 +88,10 @@ export function TimingOverview({data,e,fictional=false}:{data:ResearchPayload;e:
    </section>
  </div>
 }
+function reviewNotes(e:Evidence){
+ return e.observations.filter(o=>['path_review_v1','model_review_v1','fundamental_review_v1','sensitivity_v1'].includes(o.id))
+}
+
 export function ReviewFocus({context,e,fictional=false}:{context:ReviewContext;e:Evidence;fictional?:boolean}){
  const c=e.market.current,delta=e.changes.comparisons?.['5'],stage=phase(e,fictional),r=c?.risk
  const title={entry:'Separate price decline from business valuation.',downside:'Check what has changed before interpreting the decline.',upside:'Distinguish price recovery from valuation.'}[context]
@@ -105,7 +110,14 @@ export function ReviewFocus({context,e,fictional=false}:{context:ReviewContext;e
      number(e.valuation.forward_pe)?(fictional?'Fictional estimated forward P/E: ':'Forward P/E: ')+e.valuation.forward_pe.toFixed(1)+'×. Compare with independent valuation, not the old high.':'Comparable forward multiple is unavailable.',
      stage[0]+'. '+stage[1]]
  }
- return <section className="sg-focus" aria-live="polite"><div className="sg-focus-heading"><span>Review questions</span><h3>{title}</h3></div><ul>{facts.map((fact,i)=><li key={i}>{fact}</li>)}</ul></section>
+ const notes=reviewNotes(e)
+ return <>
+ {notes.length>0&&<section className="sg-synthesis" aria-label="Research conclusion">
+   <span className="wb-index">Research conclusion · {e.market_as_of}</span>
+   {notes.map(o=><p key={o.id}><b>{o.id==='model_review_v1'?'Volatility outlook':o.lane==='risk'?'Risk and recovery':o.lane==='valuation'?'Fundamentals':'Sensitivity'}</b> {o.text}</p>)}
+ </section>}
+ <AnalystPanel targets={e.valuation.analyst_targets}/>
+ <section className="sg-focus" aria-live="polite"><div className="sg-focus-heading"><span>Review questions</span><h3>{title}</h3></div><ul>{facts.map((fact,i)=><li key={i}>{fact}</li>)}</ul></section></>
 }
 function fmtMultiple(v:unknown){return number(v)?v.toFixed(1)+'×':null}
 export function ContextChecks({e,activeDetail,loading,onDetails,fictional=false}:{e:Evidence;activeDetail:boolean;loading:boolean;onDetails:()=>void;fictional?:boolean}){
@@ -139,6 +151,7 @@ export function readingForDiscussion(e:Evidence,context:ReviewContext,dataMode?:
  const model=e.business_model;const idsByModel:Record<string,string[]>={homebuilding:['home_sales_margin','new_orders_growth','release_quarter_eps'],asset_management:['aum','net_flows_quarter','organic_base_fee_growth'],ifrs_foundry:['annual_statutory_eps','current_quarter_statutory_eps','eps_bridge_approx']};const keyFields=(idsByModel[model?.model??'']??[]).flatMap(id=>{const x=model?.metrics?.find(y=>y.id===id);if(!x||!number(x.value)||!['observed','diagnostic'].includes(x.status))return [];const v=x.unit==='ratio'?pct(x.value,true):x.unit==='USD'?new Intl.NumberFormat('en-US',{notation:'compact',style:'currency',currency:'USD',maximumFractionDigits:2}).format(x.value):x.unit==='USD/share'?'$'+x.value.toFixed(2)+'/share':x.value+' '+x.unit;return [`${x.label}: ${x.diagnostic_only?'approx. ':''}${v} (period ${x.period_end??'unverified'}; filed ${x.filing_date??'unverified'}${x.source_kind==='furnished_earnings_release'?'; furnished earnings release':''}).`]});const lines=[`Moonlit Equity Research Engine · Sailing Studio | ${e.ticker} | ${context} review`,
     `Data type: ${dataMode==='synthetic_demo'?'FICTIONAL DEMO (generated securities, benchmark, valuation and accounting facts; no real market or filing data)':dataMode==='offline_replay'?'Offline user-supplied data':dataMode==='live_provider'?'Provider snapshot':'Unverified mode'}.`,
     `Completed market date: ${e.market_as_of??"unavailable"} (${e.market_status}); expected: ${e.expected_session??"unavailable"}.`,
+    ...reviewNotes(e).map(o=>o.text),
     `Price: ${pct(c?.depth126)} below 126-close high; last 5 sessions ${pct(c?.return5,true)}.`,
     `Recovery: ${l[0]}; ${l[1]} Return over 20 closes ${pct(c?.return20,true)}; vs ${bench} ${pp(c?.spy_excess20)}.`,
     `Observed risk band: ${r?.grade??"unavailable"} (${r?.grade?grades[r.grade]??"not assessed":"not assessed"}); Maximum drawdown over 20 closes ${pct(r?.drawdown20)}; 63-return annualized volatility ${pct(r?.vol63)}. ${riskWithholdingMessage(r)??""}`,

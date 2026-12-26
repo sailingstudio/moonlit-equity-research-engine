@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 # NumPy reductions can differ by a few binary floating-point units between
 # processors even with identical package versions. Limit replay tolerance to
-# the precise paths of the two affected 126-return statistics; every other
+# the precise paths of the affected 126-return statistics; every other
 # value, key, label and classification must match exactly. Receipt integrity
 # and hashes are still verified byte-for-byte against each receipt's own
 # canonical preimages.
@@ -35,6 +35,15 @@ _REPLAY_FLOAT_PATHS = {
     for suffix in _RISK_SUFFIXES
     for metric in ("vol126", "beta126")
 }
+
+
+# The weighted norm can differ by one ULP on the release runner.
+_REPLAY_FLOAT_PATHS.update(
+    (*prefix, *suffix, "context", "ewma_rms")
+    for prefix in (("evidence", "market"), ("core", "market"),
+                   ("workbench", "research", "second_gate_market"))
+    for suffix in _RISK_SUFFIXES
+)
 
 
 def _assert_replay_equal(actual, expected, path):
@@ -103,6 +112,17 @@ def test_replay_tolerance_is_path_specific_and_binary_scale():
         _assert_replay_equal("R3", "R2", ("evidence","market","current","risk","grade"))
     with pytest.raises(AssertionError):
         _assert_replay_equal(True, 1, ("evidence","business","checks_available"))
+
+def test_tag_runner_ewma_replay():
+    path = ("evidence", "market", "prior", "5", "risk", "context", "ewma_rms")
+    expected = 0.1548437444690606
+    _assert_replay_equal(0.15484374446906057, expected, path)
+    for wrong_path in (path[:-1]+("tail_loss_5pct",), ("other", "ewma_rms")):
+        with pytest.raises(AssertionError):
+            _assert_replay_equal(0.15484374446906057, expected, wrong_path)
+    with pytest.raises(AssertionError):
+        _assert_replay_equal(expected + 9 * math.ulp(expected), expected, path)
+
 
 def test_showcase_all_applicable_categories_are_observed():
     e=load_demo("showcase")["evidence"]

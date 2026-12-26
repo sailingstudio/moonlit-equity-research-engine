@@ -115,5 +115,5 @@ def summarize(bundle: dict) -> str:
             lines.append(f'- {field.get("label")}: {formatted}; period {field.get("period_end")}, filed {field.get("filing_date")}{"; issuer earnings release furnished to the SEC" if field.get("source_kind")=="furnished_earnings_release" else ""}.')
         for field in [x for x in m.get('metrics',[]) if x.get('status')=='diagnostic' and x.get('diagnostic_only')]:
             lines.append(f'- Approximation only: {field.get("label")} ≈ {field.get("value")} {field.get("unit")}; not a reconciled denominator.')
-    lines.extend(['', 'Research questions:', *[f'- {q}' for q in b['questions']], '', f'Evidence Passport integrity: {verdict["status"]} (unsigned, not a source signature)', f'Evidence ID: {e["evidence_id"]}', 'Not a forecast or investment decision.'])
+    lines.extend(['', 'Research questions:', *[f'- {q}' for q in b['questions']], '', f'Evidence Passport integrity: {verdict["status"]} (unsigned, not a source signature)', f'Evidence ID: {e["evidence_id"]}', 'Experimental volatility estimate only. No return prediction or trade instruction.' if e.get('forecast_status')=='experimental_volatility_only' else 'Not a forecast or investment decision.'])
     return '\n'.join(lines)

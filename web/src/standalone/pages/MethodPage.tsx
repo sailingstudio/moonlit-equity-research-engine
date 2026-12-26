@@ -99,15 +99,15 @@ export function MethodPage() {
     </section>
 
     <section className="wb-panel">
-      <div className="wb-section-head"><div><span className="wb-index">06 / Sailing Studio Lab research</span><h3>What testing has established</h3></div><span className="wb-risk-pill caution">Predictive value not established</span></div>
+      <div className="wb-section-head"><div><span className="wb-index">06 / Research design</span><h3>How to interpret the assessment</h3></div></div>
       <div className="community-method-grid">
-        <div><span>Historical risk study</span><h4>Observed differences between historical groups</h4><p>Historical group comparisons are not individual probabilities. More complex risk factors have no established advantage over simple baselines. This public source version omits historical cohort data and their computed results; the workbench reports those statistics as unavailable.</p></div>
-        <div><span>Retired recovery experiment</span><h4>No forecasting improvement</h4><p>The earlier recovery experiment did not establish forecasting improvement over broader matched references. It is not part of this engine; historical experiment records are not included here.</p></div>
-        <div><span>Measurement accuracy</span><h4>Correctness, not superiority</h4><p>Fictional fixtures and engineering checks exercise the reproducibility and accuracy of exact numerical claims. Software tests are not evidence of an investment advantage.</p></div>
-        <div><span>Prospective research</span><h4>Separate frozen collection</h4><p>Prospective research requires a pre-defined collection of dated observations and missingness before outcomes occur, without retrospectively filling gaps or changing the rules. Such independent data collections and outcomes are not bundled in this source version; the engine places no orders.</p></div>
+        <div><span>Price path</span><h4>What was visible at the time?</h4><p>Each episode retains its starting peak and the lowest close seen so far. If history begins mid-decline, the earlier rebound is unknown.</p></div>
+        <div><span>Risk</span><h4>How unusual are recent moves?</h4><p>Compare a weighted measure of recent variation with 63-return volatility. The tail measure averages losses across the worst 5% of 126 daily returns. With a local model installed, a separate estimate covers volatility over the next 21 sessions. Its historical error range can miss large market shocks.</p></div>
+        <div><span>Valuation</span><h4>Which assumptions matter?</h4><p>Eligible analyst targets carry 40% of the valuation assessment. Peer and historical multiples each account for 30%. Missing inputs reduce coverage. Firm preferences are configurable assumptions.</p></div>
+        <div><span>Accounts</span><h4>Which check drives the result?</h4><p>For complete statements, omit each of the eight checks in turn. A wide range indicates that the annual score depends heavily on individual measures. Analyst opinions never alter reported financial health.</p></div>
       </div>
-      <p>Changing stock names does not create an independent time holdout for periods already examined. Survivor selection, incomplete delisting coverage and reconstructed vendor histories limit the evidence. Moonlit does not make return predictions, claim a trading edge or estimate individual loss probabilities. Software checks and numerical replay test correctness, not investment value.</p>
-      <p className="wb-note">Public method and research notes: <code>docs/METHODOLOGY.md</code>. Historical datasets and derived cohort results are excluded.</p>
+      <p>Moonlit began as a personal financial analysis tool. After several rounds of experiments and revisions, the fifth generation became the first public release.</p>
+      <p className="wb-note">See docs/METHODOLOGY.md for formulas and research limits. The application does not forecast investment returns.</p>
       <p><a href="/third-party-notices.txt" target="_blank" rel="noreferrer">Third-party software and font notices</a></p>
     </section>
   </div>

@@ -4,43 +4,34 @@
 
 # Moonlit Equity Research Engine
 
-**Bring your own thesis. Inspect the evidence.**  
-By Sailing Studio.
+Moonlit is a local equity research workbench and Python toolkit. Trace a stock’s decline and recovery, compare it with its industry, and inspect the earnings and assumptions behind its valuation. The browser, Python client and AI tools can all use the same dated record.
 
-Moonlit is a quantitative equity research engine for investors and AI agents. It brings market and financial data, established quantitative indicators and methods developed through our own research into a single analytical workflow.
+[Run the offline example](#try-it-offline) · [Open the workbench](#run-the-browser-workbench) · [Explore the methods](docs/METHODOLOGY.md) · [Use the API](docs/AGENT-INTEGRATION.md)
 
-**Research-derived methodology.** Our historical studies of price corrections, recovery trajectories, downside risk and factor relationships informed Moonlit's own price episode classification, observed recovery framework and separate risk assessment. These methods give the engine a coherent analytical perspective, beyond individual indicators.
+## New in 5.1.0
 
-**Data and quantitative analysis, ready for AI.** From a security research request, Moonlit provides structured, dated measurements including returns, momentum, volatility, drawdown, relative performance, financial health and valuation, where data are available. Investors can explore the results in the Workbench; configured AI agents can retrieve them through the SDK, local API or optional MCP integration, without rebuilding the data and calculation pipeline. The Data Spine and Evidence Passport make the evidence inspectable and portable.
+**Estimate next-month volatility with your own data.** The [risk model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the recent price path. Test it against six alternatives on later dates and separate stocks. Inspect how often realized volatility falls inside its historical error range. Run the fictional example with `python -m scripts.demo_range_risk` after installing the workbench dependencies.
 
-| Research universe | Daily observations | Factor audit |
-| :--- | :--- | :--- |
-| **175 equities** | **433,648** valid stock-session observations | **88** original factor columns audited |
+**See what moves the valuation.** The [analyst comparison](docs/ANALYST-TARGETS.md) reconstructs monthly targets, caps each firm's influence and reports the assessment with and without analyst input. The example uses fictional firms.
 
-*Historical research, 2017–2026. Two fixed stock cohorts share the same historical market conditions; the observation count is not a count of independent trials.*
+![Company assessment with six monthly targets and a breakdown of the four contributing firms](docs/media/analyst-targets.png)
 
-[Explore the workbench](#explore-the-workbench) · [Research behind the engine](#research-led-by-design) · [Run locally](#run-the-browser-workbench) · [Try the CLI](#try-it-offline) · [Connect an AI agent](docs/AGENT-INTEGRATION.md)
+[Screen factors within industries](docs/METHODOLOGY.md#testing-a-monthly-factor) · [Compare equal starting amounts after costs](docs/RANGE-RISK.md#compare-equal-starting-amounts)
 
-**5.0.1 · Observed recovery and risk diagnostics** · [Apache-2.0](LICENSE) · [Release status](docs/RELEASE-READINESS.md)
+## Reading a rebound
 
-## Explore the workbench
-
-### One stock, several independent observations
-
-In the fictional example below, DEMO-E is 22.2% below its 126-session adjusted-close high, yet has risen 4.2% across its last 20 closes. Its annualized historical volatility is 13.6%, and its recent observed risk band is R2. A rebound can coexist with a substantial distance from the previous high and a separate historical risk reading. Moonlit keeps all three visible.
+**How much of a recovery is specific to the company?** In the fictional example below, DEMO-E has gained 4.2% over 20 closes. It still trades 22.2% below its 126-session high. You can compare the move with the market and industry over the same dates, inspect recent downside risk, then check whether the valuation tells a similar story.
 
 ![Actual Moonlit workbench showing fictional DEMO-E: 22.2% below the recent highest adjusted close; a rebound with benchmark outperformance; and 13.6% historical annualized volatility with an observed R2 band.](docs/media/market-evidence.png)
 
-*Actual Moonlit workbench, generated example inputs and production calculations. The R band describes observed risk; it is not a forecast or a cohort-based loss probability.*
+*Fictional prices and company data, processed by the same calculation code used for a real research request.*
 
-| Research question | What Moonlit examines |
+| Question | Where to look |
 | --- | --- |
-| **How far has the price fallen?** | Distance below the highest adjusted closing price in the last 126 trading sessions, recent returns and RSI (a momentum measure). |
-| **What has changed since the decline?** | Observed recovery, price stages and matched market or industry excess returns. |
-| **How volatile has the path been?** | Historical volatility, downside variation, maximum drawdown and benchmark exposure. |
-| **What do the company and its valuation look like?** | Eight annual financial health checks where applicable, dated filing evidence and comparable P/E references. |
-
-**Entry, Downside and Upside review** adapt the questions to the situation without changing the underlying measurements. Use the Watchlist to research securities you have selected. Moonlit provides evidence for your own investment thesis, not a combined score or buy/sell verdict.
+| Did the rebound hold? | **Market evidence** tracks the peak, the lowest close observed so far and any renewed decline. |
+| Has risk changed? | **Research conclusion** compares recent weighted variation with 63-session volatility and shows the average loss on the worst 5% of days. |
+| What supports the valuation? | **Company & valuation** shows dated financial checks, peer and historical P/E, and eligible firm targets with their weights. |
+| Can I check a claim? | **Evidence Passport** records the measurements, dates, source details and calculation versions in JSON. |
 
 <details>
 <summary><strong>See the mobile interface</strong></summary>
@@ -59,27 +50,17 @@ In the fictional example below, DEMO-E is 22.2% below its 126-session adjusted-c
 *Four fictional peers and 36 fictional historical month-end P/E observations use the production comparison methods. The example also includes all eight financial health checks and six dated filing-format metrics. These are not actual issuer filings.*
 </details>
 
-## Research-led by design
+## What goes into the assessment
 
-Moonlit originated in investment research at **Sailing Capital**, with quantitative experiments conducted by **Sailing Studio Lab**. Phase II studied 115 initial equities and 60 separate-name replication equities. The aim was to understand which measurements offered distinct information about the market, rather than to accumulate indicators.
+Moonlit keeps the original peak fixed while a pullback unfolds. Two shares can finish 19% below their highs on different paths. A move from 100 to 90 to 81 is a continuing decline. A move from 100 to 80 to 90 to 81 includes a failed rebound. The [replay code](src/market_evidence.py) tracks that distinction using only information available at each close.
 
-Five research findings and design decisions shaped the current engine, from observations to implementation:
+The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. An analyst revision can change the valuation assessment while those accounts stay the same.
 
-| Research finding | Implemented method |
-| --- | --- |
-| **A recovery is a process, not an oscillator threshold.** The lifecycle study examined 3,330 episodes and 20,189 first state visits. | [Chronological price episodes](src/market_evidence.py) preserve a fixed episode peak, update the running low and distinguish observed pressure, stabilization, repair and retests without hindsight. |
-| **Historical risk was more distinguishable than future returns.** Complex risk models did not consistently improve forecasts over simpler measures. | [Observed recovery and risk](src/market_evidence.py) retain six risk observations. The R band uses the more severe drawdown or downside-variation band, rather than averaging away risk. |
-| **Two signals can carry the same information.** A stock return and its difference from the same SPY return have identical cross-sectional ranks on a common date. | [Evidence roles](src/evidence_registry.py) record that dependency. Observed A–D recovery separates absolute price movement and benchmark outperformance without treating them as two independent votes. |
-| **Industry exposure can explain apparent stock-selection performance.** | [Industry-relative evidence](src/relative_evidence.py) uses a named proxy and matched completed sessions; it does not silently substitute a broad-market benchmark when the industry proxy is missing. |
-| **Business quality, relative valuation and immediate timing are different research questions.** | [Accounting checks](src/financial_health.py), [dated filing context](src/filed_quarterly.py), [peer valuation](src/valuation_reference.py) and [historical valuation references](src/valuation_history.py) apply separate, inspectable rules instead of collapsing them into an investment score. |
+For independent testing, [run the offline study](docs/METHODOLOGY.md#offline-study) on your own daily data. It compares price stages and risk measurements against common baselines on later dates. The project makes no claim of excess returns.
 
-[Dated evidence assembly](server/research_evidence_service.py) combines eligible context without letting a missing optional observation erase available market observations.
+## Trace a result
 
-The result is a set of independently interpretable observations, not an optimized composite score. The experiments informed the design but did not establish sustained incremental return prediction. Read the [methodology](docs/METHODOLOGY.md) for definitions, evidence strength and open questions. Original historical market datasets and aggregate cohort tables are not bundled.
-
-## From inputs to evidence
-
-**Data Spine** shows the inputs behind an observation: its dates, sources, price basis and gaps in coverage.
+The **Data Spine** shows when the inputs were observed, their price basis and any gaps in coverage.
 
 **Evidence Passport** packages the exact measurements, method versions, source manifests and review context into a portable JSON record. Inspect the result in the browser, verify it in Python or hand the same record to an AI agent. Unsigned digests check internal consistency, not independent source truth.
 
@@ -96,7 +77,7 @@ The result is a set of independently interpretable observations, not an optimize
 
 ## Try it offline
 
-The fastest way to experience the engine is its bundled fictional example. No data-provider account or credentials are required. Open an authorized source checkout in Terminal (macOS/Linux). With Python 3.10+ and no extra dependencies, run:
+Run these commands from the repository root with Python 3.10 or later. The fictional example works offline with no extra dependencies or credentials.
 
 ```sh
 python -m moonlit_sdk demo showcase --json /tmp/moonlit-demo.json
@@ -117,15 +98,13 @@ python -m moonlit_sdk audit-claim /tmp/moonlit-demo.json \
   --op ge --threshold 0.20 --unit fraction --basis adj_close_peak126
 ```
 
-Expected: `supported` (the recorded depth is approximately 22.16%). `supported` means an exact stored value satisfies the comparison; `refuted` means it does not; `unknown` means the necessary observation is unavailable or incompatible. This does not predict a return or independently establish source truth.
+The result is `supported`. DEMO-E’s recorded decline is about 22.16%. Try changing the threshold to `0.23` to see the same evidence refute the claim. If a required input is missing or incompatible, the result is `unknown`.
 
 [More offline commands and expected results](docs/COMMUNITY-QUICKSTART.md) · [Numeric claim contract](docs/NUMERIC-CLAIMS.md)
 
 ## Run the browser workbench
 
-**Research a real security:** the Workbench uses Yahoo Finance via yfinance as its default market-data source. Once installed, enter a ticker or company, confirm your applicable data rights on the first request, and the engine runs the research. No separate data-source configuration is needed for this browser workflow.
-
-Requirements: Python 3.12+, Node.js 22.13+ (compatible LTS recommended), and pnpm 11.7.0 (pinned in `web/package.json`). See the [quickstart](docs/COMMUNITY-QUICKSTART.md) for installing and checking prerequisites. From the authorized source checkout on macOS/Linux:
+Use Python 3.12+, Node.js 22.13+ and pnpm 11.7.0. See the [quickstart](docs/COMMUNITY-QUICKSTART.md) for prerequisites. On macOS or Linux, run these commands from the repository root.
 
 ```sh
 python -m venv .venv
@@ -139,9 +118,7 @@ unset MOONLIT_ENABLE_PROVIDER_READS MOONLIT_ENABLE_FULL_DETAIL MOONLIT_ENABLE_RE
 python -m uvicorn server.moonlit_main:app --host 127.0.0.1 --port 8765 --no-proxy-headers
 ```
 
-Open [the local workbench](http://127.0.0.1:8765). Choose **Open full fictional workbench**, inspect Market evidence, Price & volume and Company & valuation, then open the Data Spine and download the Evidence Passport. On first launch the editable starter Watchlist contains TSM, ASML, AAPL, PFE, BN and CRH as examples, not recommendations. No market data is fetched automatically. Existing lists, including intentionally empty lists, are preserved. Press `Ctrl+C` in the server terminal when finished.
-
-**First real research request.** Enter a ticker or company and choose **Research**. On the first real query, acknowledge your applicable data rights and choose **Authorize and research** to submit that query and enable Yahoo Finance for the running session. Opening the app, entering a symbol and reading the confirmation do not fetch market data. Subsequent research and refresh remain user-initiated; no periodic provider refresh is enabled. Restarting the local server ends the Workbench authorization. Agent access retains separate host and service configuration; no commercial data adapter is included. See the [quickstart](docs/COMMUNITY-QUICKSTART.md) and [data controls](docs/DATA-RIGHTS.md).
+Open [the local workbench](http://127.0.0.1:8765) and choose **Open full fictional workbench**. To research a real company, enter its ticker, choose **Research** and confirm your data rights. The first authorized query enables Yahoo Finance via yfinance for this session. Additional context loads on request. Restarting the server clears authorization. See [data controls](docs/DATA-RIGHTS.md) for provider terms and agent configuration.
 
 ## Use with an AI or notebook
 
@@ -160,6 +137,10 @@ printf '%s\n' '{"case":"showcase"}' | python -m moonlit_sdk invoke moonlit_demo
 
 [Choose an integration route](docs/AGENT-INTEGRATION.md). The operator configures and authorizes access. Hosted AI cannot reach an unconnected local engine. The client can be installed from this source checkout (see the [quickstart](docs/COMMUNITY-QUICKSTART.md)); it is not the calculation server, hosted API or published registry package. A general-purpose external raw-data adapter is not included; see the [acceptance findings](docs/RELEASE-READINESS.md). 
 
+## Why version 5?
+
+Moonlit began as a personal financial analysis tool. Over several rounds of experiments, it grew from a way to review individual holdings into a workbench for comparing companies and testing research ideas. The fifth generation was the first released as open source.
+
 ## Project resources
 
 - [Methodology and historical findings](docs/METHODOLOGY.md)
@@ -168,21 +149,4 @@ printf '%s\n' '{"case":"showcase"}' | python -m moonlit_sdk invoke moonlit_demo
 - [Data rights and security](docs/DATA-RIGHTS.md)
 - [Release status and verification](docs/RELEASE-READINESS.md)
 
-Developed by **Sailing Studio** through human product direction and AI-assisted engineering. Python / FastAPI · React / TypeScript · SQLite.
-
-**Software license:** the covered original software may be used, modified, integrated and redistributed, including commercially, under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for project provenance, [license scope](LICENSE-SCOPE.md) for exclusions, and [brand guidance](TRADEMARKS.md) for names and artwork. No market-data entitlement or permission to redistribute excluded materials is granted by the software license. Moonlit is a local source-distributed research engine, not a hosted API, licensed data feed or validated investment predictor. It has no brokerage access or trade execution.
-
-<details>
-<summary>Version lineage</summary>
-
-Version 5.0.0 marks Moonlit’s fifth development generation and first public source edition.
-
-- **Generation 1 — Personal equity research.** The original stock-analysis workbench.
-- **Generation 2 — Quantitative evidence.** Factor research, independent price and risk measurements, and dated data provenance.
-- **Generation 3 — Independent research workflow.** Separate market, company and valuation evidence in a decision-support interface, without a combined investment score.
-- **Generation 4 — Research infrastructure.** Evidence Passport, deterministic verification, Python SDK and agent interfaces.
-- **Generation 5 — Public source edition.** Audited source, reproducible examples, offline-first onboarding and explicit data-rights boundaries.
-
-The first four generations were developed privately; the version number records product evolution, not earlier public releases.
-
-</details>
+Developed by **Sailing Studio**. Original software is available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE), [license scope](LICENSE-SCOPE.md) and [brand guidance](TRADEMARKS.md) for attribution and exclusions. Market data and private research records are outside the software license.

@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import yfinance as yf
+import pandas as pd
+from src.analyst_targets import target_series, yahoo_events, VERSION as TARGET_VERSION
+from src.market_hours import _calendar
+from src.research_evidence import company_readout
 from src.data_provider import normalize_ticker
 from src.data_spine import ttl_lru_cache, source_task, utc_now, PRICE_TTL
 from src.yahoo_transport import yahoo_call, yahoo_history
@@ -48,6 +52,31 @@ def own_reference(ticker:str,session:str,target:dict)->dict:
         return empty_history("Historical reported EPS or native prices unavailable.",live_comparison=True)
 
 
+def analyst_reference(ticker, session, target):
+    missing = dict(version=TARGET_VERSION,ticker=ticker,as_of=session,status="unavailable",
+                   source="Yahoo Finance via yfinance",weight=0.,reason="Firm-level targets unavailable.")
+    if target.get("quote_currency") != "USD" or target.get("ticker") != ticker:
+        return missing
+    try:
+        feed = yahoo_call(lambda: yf.Ticker(ticker).upgrades_downgrades)
+        if feed.empty or not {"Firm","currentPriceTarget"}.issubset(feed.columns):
+            return missing
+        # A separate listing-history check guards against pre-split price targets.
+        bars = yahoo_history(ticker,period="2y")
+        idx = pd.DatetimeIndex(bars.index).tz_localize(None).normalize()
+        actions = pd.Series(bars["Stock Splits"].to_numpy(),index=idx)
+        start = (pd.Timestamp(session).to_period("M")-5).end_time.normalize()-pd.DateOffset(months=6,days=7)
+        expected = _calendar("XNYS").sessions_in_range(start,session)
+        actions = actions.reindex(expected)
+        if actions.isna().any() or (actions<0).any():
+            return {**missing,"reason":"Incomplete split coverage."}
+        splits = [str(d.date()) for d in actions[actions>0].index]
+        return target_series(yahoo_events(feed,session),ticker,session,target["price"],splits,
+                             utc_now(),source=missing["source"])
+    except Exception:
+        return missing
+
+
 def valuation_payload(ticker:str)->dict:
     ticker=normalize_ticker(ticker)
     p=revalidate_market_date(research_payload(ticker))
@@ -58,7 +87,8 @@ def valuation_for_snapshot(ticker:str,p:dict)->dict:
     spine=p.get("data_spine") or {}
     result=_valuation_payload(ticker,p.get("fetched_at","unverified"),spine.get("expected_completed_date"),p)
     # Bind the asynchronous interpretation to the exact stock generation.
-    return {**result,"research_generation":p.get("fetched_at"),"market_as_of":spine.get("expected_completed_date")}
+    bound = {**result,"research_generation":p.get("fetched_at"),"market_as_of":spine.get("expected_completed_date")}
+    return {**bound,"company_readout":company_readout(p,bound)}
 
 
 def _result(target,peers,group,history):
@@ -78,6 +108,7 @@ def _valuation_payload(ticker:str,generation:str,session:str|None,p:dict)->dict:
         return _result(t,{},group,empty_history("Matched completed equity quote unavailable.",live_comparison=True))
     # The independent historical task must not wait for peer work while holding
     # a source-pool slot; bounded source tasks are all scheduled here.
+    analyst=source_task(analyst_reference,ticker,session,t)
     historical=source_task(own_reference,ticker,session,t) if t.get("trailing") is not None else None
     groups={**GROUPS,**EXTRA_GROUPS}
     tasks={s:source_task(peer_quote,s,session) for s in peer_members(groups[group][1],ticker)} if group else {}
@@ -87,4 +118,4 @@ def _valuation_payload(ticker:str,generation:str,session:str|None,p:dict)->dict:
         except Exception:result[s]={"ticker":s,"status":"unavailable","reason":"Reference read failed."}
     try:history=historical.result() if historical else empty_history("Positive validated current trailing P/E unavailable.",live_comparison=True)
     except Exception:history=empty_history("Historical reference read failed.",live_comparison=True)
-    return _result(t,result,group,history)
+    return {**_result(t,result,group,history),"analyst_targets":analyst.result()}

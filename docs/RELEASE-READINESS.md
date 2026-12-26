@@ -1,8 +1,12 @@
 # Release status
 
-**Moonlit Equity Research Engine · 5.0.1 source edition.**
+**Moonlit Equity Research Engine · 5.1.0 source edition.**
 
 Moonlit is a reproducible security evidence engine, not a financial-data subscription, personalized investment service, or validated predictor.
+
+## Changes in 5.1.0
+
+The [local volatility experiment](RANGE-RISK.md) includes offline training, rolling comparisons, empirical error ranges and an opt-in workbench estimate. The [valuation assessment](ANALYST-TARGETS.md) adds dated firm targets, coverage checks and sensitivity to excluding analyst input. New command-line tools screen factors and compare allocations with transaction costs. The data and fitted parameters stay with the operator.
 
 ## Changes in 5.0.1
 
@@ -22,7 +26,8 @@ The software license is Apache-2.0 for the covered original software. See [licen
 
 ## Validation scope
 
-Version 5.0.0 marks the fifth internal product generation and the first public source release, not four prior public releases. It was prepared as the 0.5.0 source candidate from the validated 0.4.5 development snapshot, with actual historical cohort data omitted. The public version label changed without changing the engine calculations or interfaces. It has a distinct selected-source identity; verification against the earlier source tree is not verification of this release.
+Moonlit began as a personal financial analysis tool. The fifth generation was the first public release.
+
 
 Offline automated tests, generated fixture checks, browser workflows, local transport and packaging checks establish software behavior, not investment value or independent source truth. The [quickstart](COMMUNITY-QUICKSTART.md) and [contribution guide](CONTRIBUTING.md) provide commands to verify the current source checkout. A supported OS, dependency installation, local MCP host configuration and any Docker environment still need checks in the intended environment.
 

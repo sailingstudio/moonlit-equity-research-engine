@@ -66,6 +66,7 @@ with tempfile.TemporaryDirectory() as home:
      p.get_by_role('heading',name='Market evidence').wait_for(timeout=15000)
      assert p.get_by_text('R2',exact=False).count()>0
      assert p.get_by_text('Additional data loaded',exact=True).is_visible()
+     assert '106.15' in p.locator('.sg-synthesis').inner_text()
      assert p.get_by_text('Frozen example session matched',exact=True).is_visible()
      assert p.get_by_text('Fictional market reference',exact=False).count()>0
      assert p.get_by_text('fictional estimated forward P/E',exact=False).count()>0
@@ -98,6 +99,12 @@ with tempfile.TemporaryDirectory() as home:
      assert p.get_by_text('Financial health',exact=False).count()>0
      p.evaluate('window.scrollTo(0,0)');p.wait_for_timeout(120);p.screenshot(path=str(audit/f'showcase-company-{width}.png'),full_page=False)
      assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+     p.get_by_text('Review firm weights and sensitivity',exact=True).click()
+     panel=p.locator('.market-evidence').filter(has=p.locator('.sg-analysts')).first
+     assert '106.15' in panel.inner_text() and panel.locator('tbody tr').count()==4
+     assert panel.locator('.sg-monthly > div').count()==6
+     assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+     panel.screenshot(path=str(audit/f'targets-{width}.png'))
      p.get_by_role('link',name='Back to examples').click();p.get_by_text('FICTIONAL · DEMO-E').wait_for()
      p.get_by_role('button',name='Pullback & rebound').click();p.get_by_text('FICTIONAL · DEMO-A').wait_for()
      assert p.get_by_text('Risk band not reported: the independent checks disagree.',exact=False).count()>0

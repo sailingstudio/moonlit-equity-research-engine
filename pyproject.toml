@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "moonlit-evidence-sdk"
-version = "5.0.1"
+version = "5.1.0"
 description = "Sailing Studio: Moonlit Equity Research Engine SDK: read-only financial and market observations and offline integrity verification"
 authors = [{name = "Sailing Studio"}]
 requires-python = ">=3.10"

@@ -79,15 +79,13 @@ Earlier exploratory research tested pullback trajectories, recovery classificati
 
 The registry documents 16 active measurement definitions and their intended roles. Some share inputs or mathematical relationships; the number of registered definitions is not a count of statistically independent factors. No combined score is calculated.
 
-## What the exploratory research established
+## Research scope
 
-The retrospective experiments motivated these design decisions, but their scope was limited by surviving-name selection, unverified vendor vintages and overlapping market periods. Historical risk separation was more evident than return prediction. Comparisons did not demonstrate a reliable incremental benefit from complex risk inputs over simple baselines. No tested return strategy met all validation conditions, and an apparent selection effect was not reliably distinguished from broader industry/style/risk exposure. Historical analog matching had limited coverage and did not add sufficiently reliable forecast skill.
+The initial experiments used fixed stock lists over overlapping market periods. They supported further work on risk separation. They did not establish reliable excess returns after accounting for sector and style exposure. Historical analogues had limited coverage. Reusing the same periods to develop a new model makes the results exploratory, even with separate stocks.
 
-Known fictional numeric assertions could also be reproduced by ordinary arithmetic and an independent AI. Engineering stress tests exposed discrepancies and motivated explicit versioned corrections. The current tool's benefit is a reusable and inspectable implementation of its stated methods, not proven superiority over another analyst or a generic AI.
+The [optional volatility model](RANGE-RISK.md) tests a narrower hypothesis using daily ranges, gaps and market exposure. It reports paired comparisons against simpler baselines and checks the coverage of its historical error range. The observed R grade remains a separate measurement. The workbench only uses fitted parameters when the operator supplies a local file.
 
-Actual cohort tables, market-derived aggregate results and underlying source datasets are not bundled; these qualitative research findings explain the product's design and are not independently reproducible performance claims for this edition.
-
-No model is fitted in the serving application to forecast future security performance. Existing evidence, software tests and numerical replay cannot establish investability or future calibration. A missing/stale measurement is unknown rather than a zero, failed investment thesis or negative conclusion.
+The [selected-firm assessment](ANALYST-TARGETS.md) compares valuation with and without dated opinions. A historical log P/E more than three scaled median absolute deviations from its median is flagged as unusual. This is a descriptive heuristic. Analyst weights have no demonstrated predictive value.
 
 See [terminology and compatibility](TERMINOLOGY.md), [data controls](DATA-RIGHTS.md), [numeric claim contract](NUMERIC-CLAIMS.md) and [release status](RELEASE-READINESS.md).
 
@@ -110,3 +108,13 @@ A separate exploratory experiment samples every 21st market session from the fir
 This protocol is separate from historical cohort studies. It does not reconstruct vendor vintages, corporate actions, survivorship, or delisting outcomes. Reserve independent periods and securities before drawing conclusions. No fitted model is loaded into the application.
 
 Each model reports the mean squared probability error across all stock observations (`brier`) and the mean of per-date errors (`date_weighted_brier`). A large gap indicates sensitivity to how many securities were observed on each date. Calibration groups use fixed probability deciles numbered 0–9. Each includes its lower bound, and the last includes 1. Empty groups are omitted. Compare mean forecast and observed frequency alongside the number of dates contributing to each group.
+
+## Interpreting the research conclusion
+
+The research view, downloadable record and text summary use the same observations. A reconciled R3 or R4 takes precedence over a rebound. With a lower observed band, a recent weighted RMS more than 10% above 63-return annualized volatility calls out higher variation. A ratio at or below 0.90 is lower. The middle range is similar. The displayed volatility reference averages 20-, 63- and 126-return estimates. These cutoffs are descriptive conventions. [Analyst weighting and the valuation assessment](ANALYST-TARGETS.md) describe the separate company review.
+
+## Testing a monthly factor
+
+Run `python -m scripts.factor_screen signals.csv outcomes.csv > screen.csv`. Use one row per decision date and security in each file. Signals need date, ticker, group and numeric feature columns. Outcomes need date, ticker, entry, exit and distinctly named numeric realized outcomes. Use ISO dates. Freeze membership and features at the decision date. The tool checks date ordering and common holding periods. It cannot verify the data vintage or prevent look-ahead inside supplied features.
+
+For each pair of feature and outcome, the screen ranks both across the securities available that date. It subtracts each group’s mean rank, then correlates the residuals. Months with fewer than 40 matched securities or zero residual variance are omitted. Each usable date gets equal weight. The three periods use entry year, split by default at 2020 and 2023. Change the boundaries with `--cutoffs 2021 2024`. Columns n0 through n2 count usable dates and ic0 through ic2 report mean correlations. The screen is exploratory. Shared observations and multiple comparisons require separate statistical validation.

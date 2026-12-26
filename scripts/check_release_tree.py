@@ -25,6 +25,7 @@ FROZEN_SHA256 = {
 # Binary assets are reviewed separately; pin the accepted files so additions or
 # replacements require review instead of being silently skipped.
 REVIEWED_BINARY_SHA256 = {
+    "docs/media/analyst-targets.png": "41a95a491a034a132edccbf0f3d80108d64ef7574e12ea933f51b61773b96ca3",
     "web/src/standalone/assets/moonlit-orb.svg": "aded6ae099bae55f18f2ccbda5478d10e123f66768138f0afce750d2e8fdd5b7",
     "web/public-moonlit/moonlit-mark.svg": "f0b0de9458a9f31816c6e34056cdf8e241a955d545fe9220c4c693367c16cdf9",
     "docs/media/evidence-flow.svg": "643fd969125562d7557bc31a68659a7c55ea8fb7d32e7bbe56d2c1b90cb14095",
@@ -196,8 +197,8 @@ def validate_brand_metadata(root: Path) -> list[str]:
         failures.append("Missing software scope/attribution/legal notice files")
     if (root / "NOTICE").is_file():
         notice = (root / "NOTICE").read_text(encoding="utf-8")
-        if not all(token in notice for token in ("Sailing Studio", "Sailing Capital", "Sailing Studio Lab", "https://github.com/sailingstudio/moonlit-equity-research-engine")):
-            failures.append("NOTICE: missing approved research and development attribution")
+        if not all(token in notice for token in ("Sailing Studio", "https://github.com/sailingstudio/moonlit-equity-research-engine")):
+            failures.append("NOTICE: missing software attribution or project URL")
     return failures
 
 

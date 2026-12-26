@@ -11,11 +11,13 @@ import hashlib, json
 from pathlib import Path
 from copy import deepcopy
 from datetime import datetime, timezone
+from src.analyst_targets import valuation_balance, VERSION as TARGET_VERSION
 from src.market_evidence import (finite, VERSION as MARKET_VERSION, unavailable_market,
     RISK_VERSION, LIVE_RISK_VERSION, valid_live_grade_fields, historical_risk_compatible)
 from src.risk_reconciliation import VERSION as RATING_VERSION
 from src.entry_context import current_stock_evidence
 from src.evidence_registry import VERSION as REGISTRY_VERSION
+from src.range_risk import VERSION as OUTLOOK_VERSION
 from src.risk_intelligence import risk_intelligence_context
 from src.relative_evidence import LIVE_RELATIVE_VERSION
 from src.valuation_reference import LIVE_COMPARISON_VERSION, GAP_REFERENCE, GAP_BOUNDARY_EPSILON
@@ -75,6 +77,7 @@ def _business(p):
     for x in h.get("checks",[]) or []:
         if isinstance(x,Mapping) and x.get("id") in fields:
             checks.append({"id":x["id"],"label":x.get("label"),"value":finite(x.get("value")) if x.get("status")=="available" else None,
+                           **({"score_without_check":finite(x.get("score_without_check"))} if h.get("status")=="complete" else {}),
                            "unit":x.get("unit"),"status":x.get("status"),"note":x.get("note")})
     flags=[{"id":x.get("id"),"title":x.get("title"),"severity":x.get("severity")} for x in h.get("flags",[]) or [] if isinstance(x,Mapping)]
     return {"version":h.get("version"),"status":h.get("status","unavailable"),"scope":h.get("scope"),
@@ -103,9 +106,11 @@ def _extended_valuation(base,v,p,day,current):
     for k in ("trailing","forward"):
         a=_d(_d(v.get("comparisons")).get(k));cl=a.get("class")
         refs[k]={"class":cl if cl in ("below","near","above") else "unknown",
-            **_numeric_fields(a,("value","peer_median","gap","available","expected"))}
+            **_numeric_fields(a,("value","peer_median","gap","available","expected","log_robust_z","log_mad"))}
     a=_d(v.get("self_history")); cl=a.get("class")
     refs["history"]={"class":cl if a.get("status")=="available" and cl in ("below","near","above") else "unknown"}
+    if refs["history"]["class"]!="unknown":
+        refs["history"].update(_numeric_fields(a,("log_robust_z","log_mad")))
     group=_d(v.get("group"))
     peers=[{**{k:r.get(k) for k in ("ticker","status","reason","quote_session","retrieved_at","financial_currency","quote_currency")},
             **_numeric_fields(r,("trailing","forward","trailing_eps","forward_eps"))}
@@ -126,6 +131,14 @@ def _extended_valuation(base,v,p,day,current):
         method["history_comparison_method"]={"version":LIVE_HISTORY_VERSION,
             "threshold":BAND,"inclusive_boundary_epsilon":BAND_BOUNDARY_EPSILON,
             "note":"Numerical boundary policy only; historical provider vintage is not independently authenticated."}
+    targets = _d(v.get("analyst_targets"))
+    if (targets.get("version")==TARGET_VERSION and targets.get("ticker")==p.get("ticker")
+            and targets.get("as_of")==day and t.get("quote_currency")=="USD"
+            and (targets.get("status")=="unavailable" or
+                 (targets.get("currency")=="USD" and finite(t.get("price")) is not None
+                  and targets.get("close")==t.get("price")==_d(p.get("valuation_target")).get("price")))):
+        method["analyst_targets"] = deepcopy(targets)
+    method["balance"] = valuation_balance(refs,method.get("analyst_targets",{}))
     return {**base,"detail_status":v.get("status"),"references":refs,"group":group.get("name"),
             "reference_version":v.get("reference_version"),"group_caveat":group.get("caveat"),"peer_receipts":peers,
             "historical_reference_status":a.get("status"),"historical_reference_reason":a.get("reason"),**method}
@@ -200,7 +213,91 @@ def _signals(e):
     if business.get("flags"):add("business","caution","business_flags","Reported annual financial checks contain items for review.")
     if business.get("status")!="complete":add("business","missing","business_incomplete","Annual financial evidence is incomplete, stale or not applicable; do not infer unchanged economics.")
     else:add("business","observed","business_observed","Annual financial health evidence is available for its reported fiscal period; not a current-quarter claim.")
+    # All clients read the same versioned observations. Never lift a withheld grade.
+    ctx = _d(risk.get("context"))
+    vols = [finite(risk.get(k)) for k in ("vol20","vol63","vol126")]
+    rms,tail = finite(ctx.get("ewma_rms")),finite(ctx.get("tail_loss_5pct"))
+    if (risk.get("grade") in ("R1","R2","R3","R4") and ctx.get("version")=="path-statistics-v1"
+            and all(v is not None and v>0 for v in vols) and rms is not None and tail is not None):
+        baseline = sum(v/3 for v in vols)
+        ratio = rms/vols[1]
+        trend = "higher" if ratio>1.10 else "lower" if ratio<=.90 else "similar"
+        elevated = risk["grade"] in ("R3","R4")
+        rebound = lc.get("timing_state") in ("early_repair","confirmed_observation","extended_or_continuing")
+        headline = ("Rebound with elevated risk" if rebound and elevated else
+                    "Rebound with higher recent variation" if rebound and trend=="higher" else
+                    "Elevated historical risk" if elevated else
+                    "Recovery history incomplete" if lc.get("history_limited") else
+                    "Rebound observed" if rebound else "Selling pressure" if lc.get("timing_state")=="active_pressure"
+                    else "Price and risk review")
+        add("risk","caution" if elevated or trend=="higher" else "observed","path_review_v1",
+            f"{headline}. {risk['grade']} · Mean 20/63/126 volatility {baseline:.1%}. "
+            f"Recent weighted RMS is {trend} ({rms:.1%} vs {vols[1]:.1%} over 63 returns). "
+            f"Mean daily loss in the worst 5% of 126 returns: {tail:.1%}.")
+    outlook = _d(risk.get("outlook"))
+    if outlook.get("version")==OUTLOOK_VERSION:
+        estimate,reference = finite(outlook.get("annualized_volatility")),finite(outlook.get("reference"))
+        if (risk.get("grade") in ("R1","R2","R3","R4") and outlook.get("status")=="estimated"
+                and estimate and estimate>0 and reference and reference>0
+                and outlook.get("as_of")==e.get("market_as_of") and outlook.get("horizon")==21):
+            gap = 100*(estimate-reference)
+            band = _d(outlook.get("historical_range"))
+            lo,hi = finite(band.get("lower")),finite(band.get("upper"))
+            spread = (f"Historical error range {lo:.1%}–{hi:.1%} (10th–90th percentiles). "
+                      if lo is not None and hi is not None and 0<=lo<hi else "")
+            add("risk","caution" if gap>0 else "observed","model_review_v1",
+                f"Estimated annualized volatility over the next 21 sessions is {estimate:.1%} "
+                f"({gap:+.1f} percentage points versus the trailing average). "
+                f"{spread}Experimental model trained through {outlook['training_end']}. Direction of returns is unknown.")
+        else:
+            add("risk","missing","model_review_v1","Local risk estimate withheld. Check the model cutoff, price history and risk grade.")
+    checks = business.get("checks",[])
+    points = [finite(x.get("score_without_check")) for x in checks]
+    if len(points)==8 and all(x is not None for x in points):
+        add("business","observed","sensitivity_v1",
+            f"Annual health ranges from {min(points):.1f} to {max(points):.1f} out of 100 when leaving out one check at a time.")
+    balance = _d(valuation.get("balance"))
+    targets = _d(valuation.get("analyst_targets"))
+    if balance:
+        label = balance["label"]
+        complete = business.get("status")=="complete"
+        health = str(business.get("label") or "Annual checks complete") if complete else "Annual evidence incomplete"
+        caution = bool(business.get("flags")) or not complete or health not in ("Strong","Sound")
+        if not complete:
+            conclusion = "Fundamentals unresolved"
+        elif caution:
+            conclusion = "Business concerns take priority"
+        elif label=="supportive":
+            conclusion = "Business strength with valuation support"
+        elif label=="stretched":
+            conclusion = "Business strength with valuation pressure"
+        else:
+            conclusion = "Business strength without clear valuation support"
+        analyst = "Firm targets have no weight because coverage or reliability checks failed."
+        if "analysts" in balance["weights"]:
+            without = balance["without_analysts"]
+            impact = (f"Excluding targets gives a {without['label']} reading."
+                      if without["label"]!="insufficient" else "Excluding targets leaves insufficient coverage.")
+            analyst = (f"The weighted target from {targets['count']} firms is ${targets['mean']:.2f} "
+                       f"({targets['gap']:+.1%} vs close). It carries 40% of the assessment. {impact}")
+        health_text = f"Annual health is rated {health}." if complete else "Annual checks are incomplete."
+        z = finite(_d(refs.get("history")).get("log_robust_z"))
+        distance = (" The current P/E is unusually "+("low" if z<0 else "high")+
+                    " relative to its historical dispersion." if z is not None and abs(z)>=3 else "")
+        add("valuation","caution" if caution or label=="stretched" else "observed",
+            "fundamental_review_v1",f"{conclusion}. {health_text} "
+            f"The valuation assessment is {label} ({balance['coverage']:.0%} coverage). {analyst}{distance}")
     return out
+
+def company_readout(p, valuation):
+    """The company tab uses the same generation checks and observations as the brief."""
+    day = _d(p.get("data_spine")).get("completed_market_date")
+    current = current_stock_evidence(_d(p.get("data_spine")),day)
+    base = _base_valuation(p,day,current)
+    detail = _extended_valuation(base,valuation,p,day,current)
+    notes = {x["id"]:x["text"] for x in _signals({"business":_business(p),"valuation":detail})}
+    return [notes[k] for k in ("fundamental_review_v1","sensitivity_v1") if k in notes]
+
 
 def build_evidence(p:dict, *, relative:dict|None=None, valuation:dict|None=None, filed:dict|None=None, business_model:dict|None=None, detail_requested:bool=False)->dict:
     s=_d(p.get("data_spine")); day=s.get("completed_market_date");current=current_stock_evidence(s,day)
@@ -226,6 +323,9 @@ def build_evidence(p:dict, *, relative:dict|None=None, valuation:dict|None=None,
             risk["grade"]=None
             risk["historical_grade_compatible"]=False
             risk["grade_reconciliation"]="Grade withheld: incumbent and raw rubric do not reconcile."
+    risk = _d(_d(market.get("current")).get("risk"))
+    if not risk.get("grade") and risk.get("outlook"):
+        risk["outlook"] = {"status":"unavailable","version":OUTLOOK_VERSION}
     business=_business(p)
     val=_base_valuation(p,day,current)
     # Label source receipts, not model scores. Do not forward arbitrary payload keys.
@@ -236,6 +336,8 @@ def build_evidence(p:dict, *, relative:dict|None=None, valuation:dict|None=None,
        "historical_risk":_risk_reference(market,p),"risk_intelligence":risk_intelligence_context(market,p),"business":business,"valuation":val,"relative":_relative(None,p,day,current),
        "scope_note":"Security-level description only. No position, order, profit or portfolio input; no trade recommendation.",
        "forecast_status":"not_established"}
+    if _d(risk.get("outlook")).get("status")=="estimated":
+        e["forecast_status"]="experimental_volatility_only"
     e["core_evidence_id"]=_hash(e)
     if detail_requested:
         e["relative"]=_relative(relative,p,day,current);e["valuation"]=_extended_valuation(val,valuation,p,day,current)

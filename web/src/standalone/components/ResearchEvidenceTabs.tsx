@@ -3,6 +3,7 @@ import type { EChartsOption } from 'echarts'
 import type { ResearchPayload, ValuationPayload } from '../../lib/api'
 import { EChart } from '../../components/EChart'
 import { FinancialHealthPanel } from './FinancialHealth'
+import { AnalystPanel } from './AnalystPanel'
 import { ValuationPanel } from './ValuationReference'
 import { finite, point, quotePrice, signed, benchmarkName } from '../workbench-evidence'
 
@@ -51,6 +52,11 @@ export function PriceSignalsTab({data,fictional=false}:{data:ResearchPayload;fic
 export function FundamentalsTab({data,valuation,valuationLoading=false,valuationError=false,onRetryValuation,fictional=false}:{data:ResearchPayload;valuation?:ValuationPayload;valuationLoading?:boolean;valuationError?:boolean;onRetryValuation?:()=>void;fictional?:boolean}){
  return <section className="wb-page">
   <Header index="COMPANY EVIDENCE" title="Company & valuation" copy={fictional?"Generated annual statements, filing-format records and valuation comparisons, not real company reports or vendor quotes.":"Separate reported business performance from what the market asks you to pay. Neither determines investment merit alone."}/>
+  {valuation?.company_readout?.length?<section className="wb-panel market-evidence">
+    <span className="wb-index">Fundamental assessment</span>
+    {valuation.company_readout.map(text=><p key={text}>{text}</p>)}
+    <AnalystPanel targets={valuation.analyst_targets}/>
+  </section>:null}
   <FinancialHealthPanel health={data.financial_health} fictional={fictional}/>
   <ValuationPanel target={data.valuation_target} valuation={valuation} loading={valuationLoading} error={valuationError} onRetry={onRetryValuation} fictional={fictional}/>
   {data.instrument_scope!=='full_equity'&&<Empty>Corporate fundamentals and equity valuation are not inferred for funds or unclassified securities.</Empty>}

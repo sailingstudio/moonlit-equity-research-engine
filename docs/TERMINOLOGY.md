@@ -1,6 +1,6 @@
 # Moonlit terminology and compatibility
 
-**Moonlit Equity Research Engine** is the full product name. Use **Moonlit** after the first mention. **Sailing Studio** is the software development brand and product attribution. **Sailing Studio Lab** is reserved for research and experiments, not application, package or API ownership. **Sailing Capital** is the original investment-research context from which Moonlit grew. It is credited as research origin, not software/package/API ownership or a claim of investment performance. Naming does not establish performance, independent data verification, data entitlement or ownership of a registered mark. See [license scope](../LICENSE-SCOPE.md).
+**Moonlit Equity Research Engine** is the full product name. Use **Moonlit** after the first mention. **Sailing Studio** is the software development brand and product attribution. See [license scope](../LICENSE-SCOPE.md).
 
 ## Plain-language financial names
 

@@ -169,6 +169,13 @@ def showcase_inputs():
     history=self_valuation(target,a,events,GENERATED,live_comparison=True)
     history["source"]="Synthetic reported EPS events and fictional USD closes"
     history["note"]="Illustrative reconstructed trailing P/E using generated earnings events; no actual issuer or historical forecast."
+    from src.analyst_targets import target_series
+    policy={f"Demo Research {n}":(weight,()) for n,weight in enumerate([1.25,1.25,.75,.75],1)}
+    calls=[dict(firm=firm, date=f"2026-{month:02d}-10",currency="USD",
+                target=round(price*(1.04+index*.04+(month-7)*.01),2))
+           for index,firm in enumerate(policy) for month in range(7,13)]
+    valuation["analyst_targets"]=target_series(calls,SYMBOL,DATE,price,[],GENERATED,
+        source="Fictional research firms",policy=policy)
     valuation.update(self_history=history,research_generation=GENERATED,market_as_of=DATE)
     assert valuation["status"]=="complete" and history["status"]=="available", (valuation["status"],history["reason"])
     spine={"version":"synthetic-showcase-v1","prepared_at":GENERATED,
@@ -216,6 +223,8 @@ def showcase_inputs():
 
 def build_showcase():
     p,relative,valuation,filed,model=showcase_inputs()
+    from src.research_evidence import company_readout
+    valuation["company_readout"]=company_readout(p,valuation)
     core=build_evidence(p)
     evidence=build_evidence(p,relative=relative,valuation=valuation,filed=filed,business_model=model,detail_requested=True)
     factors=registry()

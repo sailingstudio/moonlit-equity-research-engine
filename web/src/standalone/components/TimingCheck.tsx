@@ -1,3 +1,4 @@
+import type { Targets } from "./AnalystPanel"
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Copy, Download, CheckCircle2 } from 'lucide-react'
@@ -22,7 +23,7 @@ export type Evidence={
   market:Market;historical_risk?:Historical;risk_intelligence?:RiskIntelligence;business_model?:BusinessModel;
   changes:{status:string;comparisons?:Record<string,{as_of:string;return20_delta?:number|null;depth126_delta?:number|null;vol63_delta?:number|null;grade_previous?:string|null;grade_current?:string|null;lifecycle_previous?:string|null;lifecycle_current?:string|null}>;note?:string};
   relative:{status:string;reason?:string;proxy?:string|null;reference_detail?:{group_label?:string;proxy_scope?:string;caveat?:string;proxy_source?:string;peers?:string[]};market?:{industry_excess20?:number|null;industry_return20?:number|null}|null};
-  valuation:{status:string;trailing_pe?:number|null;forward_pe?:number|null;references?:Record<string,Ref>;detail_status?:string;detail_reason?:string;reason?:string;group?:string;group_caveat?:string;peer_receipts?:Array<{ticker:string;status:string;trailing?:number|null;forward?:number|null;quote_session?:string|null}>};
+  valuation:{analyst_targets?:Targets;status:string;trailing_pe?:number|null;forward_pe?:number|null;references?:Record<string,Ref>;detail_status?:string;detail_reason?:string;reason?:string;group?:string;group_caveat?:string;peer_receipts?:Array<{ticker:string;status:string;trailing?:number|null;forward?:number|null;quote_session?:string|null}>};
   business:{status:string;label?:string;period?:string|null;checks_available?:number;checks_total?:number;reason?:string;flags?:Array<{title:string;severity:string}>};
   filed_context?:Filed;observations:Observation[];detail_requested:boolean;scope_note:string;forecast_status:string;
 }

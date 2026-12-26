@@ -3,7 +3,9 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import os
 import pandas as pd
+from src.range_risk import attach_outlook
 import numpy as np
 from src.market_evidence import compute_market as compute_market_evidence, unavailable_market as unavailable_market_evidence
 from src.yahoo_transport import yahoo_history
@@ -318,6 +320,7 @@ def _build_research_payload(ticker: str, period: str, *, completed_cache_refresh
         market_evidence=compute_market_evidence(data.prices,benchmarks,spine,instrument_scope=scope,currency=str(data.info.get("currency") or "").upper())
     except (ValueError,KeyError,TypeError,IndexError,ArithmeticError,AttributeError,ImportError):
         market_evidence=unavailable_market_evidence(spine,reason="Verified security evidence could not be computed.")
+    attach_outlook(market_evidence, data.prices, benchmarks.get("SPY"), os.getenv("MOONLIT_RISK_MODEL"))
     common = {
         "second_gate_market":market_evidence,
         "financial_health":health,
