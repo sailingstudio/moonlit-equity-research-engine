@@ -49,3 +49,77 @@ print(consensus(events, "2026-11-30", policy=policy, profiles=profiles))
 ```
 
 Profiles match the firm and exact analyst name and require a source and validity dates covering publication. An operator can assign 1.10 for a documented record or 0.95 for a limited record, and a 1.02 adjustment for verified relevant training. Explicitly sourced high or low conviction adjusts by 1.05 or 0.95. Do not infer conviction from price gaps or grades. Unverified or absent inputs default to 1.00. The adapter does not invent biographies, infer individual ability from school names, or infer conviction from firm reputation. These small, optional priors are uncalibrated. Inspect the selected rows, factors, source, retrieval date and sensitivity in the Evidence Passport. Keep private profiles and their exported records private.
+
+## Analyst Intelligence (research reference)
+
+The optional additional detail lane now exposes a broad recency-only consensus,
+separate from the existing selected-institution balance. It uses the same
+six-calendar-month age, 90-day half-life, 45% concentration, three-firm,
+effective-count 2.5, 20% dispersion and directional leave-one-out safeguards.
+The research-only, versioned exclusion registry is **disabled by default**.
+No institutions or individuals are bundled in the public preference registry.
+To opt in with a private local configuration, set
+`MOONLIT_ENABLE_RESEARCH_EXCLUSIONS=1` and
+`MOONLIT_RESEARCH_EXCLUSIONS_FILE` to an operator-owned JSON file outside the
+repository before starting the local server. Example (fictional names only):
+
+```json
+{"version":"local-example-v1","enabled":true,"institutions":["Example Research LLC","Example Research"],"analysts":["Demo Researcher"]}
+```
+
+Include the exact verified aliases you wish to match, not speculative
+substring matches. No remote or HTTP-provided paths are supported. Invalid or
+missing enabled configuration withholds the research lane without changing
+production valuation or guessing a preference. Remove the opt-in flag and
+restart to restore broad coverage. A private Python caller may also supply a
+versioned registry to the calculation function. The selected state and hash
+are recorded; keep the local configuration private.
+It is a preference, not a finding of inferior research or misconduct. Latest excluded or withdrawn targets do not revive older
+calls. Unavailable individual analyst identity remains unknown. Excluded and otherwise withheld latest observations
+are retained with zero weight and a reason for auditing. There is no separate sentiment
+vote inferred from target-price premiums.
+
+The half-premium reference is `P + 0.5 * (T - P)`, where P is the matched
+completed-session native close and T is the eligible broad recency consensus.
+A three-quarter premium reference is also available for sensitivity.
+A retrospective research check found lower average absolute target-price error
+for half-premium on a selected independent-stock cohort, but this transformation
+preserves the ordering of target premiums and does not establish improved
+investment decisions or future forecasting performance. It remains a conditional
+same-listing research reference, not fair value. The provider does not reliably
+supply an independently verified target currency/share basis; explicit
+currency mismatches and targets predating the last split are rejected.
+Do not treat the derived reference as a forecast or execute a trade from it.
+
+The earnings lane reads the pinned yfinance earningsTrend module using the
+existing bounded provider transport. The normalized public dataframes omit
+fiscal dates, accounting methodology and currency, so the version-pinned adapter
+reads those fields from its underlying response and fails closed if unavailable.
+Each response carries structured `expectations.diagnostics` with a bounded
+kind, message, missing metadata fields, and the explicit reason a next-FY
+P/E is withheld. The adapter distinguishes an unavailable interface, typed
+permission/rate/transient failures, an open request gate, response shape and
+parse errors, and missing metadata. The pinned library may suppress an HTTP
+error and return an empty response; that is identified as unclassified, not
+fabricated into a known rate-limit or permission error. No alternative
+endpoint is attempted.
+Two positive comparable annual estimates with at least two contributors each
+yield conditional same-provider FY0-to-FY1 growth. Explicit currency, accounting
+basis and share-unit alignment are required for a verified EPS/price join.
+The provider lookback fields are reported in a current response; they are not
+independent historical snapshots. They are never backfilled as dated evidence
+known at the completed market close. A missing or mismatched share unit
+withholds the next-fiscal-year multiple. Current quote profiles contain no
+trusted listing-share denominator for this join, so this lane deliberately
+withholds the ratio in live production data, even when both currency labels
+match. A provider share label alone is insufficient to identify an ADR ratio
+or share-class denominator. The existing provider-forward P/E remains
+separate and unaffected. Growth is not actual reported earnings.
+
+The existing financial health, selected-firm valuation balance and Verdict
+remain unchanged. Both the Human Gateway and the existing full-detail SDK/MCP
+read return these exact observations under `valuation.analyst_intelligence`.
+The Evidence Passport records the lane's own version and same-generation identity.
+Older receipts remain readable; a new public-source identity v2 records both
+additional implementation files. No raw research archives or personal data are
+distributed. The offline example is generated from fictional inputs.

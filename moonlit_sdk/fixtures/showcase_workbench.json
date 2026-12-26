@@ -16131,6 +16131,163 @@
       "signal": "above",
       "gap": 0.14000094074578162
     },
+    "analyst_intelligence": {
+      "version": "moonlit-analyst-intelligence-v1",
+      "ticker": "DEMO-E",
+      "market_as_of": "2026-12-24",
+      "research_generation": "2026-12-25T01:00:00+00:00",
+      "targets": {
+        "status": "conditional_reference",
+        "reason": "Listing-unit assumption; not a verified target currency/share basis.",
+        "count": 4,
+        "firms": [
+          {
+            "firm": "Demo Research 1",
+            "date": "2026-12-10",
+            "target": 101.49,
+            "age": 14,
+            "explicit_currency": false,
+            "analyst_identity_available": false,
+            "weight": 0.24999999999999997
+          },
+          {
+            "firm": "Demo Research 2",
+            "date": "2026-12-10",
+            "target": 105.22,
+            "age": 14,
+            "explicit_currency": false,
+            "analyst_identity_available": false,
+            "weight": 0.24999999999999997
+          },
+          {
+            "firm": "Demo Research 3",
+            "date": "2026-12-10",
+            "target": 108.94,
+            "age": 14,
+            "explicit_currency": false,
+            "analyst_identity_available": false,
+            "weight": 0.24999999999999997
+          },
+          {
+            "firm": "Demo Research 4",
+            "date": "2026-12-10",
+            "target": 112.66,
+            "age": 14,
+            "explicit_currency": false,
+            "analyst_identity_available": false,
+            "weight": 0.24999999999999997
+          }
+        ],
+        "excluded": [],
+        "withheld": [
+          {
+            "firm": "Demo Research 5",
+            "date": "2026-12-15",
+            "weight": 0.0,
+            "reason": "withdrawn_latest_observation",
+            "observations": [
+              {
+                "target": null,
+                "currency": "USD"
+              }
+            ]
+          }
+        ],
+        "outside_window_counts": {},
+        "registry_version": "local-research-exclusions-v1",
+        "registry_enabled": false,
+        "registry_sha256": "fcc8a274d61a9d2423e37d1fccbddddde124db43976a44a942fb65b9dcefcb0e",
+        "registry_basis": "Optional configurable research preference; not a finding of misconduct or inferior forecasting.",
+        "method": "recency90-capped",
+        "currency": "USD",
+        "unit_status": "provider_listing_assumption",
+        "raw_consensus": 107.07749999999999,
+        "matp_half_premium": 100.09435851141023,
+        "matp_threequarter_premium": 103.58592925570511,
+        "score_effect": false,
+        "directional_consensus": null,
+        "directional_consensus_reason": "Dated target premiums are not rating-direction votes.",
+        "median": 107.08,
+        "range_min": 101.49,
+        "range_max": 112.66,
+        "dispersion": 0.03476453970255189,
+        "effective_n": 4.000000000000001,
+        "without_min": 105.21666666666665,
+        "without_max": 108.93999999999998,
+        "analyst_identity_count": 0,
+        "explicit_currency_count": 0,
+        "raw_premium": 0.14999570861324374,
+        "interpretation": "Sensitivity to historical calibration, not fair value, return probability or new ranking information.",
+        "close": 93.1112170228205,
+        "source": "Fictional research firms",
+        "retrieved_at": "2026-12-25T01:00:00+00:00"
+      },
+      "expectations": {
+        "status": "observed_estimates",
+        "reason": "",
+        "retrieved_at": "2026-12-25T01:00:00+00:00",
+        "source": "Fictional earnings estimates",
+        "vintage": "current_response_not_historical_snapshot",
+        "periods": [
+          {
+            "period": "0y",
+            "fiscal_end": "2026-12-31",
+            "eps": 4.0,
+            "analyst_count": 4,
+            "currency": "USD",
+            "methodology": "nongaap",
+            "share_basis": null,
+            "revisions": []
+          },
+          {
+            "period": "+1y",
+            "fiscal_end": "2027-12-31",
+            "eps": 4.6,
+            "analyst_count": 3,
+            "currency": "USD",
+            "methodology": "nongaap",
+            "share_basis": null,
+            "revisions": [
+              {
+                "days_ago": 7,
+                "reported_eps": 4.55,
+                "change": 0.01098901098901095
+              },
+              {
+                "days_ago": 30,
+                "reported_eps": 4.5,
+                "change": 0.022222222222222143
+              },
+              {
+                "days_ago": 60,
+                "reported_eps": 4.65,
+                "change": -0.010752688172043112
+              },
+              {
+                "days_ago": 90,
+                "reported_eps": 4.8,
+                "change": -0.04166666666666674
+              }
+            ]
+          }
+        ],
+        "growth": 0.1499999999999999,
+        "growth_status": "conditional_same_provider",
+        "market_multiple": null,
+        "multiple_status": "unavailable",
+        "diagnostics": {
+          "kind": "missing_eps_metadata",
+          "message": "Fictional EPS observations omit a verified share basis.",
+          "missing_eps_metadata": [
+            "0y.share_basis",
+            "+1y.share_basis"
+          ],
+          "market_multiple_reason": "Next-fiscal-year P/E withheld: no trusted quote share basis is available for comparison with the EPS share basis."
+        }
+      },
+      "score_effect": false,
+      "production_score_eligible": false
+    },
     "self_history": {
       "version": "moonlit-self-valuation-live-v2-inclusive-band",
       "comparison_policy": {

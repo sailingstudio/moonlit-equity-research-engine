@@ -32,6 +32,10 @@ def test_full_harness_retains_new_method_contracts_without_core_change(monkeypat
          "peers":[],"self_history":{"version":LIVE_HISTORY_VERSION,
            "comparison_policy":{"threshold":BAND,"inclusive_boundary_epsilon":BAND_BOUNDARY_EPSILON},
            "status":"available","class":"below"}}
+    from src.analyst_intelligence import assemble
+    val["analyst_intelligence"]=assemble(ticker=p["ticker"],session=day,generation=gen,
+        targets={"status":"conditional_reference","raw_consensus":120.0,"matp_half_premium":110.0},
+        expectations={"status":"observed_estimates","growth":0.1})
     monkeypatch.setattr(service,"research_payload",lambda _:deepcopy(p))
     monkeypatch.setattr(service,"revalidate_market_date",lambda p:p)
     monkeypatch.setattr(service,"relative_for_snapshot",lambda *a:deepcopy(rel))
@@ -52,6 +56,8 @@ def test_full_harness_retains_new_method_contracts_without_core_change(monkeypat
     assert "history_comparison_method" not in core["evidence"]["valuation"]
     assert "peer_comparison_method" not in core["evidence"]["valuation"]
     assert "method_context" not in core["evidence"]["relative"]
+    assert full["evidence"]["valuation"]["analyst_intelligence"]==val["analyst_intelligence"]
+    assert "analyst_intelligence" not in core["evidence"]["valuation"]
     changed=deepcopy(full)
     changed["evidence"]["valuation"]["peer_comparison_method"]["threshold"]=0.3
     with pytest.raises(VerificationError):

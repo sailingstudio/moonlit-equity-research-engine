@@ -1,8 +1,24 @@
 # Release status
 
-**Moonlit Equity Research Engine · 5.2.0 source edition.**
+**Moonlit Equity Research Engine · 5.3.0 source edition.**
 
 Moonlit is a reproducible security evidence engine, not a financial-data subscription, personalized investment service, or validated predictor.
+
+## Changes in 5.3.0 — Analyst Intelligence
+
+- Independent recency-weighted target price observations, institutional coverage, dispersion and leave-one-out checks. Half-premium and three-quarter-premium sensitivity are conditional research references, not fair value or probabilities.
+- Annual current-vintage earnings expectations and provider response lookback revisions, with explicit provenance and withheld estimates for missing verified share-unit comparisons.
+- Three visual research instruments in Company & Valuation and the same structured evidence in the optional full-detail HTTP, SDK, CLI and MCP response.
+- Public exclusion preferences are empty and off by default. Local opt-in requires an operator-owned private configuration. No private research protocols or raw provider data are included.
+- Existing valuation balance, financial health, core evidence semantics and Verdict remain unchanged. P2 scoring work is not included.
+
+### 5.3.0 acceptance
+
+- 435 automated Python tests passed on Linux with one upstream Starlette deprecation warning. The locked frontend installation, TypeScript compilation, production build and 10 Workbench browser scenarios passed.
+- An independent release check reproduced 12 browser scenarios across 1440-, 390- and 320-pixel widths with no external requests, page exceptions or document overflow; local HTTP, SDK, CLI and MCP full-detail parity was verified using generated upstream inputs and explicit provider/detail opt-ins.
+- Five prior 5.2.0 Evidence Passports remained verifiable; their exact core evidence preimages and existing numerical valuation/financial health observations remained unchanged. Five regenerated fictional receipts match the 5.3.0 selected source bytes.
+- The public preference registry is empty; explicit local opt-in accepts only a bounded, versioned private configuration. Invalid config safely withholds the research lane. Private names and protocols were not bundled in source or build artifacts.
+- The annual EPS adapter uses the pinned yfinance 1.2.1 private earningsTrend interface with sanitized failure diagnostics. Current-vintage lookbacks are not historical forecast snapshots; missing verified quote share basis withholds next-fiscal-year P/E. No new empirical forecasting or investment-performance advantage is claimed.
 
 ## Changes in 5.2.0
 
@@ -31,7 +47,7 @@ The [offline study](METHODOLOGY.md#offline-study) compares classification and ri
 ## Included
 
 - Local browser workbench with fictional-first onboarding and five generated cases, including a complete operating-company example. Initial Watchlist security identifiers are examples only. No automatic market-provider request on initial navigation. The default Yahoo provider is available through the normal search workflow: the first real query includes an explicit rights acknowledgment, with a session-only Workbench permission separate from the isolated agent service. No market data is fetched until the operator explicitly submits the authorized research request.
-- Dependency-free Python SDK and CLI 5.2.0 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
+- Dependency-free Python SDK and CLI 5.3.0 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
 - Dated, separate market and business observations, explicit missing evidence, opt-in completed-bar cache and separately opt-in persistent observation history.
 - Native OHLC geometry and explicit instrument identity checks; validated provider-facing ticker inputs; bounded local state and navigation generation checks.
 - No actual market-derived cohort reference data, historical research datasets or aggregate tables are bundled. Risk bands and other current observations do not depend on them.

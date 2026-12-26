@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from moonlit_sdk import load_demo, verify_source
 from moonlit_sdk.passport import build_passport, VerificationError
-from moonlit_sdk.engine_sources import PUBLIC_ENGINE_FILES, PRIVATE_REFERENCE_FILES
+from moonlit_sdk.engine_sources import PUBLIC_ENGINE_FILES, PUBLIC_ENGINE_FILES_V1, PRIVATE_REFERENCE_FILES
 from src.risk_intelligence import historical_reference
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,6 +28,11 @@ def test_public_source_cannot_be_mislabeled_as_old_private_identity():
     engine=deepcopy(demo["passport"]["manifest"]["engine"])
     engine.pop("source_identity_version")
     engine.pop("historical_cohort_distribution")
+    # V2 includes additional paths not in a legacy private identity, so reject
+    # the mislabeled manifest rather than silently compare against v1.
+    with pytest.raises(VerificationError):
+        verify_source(_change_engine(demo,engine),ROOT)
+    engine["source_sha256"]={k:v for k,v in engine["source_sha256"].items() if k in PUBLIC_ENGINE_FILES_V1}
     result=verify_source(_change_engine(demo,engine),ROOT)
     assert result["status"]=="selected_source_differs"
     assert set(PRIVATE_REFERENCE_FILES) <= set(result["missing"])

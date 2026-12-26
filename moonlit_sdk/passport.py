@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from .engine_sources import ENGINE_FILES, LEGACY_ENGINE_FILES, PUBLIC_ENGINE_FILES, PUBLIC_IDENTITY_VERSION
+from .engine_sources import ENGINE_FILES, LEGACY_ENGINE_FILES, PUBLIC_ENGINE_FILES, PUBLIC_IDENTITY_VERSION, PUBLIC_ENGINE_FILES_V1, PUBLIC_IDENTITY_VERSION_V1
 from typing import Any, Mapping
 
 PASSPORT_VERSION = 'moonlit-evidence-passport-v1'
@@ -20,7 +20,7 @@ FULL_ONLY_BY_EVIDENCE = {
     'second-gate-evidence-v4': {'filed_context','business_model'},
 }
 SELECTED_ONLY = {'core_evidence_id','observations','detail_requested'}
-VALUATION_DETAIL_KEYS={'analyst_targets','balance','detail_status','detail_reason','group','reference_version','group_caveat','peer_receipts','historical_reference_status','historical_reference_reason','peer_comparison_method','history_comparison_method'}
+VALUATION_DETAIL_KEYS={'analyst_intelligence','analyst_targets','balance','detail_status','detail_reason','group','reference_version','group_caveat','peer_receipts','historical_reference_status','historical_reference_reason','peer_comparison_method','history_comparison_method'}
 
 class VerificationError(ValueError):
     """Evidence is unverified, unsupported or internally inconsistent."""
@@ -123,6 +123,12 @@ def verify_bundle(bundle: Mapping) -> dict:
             _require(set(core_val)<=set(value) and set(value)-set(core_val)<=VALUATION_DETAIL_KEYS, 'Unexpected/missing valuation fields')
             for k,v in core_val.items():
                 if k!='references': _require(_eq(v,value[k]), f'Base valuation fact changed: {k}')
+            if 'analyst_intelligence' in value:
+                intelligence=_mapping(value['analyst_intelligence'],'analyst intelligence')
+                for k,field in (('ticker','ticker'),('market_as_of','market_as_of'),('research_generation','research_generation')):
+                    _require(intelligence.get(k)==core.get(field), f'Analyst intelligence identity mismatch: {k}')
+                _require(intelligence.get('score_effect') is False and intelligence.get('production_score_eligible') is False,
+                         'Analyst intelligence must be research-only')
             rel=_mapping(selected.get('relative'),'relative evidence')
             if rel.get('status') in ('observed','partial'):
                 _require(rel.get('date')==core.get('market_as_of'),'Relative evidence mismatch')
@@ -178,6 +184,10 @@ def verify_source(bundle: Mapping, source_root: str | Path) -> dict:
         if not recorded <= set(PUBLIC_ENGINE_FILES) or engine.get('historical_cohort_distribution') != 'not_included':
             raise VerificationError('Unsupported source identity name')
         source_files=PUBLIC_ENGINE_FILES
+    elif engine.get('source_identity_version') == PUBLIC_IDENTITY_VERSION_V1:
+        if not recorded <= set(PUBLIC_ENGINE_FILES_V1) or engine.get('historical_cohort_distribution') != 'not_included':
+            raise VerificationError('Unsupported source identity name')
+        source_files=PUBLIC_ENGINE_FILES_V1
     elif engine.get('source_identity_version') is not None:
         raise VerificationError('Unsupported source identity name')
     elif recorded==legacy:

@@ -176,6 +176,21 @@ def showcase_inputs():
            for index,firm in enumerate(policy) for month in range(7,13)]
     valuation["analyst_targets"]=target_series(calls,SYMBOL,DATE,price,[],GENERATED,
         source="Fictional research firms",policy=policy)
+    from src.analyst_intelligence import target_intelligence, annual_expectations, assemble
+    synthetic_targets=target_intelligence(calls+[
+        {"firm":"Demo Research 5","date":"2026-12-15","currency":"USD","target":None,"withdrawn":True}
+        ],session=DATE,spot=price)
+    synthetic_targets.update(close=price,source="Fictional research firms",retrieved_at=GENERATED)
+    synthetic_eps=annual_expectations({"defaultMethodology":"nongaap","trend":[
+        {"period":"0y","endDate":"2026-12-31","earningsEstimate":{"avg":4., "numberOfAnalysts":4,"earningsCurrency":"USD"}},
+        {"period":"+1y","endDate":"2027-12-31","earningsEstimate":{"avg":4.60,"numberOfAnalysts":3,"earningsCurrency":"USD"},
+         "epsTrend":{"current":4.60,"7daysAgo":4.55,"30daysAgo":4.50,"60daysAgo":4.65,"90daysAgo":4.80,"epsTrendCurrency":"USD"}}]},retrieved_at=GENERATED)
+    synthetic_eps.update(source="Fictional earnings estimates",diagnostics={
+        "kind":"missing_eps_metadata","message":"Fictional EPS observations omit a verified share basis.",
+        "missing_eps_metadata":["0y.share_basis","+1y.share_basis"],
+        "market_multiple_reason":"Next-fiscal-year P/E withheld: no trusted quote share basis is available for comparison with the EPS share basis."})
+    valuation["analyst_intelligence"]=assemble(ticker=SYMBOL,session=DATE,generation=GENERATED,
+        targets=synthetic_targets,expectations=synthetic_eps)
     valuation.update(self_history=history,research_generation=GENERATED,market_as_of=DATE)
     assert valuation["status"]=="complete" and history["status"]=="available", (valuation["status"],history["reason"])
     spine={"version":"synthetic-showcase-v1","prepared_at":GENERATED,

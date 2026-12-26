@@ -138,6 +138,14 @@ def _extended_valuation(base,v,p,day,current):
                  (targets.get("currency")=="USD" and finite(t.get("price")) is not None
                   and targets.get("close")==t.get("price")==_d(p.get("valuation_target")).get("price")))):
         method["analyst_targets"] = deepcopy(targets)
+    intelligence = _d(v.get("analyst_intelligence"))
+    if (intelligence.get("version") == "moonlit-analyst-intelligence-v1"
+        and intelligence.get("ticker") == p.get("ticker")
+        and intelligence.get("market_as_of") == day
+        and intelligence.get("research_generation") == p.get("fetched_at")
+        and intelligence.get("score_effect") is False
+        and intelligence.get("production_score_eligible") is False):
+        method["analyst_intelligence"] = deepcopy(intelligence)
     method["balance"] = valuation_balance(refs,method.get("analyst_targets",{}))
     return {**base,"detail_status":v.get("status"),"references":refs,"group":group.get("name"),
             "reference_version":v.get("reference_version"),"group_caveat":group.get("caveat"),"peer_receipts":peers,

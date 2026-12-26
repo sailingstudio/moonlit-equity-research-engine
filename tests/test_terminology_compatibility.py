@@ -149,7 +149,7 @@ def test_source_hashes_identify_canonical_modules_not_compatibility_wrappers(tmp
     assert not ({"src/second_gate.py","src/second_gate_market.py","src/second_gate_factors.py",
                   "server/second_gate_service.py","src/second_gate_risk_context.json"} & set(sources))
     assert verify_source(p,ROOT)["status"]=="selected_source_matches"
-    assert p["passport"]["manifest"]["engine"]["source_identity_version"]=="moonlit-public-source-v1"
+    assert p["passport"]["manifest"]["engine"]["source_identity_version"]=="moonlit-public-source-v2"
     assert "src/historical_risk_reference.json" not in sources and "src/risk_intelligence_context.json" not in sources
     # An archived receipt still parses as the original source generation. Its
     # source identities must not falsely claim to match the changed checkout.

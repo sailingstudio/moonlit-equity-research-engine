@@ -112,3 +112,16 @@ MCP annotations are hints, not permission enforcement. Offline tools are read-on
 3. Consider caller-supplied, lawfully obtained raw market inputs as a first-class offline compute path (current fixtures do not provide a polished general offline input contract). Only if demonstrated need warrants it should we support authenticated remote MCP / HTTPS: isolated API, verified data rights, per-tenant credentials & quotas, scoped access, request/retention budgets and explicit owner approval. Do not expose the full workbench. A public registry is an optional later distribution channel, not the research objective.
 
 References: [MCP tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [MCP transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports), [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), [registry](https://modelcontextprotocol.io/registry/about), [OpenAPI](https://spec.openapis.org/oas/v3.1.2.html), [OpenAI function tools](https://developers.openai.com/api/docs/guides/function-calling), [OpenAI MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), [Gemini function calling](https://aistudio.google.com/docs/function-calling). Applicable client capability depends on host and version.
+
+### Optional Analyst Intelligence
+
+When full detail is enabled, inspect
+`passport_bundle.evidence.valuation.analyst_intelligence` (when present).
+It carries separately dated target observations, conditional half-premium
+and three-quarter-premium sensitivity references, firm coverage and dispersion,
+current-vintage annual EPS and provider-reported lookback revisions.
+The `score_effect: false` and `production_score_eligible: false` flags are
+intentional. Missing means unavailable; no current-vintage estimate is treated
+as historical point-in-time evidence. For an offline example use
+`moonlit_demo` with `case: "showcase"`. Use the same typed security read for
+real data; no additional tool or permission is introduced.

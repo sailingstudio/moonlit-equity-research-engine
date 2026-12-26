@@ -29,7 +29,7 @@ Start with these questions: how far is the stock from its rolling high? Is its o
 | Did the rebound hold? | **Market & risk** overlays chronological lifecycle states on the adjusted-price path and separates the fixed episode peak from the rolling 126-close high. |
 | Has risk changed? | **Market & risk** separates historical risk bands from the optional, locally trained volatility estimate. Inspect the estimate, empirical error range and additive feature contributions. |
 | What followed similar market conditions? | **[Historical patterns](docs/HISTORICAL-PATTERNS.md)** queries a user-authorized local historical dataset for conditional return distributions, downside and individual event paths. The fictional example works offline. The separate [entry timing lab](docs/STRATEGY-LAB.md) compares frozen hypothetical policies using matched execution assumptions and costs. |
-| What supports the valuation? | **Company & valuation** shows dated financial checks, peer and historical P/E, and eligible firm targets with their weights, plus editable earnings/multiple scenarios. |
+| What supports the valuation? | **Company & valuation** shows dated financial checks, peer and historical P/E, and eligible firm targets with their weights, broad analyst consensus and a separate conditional calibration reference, dated earnings expectations, plus editable earnings/multiple scenarios. |
 | Can I check a claim? | **Evidence Passport** records the measurements, dates, source details and calculation versions in JSON. |
 
 <details>
@@ -68,13 +68,15 @@ A trained volatility model and its matching validation report can be configured 
 *Four fictional peers and 36 fictional historical month-end P/E observations use the production comparison methods. The example also includes all eight financial health checks and six dated filing-format metrics. These are not actual issuer filings.*
 
 ![Selected analyst targets and firm weights for the generated miniature case.](docs/media/analyst-targets.png)
+
+![Analyst Intelligence: separate calibration reference, target distribution, earnings expectations and revisions using generated fictional inputs.](docs/media/analyst-intelligence.png)
 </details>
 
 ## Research-derived methods
 
 Moonlit keeps the original peak fixed while a pullback unfolds. Two shares can finish 19% below their highs on different paths. A move from 100 to 90 to 81 is a continuing decline. A move from 100 to 80 to 90 to 81 includes a failed rebound. The [replay code](src/market_evidence.py) tracks that distinction using only information available at each close.
 
-The [local volatility model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the price path. Its optional locally trained estimate is inspectable alongside six simpler comparisons, an empirical historical error range and additive feature contributions. The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. An analyst revision can change the valuation assessment while those accounts stay the same.
+The [local volatility model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the price path. Its optional locally trained estimate is inspectable alongside six simpler comparisons, an empirical historical error range and additive feature contributions. The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. The existing selected-firm valuation assessment remains independent. Analyst Intelligence separately shows the recency-only consensus, half-premium and three-quarter-premium sensitivity, annual EPS estimates, revisions and eligibility reasons; these research references do not change the valuation balance or Verdict.
 
 For independent testing, [run the offline study](docs/METHODOLOGY.md#offline-study) on your own daily data. It compares price stages and risk measurements against common baselines on later dates. The project makes no claim of excess returns.
 

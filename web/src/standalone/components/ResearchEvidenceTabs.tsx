@@ -4,6 +4,7 @@ import type { ResearchPayload, ValuationPayload } from '../../lib/api'
 import { EChart } from '../../components/EChart'
 import { FinancialHealthPanel } from './FinancialHealth'
 import { AnalystPanel } from './AnalystPanel'
+import { AnalystIntelligencePanel } from './AnalystIntelligence'
 import { ValuationPanel } from './ValuationReference'
 import { ValuationSensitivity } from './ValuationSensitivity'
 import { finite, point, quotePrice, signed, benchmarkName } from '../workbench-evidence'
@@ -63,6 +64,7 @@ export function FundamentalsTab({data,valuation,valuationLoading=false,valuation
     {valuation.company_readout.map(text=><p key={text}>{text}</p>)}
     <AnalystPanel targets={valuation.analyst_targets}/>
   </section>:null}
+  <AnalystIntelligencePanel data={valuation?.analyst_intelligence} fictional={fictional}/>
   {data.instrument_scope!=='full_equity'&&<Empty>Corporate fundamentals and equity valuation are not inferred for funds or unclassified securities.</Empty>}
  </section>
 }

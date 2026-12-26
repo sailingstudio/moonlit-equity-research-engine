@@ -4,6 +4,8 @@ from __future__ import annotations
 import yfinance as yf
 import pandas as pd
 from src.analyst_targets import target_series, yahoo_events, VERSION as TARGET_VERSION
+from src.analyst_intelligence import target_intelligence, assemble, local_research_registry, research_event_currency_status
+from server.analyst_intelligence_service import earnings_reference
 from src.market_hours import _calendar
 from src.research_evidence import company_readout
 from src.data_provider import normalize_ticker
@@ -52,15 +54,15 @@ def own_reference(ticker:str,session:str,target:dict)->dict:
         return empty_history("Historical reported EPS or native prices unavailable.",live_comparison=True)
 
 
-def analyst_reference(ticker, session, target):
+def _analyst_references(ticker, session, target):
     missing = dict(version=TARGET_VERSION,ticker=ticker,as_of=session,status="unavailable",
                    source="Yahoo Finance via yfinance",weight=0.,reason="Firm-level targets unavailable.")
     if target.get("quote_currency") != "USD" or target.get("ticker") != ticker:
-        return missing
+        return missing, None
     try:
         feed = yahoo_call(lambda: yf.Ticker(ticker).upgrades_downgrades)
         if feed.empty or not {"Firm","currentPriceTarget"}.issubset(feed.columns):
-            return missing
+            return missing, None
         # A separate listing-history check guards against pre-split price targets.
         bars = yahoo_history(ticker,period="2y")
         idx = pd.DatetimeIndex(bars.index).tz_localize(None).normalize()
@@ -69,12 +71,31 @@ def analyst_reference(ticker, session, target):
         expected = _calendar("XNYS").sessions_in_range(start,session)
         actions = actions.reindex(expected)
         if actions.isna().any() or (actions<0).any():
-            return {**missing,"reason":"Incomplete split coverage."}
+            return {**missing,"reason":"Incomplete split coverage."}, None
         splits = [str(d.date()) for d in actions[actions>0].index]
-        return target_series(yahoo_events(feed,session),ticker,session,target["price"],splits,
-                             utc_now(),source=missing["source"])
+        events = yahoo_events(feed,session)
+        retrieved = utc_now()
+        production = target_series(events,ticker,session,target["price"],splits,retrieved,source=missing["source"])
+        try:
+            research_events = research_event_currency_status(feed,session,events)
+            registry = local_research_registry()
+            research = target_intelligence(research_events,session=session,spot=target["price"],
+                                           splits=splits,registry=registry)
+            research.update(retrieved_at=retrieved, source=missing["source"], as_of=session,
+                            close=target["price"], split_coverage="verified")
+        except ValueError:
+            research = {"status": "unavailable", "reason": "Research reference unavailable; verify the local research configuration and eligible data.",
+                        "score_effect": False, "count": 0}
+        except Exception:
+            research = None
+        return production, research
     except Exception:
-        return missing
+        return missing, None
+
+
+def analyst_reference(ticker, session, target):
+    """Existing selected-firm contract, kept byte-compatible."""
+    return _analyst_references(ticker,session,target)[0]
 
 
 def valuation_payload(ticker:str)->dict:
@@ -108,7 +129,8 @@ def _valuation_payload(ticker:str,generation:str,session:str|None,p:dict)->dict:
         return _result(t,{},group,empty_history("Matched completed equity quote unavailable.",live_comparison=True))
     # The independent historical task must not wait for peer work while holding
     # a source-pool slot; bounded source tasks are all scheduled here.
-    analyst=source_task(analyst_reference,ticker,session,t)
+    analyst=source_task(_analyst_references,ticker,session,t)
+    earnings=source_task(earnings_reference,ticker,t)
     historical=source_task(own_reference,ticker,session,t) if t.get("trailing") is not None else None
     groups={**GROUPS,**EXTRA_GROUPS}
     tasks={s:source_task(peer_quote,s,session) for s in peer_members(groups[group][1],ticker)} if group else {}
@@ -118,4 +140,14 @@ def _valuation_payload(ticker:str,generation:str,session:str|None,p:dict)->dict:
         except Exception:result[s]={"ticker":s,"status":"unavailable","reason":"Reference read failed."}
     try:history=historical.result() if historical else empty_history("Positive validated current trailing P/E unavailable.",live_comparison=True)
     except Exception:history=empty_history("Historical reference read failed.",live_comparison=True)
-    return {**_result(t,result,group,history),"analyst_targets":analyst.result()}
+    try:
+        production, research = analyst.result()
+    except Exception:
+        production, research = {}, None
+    try:
+        forward = earnings.result()
+    except Exception:
+        forward = None
+    return {**_result(t,result,group,history),"analyst_targets":production,
+            "analyst_intelligence":assemble(ticker=ticker,session=session,generation=generation,
+                                             targets=research,expectations=forward)}

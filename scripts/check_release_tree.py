@@ -25,6 +25,7 @@ FROZEN_SHA256 = {
 # Binary assets are reviewed separately; pin the accepted files so additions or
 # replacements require review instead of being silently skipped.
 REVIEWED_BINARY_SHA256 = {
+    "docs/media/analyst-intelligence.png": "40573ff362a431b5724ef63c78f616222b0181d7b94bcaa50c06588669403a31",
     "docs/media/risk-intelligence.png": "85ad6ca54a958899af8bde7700cacfe2f5f7259aaf302ece512f5ab2b827ce4c",
     "docs/media/financial-health.png": "d0824007e2f133eaa34b23768ef1556a730c9201c684dd65ca0650b5d4ab81ba",
     "docs/media/analyst-targets.png": "fd840cac3e142bfb9ff14b22f8e807a0ea88677cc3d938dc4e871a48fd72de3b",

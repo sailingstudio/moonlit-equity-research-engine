@@ -80,7 +80,7 @@ def test_optional_stdio_mcp_parity():
                 async with ClientSession(r,w) as c:
                     init=await c.initialize(); assert init.serverInfo.name=='Moonlit'
                     t=await c.list_tools();assert {x.name for x in t.tools}=={x['name'] for x in tool_manifest()['tools']}
-                    for case in ('entry','missing'):
+                    for case in ('entry','missing','showcase'):
                         result=await c.call_tool('moonlit_demo',{'case':case})
                         assert not result.isError and result.structuredContent==invoke_tool('moonlit_demo',{'case':case})
                     result=await c.call_tool('moonlit_audit_claim',{'passport_bundle':load_demo('entry'),'claim':CLAIM})

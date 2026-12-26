@@ -1,6 +1,6 @@
 # README visuals
 
-All interface captures were produced by the 5.2.0 Workbench, not image generation or mockups. They use deliberately generated market, company, analyst and event-study inputs, with the fictional label visible on full-page captures. No personal holdings, provider records or private model weights are included. The real AMKR research workflow is documented in the README, but its source-restricted snapshot is not embedded in this repository.
+Interface captures were produced by the 5.2.0 and 5.3.0 Workbench, not image generation or mockups. They use deliberately generated market, company, analyst and event-study inputs, with the fictional label visible on full-page captures. No personal holdings, provider records or private model weights are included. The real AMKR research workflow is documented in the README, but its source-restricted snapshot is not embedded in this repository.
 
 | Asset | Capture |
 | --- | --- |
