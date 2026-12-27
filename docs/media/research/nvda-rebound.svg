@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="334" viewBox="0 0 920 334" role="img" aria-labelledby="title description">
+  <title id="title">NVIDIA lost $24.20 and recovered $10.57</title>
+  <desc id="description">Three consecutive closing prices in January 2025, compared with the January 6 closing high. Friday $142.62, Monday $118.42 and Tuesday $128.99.</desc>
+  <rect width="920" height="334" rx="14" fill="#f4f8fc"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="36.0" y="35.0" font-size="14" fill="#18599d" font-weight="700" text-anchor="start" letter-spacing="1.1">01   /   NVIDIA  /  NVDA</text>
+    <text x="884.0" y="35.0" font-size="13" fill="#415f7c" font-weight="700" text-anchor="end" letter-spacing="0.8">JANUARY 2025   ·   USD</text>
+    <path d="M36.0 52.0 L884.0 52.0" stroke="#c9dcee" stroke-width="1"/>
+    <text x="36.0" y="88.0" font-size="17" fill="#415f7c" font-weight="600" text-anchor="start" letter-spacing="0">6 Jan closing high    $149.43</text>
+    <path d="M36.0 100.0 L884.0 100.0" stroke="#7794ab" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6fabe2" stop-opacity=".24"/><stop offset="1" stop-color="#6fabe2" stop-opacity=".02"/></linearGradient></defs>
+    <path d="M120 132.06 L460.0 246.0 L800 196.23 V286 H120 Z" fill="url(#wash)"/>
+    <path d="M120.0 132.1 L460.0 246.0" stroke="#18599d" stroke-width="3.8"/>
+    <path d="M460.0 246.0 L800.0 196.2" stroke="#007569" stroke-width="3.8"/>
+    <circle cx="120.0" cy="132.1" r="8" fill="#18599d" stroke="#f4f8fc" stroke-width="2.5"/>
+    <text x="120.0" y="164.1" font-size="21" fill="#112d49" font-weight="700" text-anchor="middle" letter-spacing="0">$142.62</text>
+    <text x="120.0" y="317.0" font-size="17" fill="#415f7c" font-weight="600" text-anchor="middle" letter-spacing="0">Fri 24 Jan</text>
+    <circle cx="460.0" cy="246.0" r="8" fill="#18599d" stroke="#f4f8fc" stroke-width="2.5"/>
+    <text x="460.0" y="278.0" font-size="21" fill="#112d49" font-weight="700" text-anchor="middle" letter-spacing="0">$118.42</text>
+    <text x="460.0" y="317.0" font-size="17" fill="#415f7c" font-weight="600" text-anchor="middle" letter-spacing="0">Mon 27 Jan</text>
+    <circle cx="800.0" cy="196.2" r="8" fill="#007569" stroke="#f4f8fc" stroke-width="2.5"/>
+    <text x="800.0" y="228.2" font-size="21" fill="#112d49" font-weight="700" text-anchor="middle" letter-spacing="0">$128.99</text>
+    <text x="800.0" y="317.0" font-size="17" fill="#415f7c" font-weight="600" text-anchor="middle" letter-spacing="0">Tue 28 Jan</text>
+    <text x="297.0" y="165.0" font-size="22" fill="#18599d" font-weight="700" text-anchor="middle" letter-spacing="0">−16.97%</text>
+    <text x="622.0" y="202.1" font-size="22" fill="#007569" font-weight="700" text-anchor="middle" letter-spacing="0">+8.93%</text>
+    <path d="M36.0 286.0 L884.0 286.0" stroke="#c9dcee" stroke-width="1"/>
+  </g>
+</svg>

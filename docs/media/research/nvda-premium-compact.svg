@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="266" viewBox="0 0 404 266" role="img" aria-labelledby="title description">
+  <title id="title">A smaller dollar gap, a larger percentage premium</title>
+  <desc id="description">On January 24 a $166 target stood 16.39% above the $142.62 close. On January 28 a $152 target stood 17.84% above the $128.99 close.</desc>
+  <rect width="404" height="266" rx="14" fill="#f4f8fc"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="20.0" y="30.0" font-size="12" fill="#18599d" font-weight="700" text-anchor="start" letter-spacing="1.1">02   /   TARGET PREMIUM</text>
+    <text x="384.0" y="30.0" font-size="11" fill="#415f7c" font-weight="700" text-anchor="end" letter-spacing="0.8">NVDA   ·   JAN 2025</text>
+    <path d="M20.0 46.0 L384.0 46.0" stroke="#c9dcee" stroke-width="1"/>
+    <text x="20.0" y="75.0" font-size="15" fill="#112d49" font-weight="700" text-anchor="start" letter-spacing="0">Morgan Stanley target vs. NVIDIA close</text>
+    <text x="20.0" y="140.0" font-size="14" fill="#415f7c" font-weight="700" text-anchor="start" letter-spacing="0">24 Jan</text>
+    <path d="M79.0 135.0 L291.0 135.0" stroke="#c9dcee" stroke-width="1.3"/>
+    <path d="M164.0 135.0 L276.0 135.0" stroke="#18599d" stroke-width="3"/>
+    <circle cx="164.0" cy="135.0" r="6.4" fill="#18599d" stroke="#f4f8fc" stroke-width="2.5"/>
+    <rect x="270.2" y="129.2" width="11.6" height="11.6" fill="#112d49"/>
+    <text x="164.0" y="120.0" font-size="14" fill="#18599d" font-weight="700" text-anchor="middle" letter-spacing="0">$142.62</text>
+    <text x="276.0" y="120.0" font-size="14" fill="#112d49" font-weight="700" text-anchor="middle" letter-spacing="0">$166</text>
+    <text x="164.0" y="157.0" font-size="13" fill="#415f7c" font-weight="400" text-anchor="middle" letter-spacing="0">Close</text>
+    <text x="276.0" y="157.0" font-size="13" fill="#415f7c" font-weight="400" text-anchor="middle" letter-spacing="0">Target</text>
+    <text x="384.0" y="141.0" font-size="17" fill="#006d65" font-weight="700" text-anchor="end" letter-spacing="0">+16.39%</text>
+    <text x="20.0" y="219.0" font-size="14" fill="#415f7c" font-weight="700" text-anchor="start" letter-spacing="0">28 Jan</text>
+    <path d="M79.0 214.0 L291.0 214.0" stroke="#c9dcee" stroke-width="1.3"/>
+    <path d="M98.7 214.0 L208.9 214.0" stroke="#18599d" stroke-width="3"/>
+    <circle cx="98.7" cy="214.0" r="6.4" fill="#18599d" stroke="#f4f8fc" stroke-width="2.5"/>
+    <rect x="203.1" y="208.2" width="11.6" height="11.6" fill="#112d49"/>
+    <text x="98.7" y="199.0" font-size="14" fill="#18599d" font-weight="700" text-anchor="middle" letter-spacing="0">$128.99</text>
+    <text x="208.9" y="199.0" font-size="14" fill="#112d49" font-weight="700" text-anchor="middle" letter-spacing="0">$152</text>
+    <text x="98.7" y="236.0" font-size="13" fill="#415f7c" font-weight="400" text-anchor="middle" letter-spacing="0">Close</text>
+    <text x="208.9" y="236.0" font-size="13" fill="#415f7c" font-weight="400" text-anchor="middle" letter-spacing="0">Target</text>
+    <text x="384.0" y="220.0" font-size="17" fill="#006d65" font-weight="700" text-anchor="end" letter-spacing="0">+17.84%</text>
+  </g>
+</svg>
