@@ -2,179 +2,129 @@
   <img src="docs/media/moonlit-brand.png" width="100%" alt="Moonlit Equity Research Engine — Bring your own thesis. Inspect the evidence. By Sailing Studio." />
 </p>
 
-# Moonlit Equity Research Engine
+# The price is recovering. Are expectations?
 
-Moonlit is a local equity research workbench and Python toolkit. Trace a stock’s decline and recovery, compare it with its industry, and inspect the earnings and assumptions behind its valuation. The browser, Python client and AI tools can all use the same dated record.
+**Moonlit Equity Research Engine** helps investors and AI agents test an investment thesis. It reconstructs a sell-off one close at a time, checks whether the valuation holds up without analyst targets, and shows where risk models disagree. Every conclusion comes with a dated record you can inspect locally.
 
-[Run the offline example](#try-it-offline) · [Open the workbench](#run-the-browser-workbench) · [Explore the methods](docs/METHODOLOGY.md) · [Research workbench](docs/RESEARCH-WORKBENCH.md) · [Use the API](docs/AGENT-INTEGRATION.md)
+[Example](#run-the-example) · [Research](#how-the-research-shaped-the-engine) · [Workbench](#run-the-browser-workbench) · [AI agents](docs/AGENT-INTEGRATION.md)
 
-## New in 5.4.1 · Research verdict
+Take **DEMO-E**, the fictional stock in Moonlit’s [worked example](scripts/demo_risk_verdict.py). It has rebounded **12.9%** from its low but still trades **22.2%** below its high. The broad analyst consensus sits **15.0%** above the latest close.
 
-See when forecast risk differs from recent history and when analyst target premiums conflict with earnings revisions. The workbench, SDK and AI tools share one dated interpretation. Optional local models estimate **21-session total volatility** and **63-session industry tracking volatility**. The historical risk grade and valuation weights keep their existing definitions.
-
-[Run both models offline or train your own](docs/RISK-VERDICT.md) · [Read the release notes](docs/RELEASE-READINESS.md)
-
-## Research workbench
-
-**A clearer way to read a stock's evidence.** Four independent instruments put price position, historical risk, volatility and annual company health at a glance. Explore the chronological market structure, conditional historical patterns, company valuation and model validation without combining them into a single recommendation.
-
-![Moonlit 5.2 research overview showing interactive price, risk, volatility and financial health instruments. The example uses generated data.](docs/media/market-evidence.png)
-
-*Actual desktop workbench, fictional DEMO-E data. The same calculation pipeline is available for authorized real-stock research.*
-
-## Explore a real company
-
-Try **Amkor Technology (NASDAQ: AMKR)** as a research case. Open the [local workbench](http://127.0.0.1:8765/#/research/AMKR) after [starting the server](#run-the-browser-workbench), then choose **Research AMKR** and authorize the first request. The engine retrieves available market and company evidence for the latest verified completed session. No market history is bundled; users bring their own data rights.
-
-Start with these questions: how far is the stock from its rolling high? Is its observed episode still declining or beginning to repair? How do historical risk, industry-relative performance and valuation disagree? If you configure a local historical dataset, explore comparable historical episodes and test frozen entry policies on that cohort.
-
-## From observation to research
-
-| Question | Where to look |
-| --- | --- |
-| Did the rebound hold? | **Market & risk** overlays chronological lifecycle states on the adjusted-price path and separates the fixed episode peak from the rolling 126-close high. |
-| Has risk changed? | **Market & risk** separates historical risk bands from the optional, locally trained volatility estimate. Inspect the estimate, empirical error range and additive feature contributions. |
-| What followed similar market conditions? | **[Historical patterns](docs/HISTORICAL-PATTERNS.md)** queries a user-authorized local historical dataset for conditional return distributions, downside and individual event paths. The fictional example works offline. The separate [entry timing lab](docs/STRATEGY-LAB.md) compares frozen hypothetical policies using matched execution assumptions and costs. |
-| What supports the valuation? | **Company & valuation** shows dated financial checks, peer and historical P/E, and eligible firm targets with their weights, broad analyst consensus and a separate conditional calibration reference, dated earnings expectations, plus editable earnings/multiple scenarios. |
-| Can I check a claim? | **Evidence Passport** records the measurements, dates, source details and calculation versions in JSON. |
-
-<details>
-<summary><strong>Explore market structure, historical patterns and model reasoning</strong></summary>
-
-![Chronological market structure and recovery matrix; generated example.](docs/media/market-structure.png)
-
-![Conditional event outcomes, distribution and downside; generated example.](docs/media/historical-patterns.png)
-
-![Matched hypothetical entry-policy comparison; generated example.](docs/media/entry-lab.png)
-
-The historical event explorer and entry timing laboratory use a separate user-authorized dataset; the offline case uses generated histories.
-
-![Volatility model estimate, historical error range and additive feature contributions. A separately generated test model is used.](docs/media/risk-intelligence.png)
-
-A trained volatility model and its matching validation report can be configured locally. No trained market model or historical dataset is bundled.
-
-</details>
-
-<details>
-<summary><strong>See the mobile interface</strong></summary>
-<br/>
-<p align="center">
-  <img src="docs/media/mobile-preview.png" width="350" alt="Moonlit mobile browser interface with its fictional research instruments." />
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/media/research/price-path-compact.svg">
+  <img src="docs/media/research/price-path.svg" width="100%" alt="Fictional DEMO-E over 126 adjusted closes. The price falls from a September peak of $119.62 to a December low of $82.50, then rebounds to $93.11 on December 24, 2026.">
+</picture>
 </p>
-</details>
+
+**Earnings expectations have only partly recovered.** The estimate of next year’s earnings per share rose **2.2%** in 30 days. It is still **4.2%** lower than it was 90 days ago.
+
+| 90 days ago | 30 days ago | Latest EPS estimate |
+| ---: | ---: | ---: |
+| $4.80 | $4.50 | **$4.60** |
+
+A falling share price can widen the gap to a target even if no analyst has raised it. Moonlit tests how much the valuation depends on those opinions by running it twice.
+
+## Would the valuation survive without analysts?
+
+**Yes, in this case.** Eligible targets from selected firms carry 40% of the assessment. Removing them lowers the valuation score from **+0.85 to +0.45**. Comparisons with the company’s past P/E ratios and those of its peers still put the score above the +0.25 threshold for a supportive reading.
+
+The next question is whether the earnings behind those multiples are durable. Moonlit checks profitability, cash generation, financial capacity and growth separately from price. Omit any one of the eight annual checks and DEMO-E’s financial health score stays between **88.5 and 91.8 out of 100**.
 
 <details>
-<summary><strong>See the relative valuation view</strong></summary>
-<br/>
+<summary><strong>How Moonlit weighs disagreement and missing evidence</strong></summary>
 
-![Annual financial health and eight source checks using generated financial inputs.](docs/media/financial-health.png)
+- **One firm, one current opinion.** Moonlit takes the latest eligible report per firm. A withdrawal blocks the older call. A 90-day-old target carries half its initial weight, and no firm can carry more than 45% of the consensus.
+- **Test concentration.** Counting firms alone can hide a dominant opinion. Moonlit requires at least three firms and an effective count of at least 2.5, calculated as $1 / \sum_i w_i^2$ for normalized weights $w_i$. It removes each firm in turn and checks whether the others still put the target on the same side of the close.
+- **Keep the missing weight visible.** Historical P/E has 30% weight. Trailing and forward peer P/E have 15% each. Removing the analyst component leaves their weights intact. Below 55% coverage, Moonlit withholds the assessment.
+- **Separate price sensitivity from valuation.** The broader, recency-weighted consensus in the opening example is $107.08 against a $93.11 close. The half-premium MATP scenario moves halfway to that consensus, a 7.5% gap. Halving every premium preserves the ranking of stocks. It supplies no additional ranking evidence.
 
-![Actual relative valuation panel showing fictional peer multiples and reconstructed 36-month valuation history.](docs/media/relative-valuation.png)
+The EPS history above comes from lookback fields in one response. Independently archived estimates would be needed to establish what an investor could have retrieved on each earlier date.
 
-*Four fictional peers and 36 fictional historical month-end P/E observations use the production comparison methods. The example also includes all eight financial health checks and six dated filing-format metrics. These are not actual issuer filings.*
+[Analyst methodology](docs/ANALYST-TARGETS.md) · [Valuation calculation](src/analyst_targets.py) · [Eight annual financial checks](src/financial_health.py)
 
-![Selected analyst targets and firm weights for the generated miniature case.](docs/media/analyst-targets.png)
-
-![Analyst Intelligence: separate calibration reference, target distribution, earnings expectations and revisions using generated fictional inputs.](docs/media/analyst-intelligence.png)
 </details>
 
-## Research-derived methods
+## What gets lost in a single risk estimate?
 
-Moonlit keeps the original peak fixed while a pullback unfolds. Two shares can finish 19% below their highs on different paths. A move from 100 to 90 to 81 is a continuing decline. A move from 100 to 80 to 90 to 81 includes a failed rebound. The [replay code](src/market_evidence.py) tracks that distinction using only information available at each close.
+Moonlit estimates **17.5% annualized volatility** over the next 21 trading sessions. Its two models disagree on whether volatility will rise or fall relative to the recent average.
 
-The [local volatility model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the price path. The original level model supports historical error ranges and additive contributions. The 24+6 blend separates its two estimates and withholds an unvalidated range. The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. The existing selected-firm valuation assessment remains independent. Analyst Intelligence separately shows the recency-only consensus, half-premium and three-quarter-premium sensitivity, annual EPS estimates, revisions and eligibility reasons; the research verdict interprets these references separately from the valuation balance.
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/media/research/model-comparison-compact.svg">
+  <img src="docs/media/research/model-comparison.svg" width="100%" alt="Fictional 21-session annualized volatility estimates. The log model is at 9.7%, below the 13.8% trailing mean. The level model is at 25.4%. Their equal blend is 17.5%.">
+</picture>
+</p>
 
-For independent testing, [run the offline study](docs/METHODOLOGY.md#offline-study) on your own daily data. It compares price stages and risk measurements against common baselines on later dates. The project makes no claim of excess returns.
+The **24+6 model** gives equal weight to two estimates. One fits volatility directly using 24 inputs. The other fits its logarithm using six of the same inputs. The first puts risk well above the **13.8%** trailing mean. The second puts it below. An investor relying on the average alone would miss that disagreement.
 
-## Trace a result
-
-The **Data Spine** shows when the inputs were observed, their price basis and any gaps in coverage.
-
-**Evidence Passport** packages the exact measurements, method versions, source manifests and review context into a portable JSON record. Inspect the result in the browser, verify it in Python or hand the same record to an AI agent. Unsigned digests check internal consistency, not independent source truth.
-
-![Diagram: data provenance through the Data Spine, deterministic Moonlit calculations, Evidence Passport, and evidence accessible from the browser or configured agent interfaces.](docs/media/evidence-flow.svg)
+A separate **63-session forecast** asks how widely the stock’s daily returns might diverge from its industry ETF. A stock can be volatile yet track its industry closely. Neither forecast predicts return direction.
 
 <details>
-<summary><strong>See the Data Spine</strong></summary>
-<br/>
+<summary><strong>Inside the models and their validation</strong></summary>
 
-![Actual Data Spine expanded to show generated inputs, observation dates, price basis and source coverage. No live market source is connected.](docs/media/data-spine.png)
+**What closing prices miss.** Two stocks can both finish flat. One barely moved. The other traded through a wide range. Moonlit uses the [Parkinson range measure](src/range_risk.py) to capture that difference. Each day contributes $\ln^2(H/L) / (4 \ln 2)$ to the variance estimate, where $H$ and $L$ are the high and low. The model measures overnight gaps separately.
 
-*Eight generated source inputs with dates and basis. The 252-row history check covers the stated inspection window, not the full 1,250 generated daily price observations.*
+**Total volatility.** The reference is the mean of annualized volatility over 20, 63 and 126 daily returns. The level model uses ridge regression to limit sensitivity to correlated inputs. It combines trailing volatility, market exposure, intraday ranges, overnight gaps and the path of losses. The log model reuses three trailing volatility windows and three high–low range measures. Moonlit converts its estimate back to volatility units, applies a calibration factor learned from training data and averages the two estimates before rounding.
+
+**Industry tracking.** The nine-input model combines three measures of historical stock-minus-ETF volatility, three range measures and three estimates of variation attributable to market, industry and residual movements. Moonlit removes the market component from the industry series before measuring its additional contribution. A smaller three-input model provides a comparison.
+
+**Validation.** The original level-model study refits each January using only outcomes completed before that year. It evaluates alternatives on matched stocks and dates, gives each date equal weight and resamples blocks of dates together. The newer blend has no validated error interval. Moonlit withholds the older model’s interval and labels any fallback to the level estimate.
+
+[Model specifications](docs/RISK-VERDICT.md) · [Local fitting code](scripts/fit_risk_models.py) · [Walk-forward evaluation](scripts/train_range_risk.py)
+
 </details>
 
-## Try it offline
+## How the research shaped the engine
 
-Run these commands from the repository root with Python 3.10 or later. The fictional example works offline with no extra dependencies or credentials.
+In [Phase II](docs/METHODOLOGY.md#research-foundations), Sailing Studio studied **433,648 daily observations across 175 equities** from 2017 to 2026 and audited **88 factor columns**. Even separate groups of stocks experienced many of the same market shocks. The study helped distinguish different kinds of risk, but it did not establish reliable excess returns after accounting for sector and style exposure.
 
-```sh
-python -m moonlit_sdk demo showcase --json /tmp/moonlit-demo.json
-python -m moonlit_sdk verify /tmp/moonlit-demo.json
-```
+Those limits shaped three [design decisions](docs/METHODOLOGY.md#from-quantitative-research-to-implemented-methods) you can inspect in the code.
 
-The CLI returns the same DEMO-E observations shown in the workbench and an Evidence Passport you can inspect. The example uses generated inputs, not actual market prices.
+**A bottom is obvious in hindsight.** At a 10% decline, Moonlit fixes the episode’s peak and tracks the lowest close seen so far. A later low can change the interpretation. If available history starts halfway through a sell-off, the [chronological replay](src/market_evidence.py) can leave the recovery stage unknown.
 
-`verify` checks the unsigned record's internal consistency. It does not authenticate a source or rerun the model. To see how missing evidence is handled, run `python -m moonlit_sdk demo missing`.
+**The same evidence can appear twice.** Subtracting the same market return from every stock leaves their order unchanged. Moonlit [records that dependency](src/evidence_registry.py). The market comparison adds context without counting as a second confirmation.
 
-### Check one exact claim
+**The first qualifying date matters.** One prolonged decline can trigger the same condition for weeks. The [historical study](docs/HISTORICAL-PATTERNS.md) selects the first match before checking whether a future outcome is available. If that outcome is missing, a later date cannot take its place.
 
-Is fictional DEMO-E at least 20% below its highest adjusted close in the last 126 trading sessions?
+## What an AI agent can verify
 
-```sh
-python -m moonlit_sdk audit-claim /tmp/moonlit-demo.json \
-  --ticker DEMO-E --as-of 2026-12-24 --metric depth126 \
-  --op ge --threshold 0.20 --unit fraction --basis adj_close_peak126
-```
+The browser, Python SDK and [MCP tools](docs/AGENT-INTEGRATION.md) share a [Research Verdict](moonlit_sdk/verdict.py) and an [Evidence Passport](moonlit_sdk/passport.py). The verdict explains where the evidence agrees or conflicts. The passport records the measurements, dates, methods and source identities used to produce it.
 
-The result is `supported`. DEMO-E’s recorded decline is about 22.16%. Try changing the threshold to `0.23` to see the same evidence refute the claim. If a required input is missing or incompatible, the result is `unknown`.
+For DEMO-E, an agent can [test a precise claim](docs/NUMERIC-CLAIMS.md) against the same record.
 
-[More offline commands and expected results](docs/COMMUNITY-QUICKSTART.md) · [Numeric claim contract](docs/NUMERIC-CLAIMS.md)
-
-## Run the browser workbench
-
-Use Python 3.12+, Node.js 22.13+ and pnpm 11.7.0. See the [quickstart](docs/COMMUNITY-QUICKSTART.md) for prerequisites. On macOS or Linux, run these commands from the repository root.
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-deploy.txt
-cd web
-pnpm install --frozen-lockfile
-pnpm build:moonlit
-cd ..
-unset MOONLIT_ENABLE_PROVIDER_READS MOONLIT_ENABLE_FULL_DETAIL MOONLIT_ENABLE_RESEARCH_HISTORY
-python -m uvicorn server.moonlit_main:app --host 127.0.0.1 --port 8765 --no-proxy-headers
-```
-
-Open [the local workbench](http://127.0.0.1:8765) and choose **Open full fictional workbench**. To research a real company, try [AMKR](http://127.0.0.1:8765/#/research/AMKR), choose **Research AMKR** and confirm your data rights. The first authorized query enables Yahoo Finance via yfinance for this session. Additional context loads on request. Restarting the server clears authorization. See [data controls](docs/DATA-RIGHTS.md) for provider terms and agent configuration.
-
-## Use with an AI or notebook
-
-Use Moonlit to ground AI-assisted equity research in the same versioned, dated calculations available to a human in the Workbench. A configured agent can discover tools, retrieve evidence, and check a specific numerical claim rather than rely on an unstructured summary.
-
-| Interface | What you can do |
+| Claim about the closing price | Result |
 | --- | --- |
-| **Python SDK / CLI** | Inspect bundled examples, verify receipts and audit exact numerical claims. No mandatory runtime dependencies. |
-| **MCP stdio** | Expose SDK tools to a configured local AI host; discover tools and audit claims. |
-| **Local HTTP / OpenAPI** | Discover capabilities and retrieve research receipts through the separately authorized service. Claim auditing is performed using the SDK, CLI or MCP. |
+| At least 20% below its 126-close high | **Supported** |
+| At least 23% below that high | **Refuted** |
+| Same comparison with an incompatible price basis | **Unknown** |
+
+Verification checks internal consistency. It cannot authenticate a provider’s data or establish forecast accuracy.
+
+## Run the example
+
+From a [source checkout](https://github.com/sailingstudio/moonlit-equity-research-engine/releases/latest), use Python 3.10+ to inspect the fictional company and verify its record. This step needs no installation, credentials or market connection.
 
 ```sh
-python -m moonlit_sdk tools
-printf '%s\n' '{"case":"showcase"}' | python -m moonlit_sdk invoke moonlit_demo
+python -m moonlit_sdk demo showcase --json demo-e.json
+python -m moonlit_sdk verify demo-e.json --source-root .
 ```
 
-[Choose an integration route](docs/AGENT-INTEGRATION.md). The operator configures and authorizes access. Hosted AI cannot reach an unconnected local engine. The client can be installed from this source checkout (see the [quickstart](docs/COMMUNITY-QUICKSTART.md)); it is not the calculation server, hosted API or published registry package. A general-purpose external raw-data adapter is not included; see the [acceptance findings](docs/RELEASE-READINESS.md). 
+To reproduce the **volatility forecasts**, run the full example in a Python 3.12 virtual environment. It fits the models on generated data and prints the verified interpretation.
 
-## Why version 5?
+```sh
+python -m pip install -c constraints-linux-py312.txt -r requirements-deploy.txt
+python -m scripts.demo_risk_verdict
+```
 
-Moonlit began as a personal financial analysis tool. Over several rounds of experiments, it grew from a way to review individual holdings into a workbench for comparing companies and testing research ideas. The fifth generation was the first released as open source.
+### Run the browser workbench
 
-## Project resources
+Follow the [local setup guide](docs/COMMUNITY-QUICKSTART.md#2-browser-workbench) to explore the fictional company, review the evidence and export a record. For live research, enable provider access only where you have permission. Real historical studies and fitted forecasts require [your own authorized inputs](docs/RISK-VERDICT.md#fit-on-authorized-data).
 
-- [Methodology and historical findings](docs/METHODOLOGY.md)
-- [Contributing and offline tests](docs/CONTRIBUTING.md)
-- [Terminology and compatibility](docs/TERMINOLOGY.md)
-- [Data rights and security](docs/DATA-RIGHTS.md)
-- [Release status and verification](docs/RELEASE-READINESS.md)
+[Historical event studies](docs/HISTORICAL-PATTERNS.md) · [Strategy experiments](docs/STRATEGY-LAB.md) · [Release history](https://github.com/sailingstudio/moonlit-equity-research-engine/releases) · [Contributing](docs/CONTRIBUTING.md)
 
-Developed by **Sailing Studio**. Original software is available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE), [license scope](LICENSE-SCOPE.md) and [brand guidance](TRADEMARKS.md) for attribution and exclusions. Market data and private research records are outside the software license.
+---
+
+**Sailing Studio** · [Apache 2.0](LICENSE) · [License scope](LICENSE-SCOPE.md) · [Attribution](NOTICE) · [Trademarks](TRADEMARKS.md) · [Data rights](docs/DATA-RIGHTS.md) · [Security](SECURITY.md)
+
+Moonlit supports independent research. The examples illustrate calculations and do not establish investment performance.
