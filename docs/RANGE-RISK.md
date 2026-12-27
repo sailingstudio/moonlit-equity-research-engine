@@ -1,5 +1,7 @@
 # Estimating volatility over the next 21 sessions
 
+For the combined 21-session model and the separate industry forecast, see the [5.4.1 setup](RISK-VERDICT.md). This page describes the original level model.
+
 Moonlit 5.1.0 adds an optional local model for a specific question. How variable might daily returns be over the next month? A forecast of 0.30 means 30% annualized standard deviation. It says nothing about the direction of returns or the probability of a loss.
 
 ## Run the experiment

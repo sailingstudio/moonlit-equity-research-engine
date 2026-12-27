@@ -90,7 +90,7 @@ async def local_preview_guard(request: Request,call_next):
 
 def _workbench_config(request:Request)->dict[str,Any]:
     source=workbench_provider_authorization.source()
-    return {"provider_reads_enabled":source!="none","mode":"local_preview","research_history_enabled":research_history_enabled(),
+    return {"tracking_native":bool(os.environ.get("MOONLIT_NATIVE_TRACKING_MODEL")),"provider_reads_enabled":source!="none","mode":"local_preview","research_history_enabled":research_history_enabled(),
             "provider_authorization_source":source,
             "provider_authorization_token":workbench_provider_authorization.csrf_token() if strict_workbench_origin(request,required=False) else None}
 
@@ -209,7 +209,8 @@ async def research(ticker: str, period: str = "5y", refresh: bool = False) -> di
         current = research_evidence_row(payload)
         compact = normalize_research_frame([current])
         watchlist_research_refresher.record_evidence(compact,period=period)
-        return payload
+        # Only the full server-side comparison consumes the intermediate returns.
+        return {k:v for k,v in payload.items() if k != "industry_tracking_basis"}
 
     last_error: Exception | None = None
     for attempt in range(2):

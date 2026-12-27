@@ -116,10 +116,9 @@ match. A provider share label alone is insufficient to identify an ADR ratio
 or share-class denominator. The existing provider-forward P/E remains
 separate and unaffected. Growth is not actual reported earnings.
 
-The existing financial health, selected-firm valuation balance and Verdict
-remain unchanged. Both the Human Gateway and the existing full-detail SDK/MCP
+Financial health and selected-firm valuation weights remain unchanged.
+The [research verdict](RISK-VERDICT.md) identifies conflicting target and EPS evidence. Both the Human Gateway and the existing full-detail SDK/MCP
 read return these exact observations under `valuation.analyst_intelligence`.
 The Evidence Passport records the lane's own version and same-generation identity.
-Older receipts remain readable; a new public-source identity v2 records both
-additional implementation files. No raw research archives or personal data are
+Public source identity v3 retains both analyst modules and supports verification of earlier receipts. No raw research archives or personal data are
 distributed. The offline example is generated from fictional inputs.

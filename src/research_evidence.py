@@ -11,6 +11,7 @@ import hashlib, json
 from pathlib import Path
 from copy import deepcopy
 from datetime import datetime, timezone
+from moonlit_sdk.verdict import interpret
 from src.analyst_targets import valuation_balance, VERSION as TARGET_VERSION
 from src.market_evidence import (finite, VERSION as MARKET_VERSION, unavailable_market,
     RISK_VERSION, LIVE_RISK_VERSION, valid_live_grade_fields, historical_risk_compatible)
@@ -253,12 +254,42 @@ def _signals(e):
             lo,hi = finite(band.get("lower")),finite(band.get("upper"))
             spread = (f"Historical error range {lo:.1%}–{hi:.1%} (10th–90th percentiles). "
                       if lo is not None and hi is not None and 0<=lo<hi else "")
+            primary=outlook.get("model_kind")=="heritage-24plus6-primary-v1"
+            fallback=outlook.get("model_kind")=="heritage-expanded24-fallback-v1"
+            label="24+6 primary forecast: " if primary else "Expanded24 fallback (24+6 withheld): " if fallback else ""
             add("risk","caution" if gap>0 else "observed","model_review_v1",
-                f"Estimated annualized volatility over the next 21 sessions is {estimate:.1%} "
+                f"{label}Estimated annualized volatility over the next 21 sessions is {estimate:.1%} "
                 f"({gap:+.1f} percentage points versus the trailing average). "
                 f"{spread}Experimental model trained through {outlook['training_end']}. Direction of returns is unknown.")
+            scope = _d(outlook.get("research_scope"))
+            if (scope.get("kind") == "heritage-expanded24-research-v1" and scope.get("score_effect") is False
+                    and type(scope.get("training_observations")) is int and scope["training_observations"] >= 252
+                    and type(scope.get("training_names")) is int and 0 < scope["training_names"] <= scope["training_observations"]):
+                add("risk","observed","expanded_risk_review_v1",
+                    f"The locally configured 24-input fit uses {scope['training_names']} equities and {scope['training_observations']:,} matured training rows. No refit-specific historical error interval has been established. Observed risk grade is unchanged.")
+            c = _d(outlook.get("challenger"))
+            blend, level, log6 = (finite(c.get(k)) for k in ("annualized_volatility","level24","corrected_log6"))
+            if (c.get("status") == "estimated" and c.get("version") == "heritage-level-log6-blend-v1"
+                    and c.get("as_of") == outlook.get("as_of") and c.get("training_end") == outlook.get("training_end")
+                    and c.get("level_model_sha256") == (_d(outlook.get("level_component")).get("model_sha256") if primary else outlook.get("model_sha256")) and c.get("score_effect") is False
+                    and (not primary or c.get("challenger_sha256")==outlook.get("model_sha256"))
+                    and c.get("horizon") == 21 and c.get("weight_level") == .5
+                    and all(v is not None and v>0 for v in (blend,level,log6))
+                    and abs((blend if primary else level)-estimate)<1e-10 and abs(blend-(level+log6)/2)<1e-10):
+                add("risk","observed","challenger_review_v1",
+                    f"{'Primary 24+6 decomposition' if primary else 'Experimental 24+6 comparison'}: expanded level estimate {level:.1%}, calibrated log-six estimate {log6:.1%}, equal blend {blend:.1%} ({100*(blend-level):+.1f} volatility points versus level). No return direction, error range or score effect.")
+            elif c:
+                add("risk","missing","challenger_review_v1","24+6 comparison withheld; same origin, model digest and fitted inputs must match.")
         else:
             add("risk","missing","model_review_v1","Local risk estimate withheld. Check the model cutoff, price history and risk grade.")
+    relative=_d(e.get("relative"))
+    live_tr=_d(relative.get("industry_tracking"))
+    if live_tr and live_tr.get("score_effect") is False:
+        if live_tr.get("status")=="estimated":
+            comparison=_d(live_tr.get("comparison"))
+            add("relative","observed","industry_tracking_v1",f"Experimental next-63-session industry-relative tracking volatility versus {live_tr['proxy']}: {live_tr['estimate']:.1%} annualized (original nine-input reference); expanded three-input challenger {comparison['expanded_three']:.1%}. Tracking measures return-spread instability, not expected outperformance. No score effect or prospective receipt.")
+        else:
+            add("relative","missing","industry_tracking_v1","On-demand industry tracking forecast withheld; qualified same-session data and strictly prior fitting required.")
     checks = business.get("checks",[])
     points = [finite(x.get("score_without_check")) for x in checks]
     if len(points)==8 and all(x is not None for x in points):
@@ -303,7 +334,7 @@ def company_readout(p, valuation):
     current = current_stock_evidence(_d(p.get("data_spine")),day)
     base = _base_valuation(p,day,current)
     detail = _extended_valuation(base,valuation,p,day,current)
-    notes = {x["id"]:x["text"] for x in _signals({"business":_business(p),"valuation":detail})}
+    notes = {x["id"]:x["text"] for x in _signals({"business":_business(p),"valuation":detail,"ticker":p.get("ticker"),"market_as_of":day,"research_generation":p.get("fetched_at")})}
     return [notes[k] for k in ("fundamental_review_v1","sensitivity_v1") if k in notes]
 
 
@@ -349,6 +380,16 @@ def build_evidence(p:dict, *, relative:dict|None=None, valuation:dict|None=None,
     e["core_evidence_id"]=_hash(e)
     if detail_requested:
         e["relative"]=_relative(relative,p,day,current);e["valuation"]=_extended_valuation(val,valuation,p,day,current)
+        if p.get("industry_tracking_basis"):
+            from src.native_tracking import VERSION as NATIVE_TRACKING_VERSION, identity as tracking_identity
+            q=_d(_d(relative).get("industry_tracking"))
+            ident=tracking_identity(p,e["relative"].get("proxy"))
+            if current and e["relative"].get("status")=="observed" and q.get("version")==NATIVE_TRACKING_VERSION and all(q.get(k)==v for k,v in ident.items()):
+                e["relative"]["industry_tracking"]=deepcopy(q)
+                if q.get("status")=="estimated":
+                    e["forecast_status"]="experimental_volatility_only"
+            else:
+                e["relative"]["industry_tracking"]={**ident,"status":"withheld","reason":"No matching eligible industry comparison."}
         f=_d(filed)
         identity={"ticker":p.get("ticker"),"research_generation":p.get("fetched_at"),"as_of":day}
         bound=current and all(f.get(k)==v for k,v in identity.items())
@@ -371,5 +412,6 @@ def brief(evidence:dict,context:str="entry")->dict:
     order=ORDERS[context]
     observations=sorted(evidence.get("observations",[]),key=lambda x:order.index(x["lane"]) if x["lane"] in order else 99)
     return {"context":context,"label":LABELS[context],"evidence_id":evidence["evidence_id"],"evidence_order":order,
+            "research_verdict":interpret(evidence),
             "observations":observations,"questions":QUESTIONS[context],
             "note":"Context changes presentation only, not evidence, eligibility, model weights or an investment decision. No trade instruction."}

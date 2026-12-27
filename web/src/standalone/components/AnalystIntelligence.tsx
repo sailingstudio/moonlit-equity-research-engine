@@ -129,6 +129,6 @@ export function AnalystIntelligencePanel({data,fictional=false}:{data?:AnalystIn
  </div>
  {t&&<TargetDetails t={t}/>}
  {e&&<EarningsDetails e={e}/>}
- <small>{fictional?'Synthetic data only.':'Yahoo Finance via yfinance · Target dates cut off at completed session.'} Research context only; no score or Verdict change.</small>
+ <small>{fictional?'Synthetic data only.':'Yahoo Finance via yfinance · Target dates cut off at completed session.'} The research verdict compares these estimates separately. Valuation weights stay fixed.</small>
  </section>
 }

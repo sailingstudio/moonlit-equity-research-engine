@@ -22,6 +22,7 @@ def reference_prices(symbol:str|None,session_key:str|None=None)->dict[str,pd.Ser
         if symbol not in batch.coverage.loc[batch.coverage.price_kind.eq("adjusted_close"),"ticker"].tolist():return {}
         s=completed_date_prefix(batch.series_by_ticker[symbol],session_key)
         exact_xnys_sessions(s.index,session_key,20)
+        s.attrs.update(price_kind="adjusted_close", ticker=symbol)
         s.attrs["retrieved_at"]=batch.provenance.get("retrieved_at")
         return {symbol:s}
     except (ValueError,TypeError,IndexError,KeyError,ImportError,OverflowError,AttributeError):return {}
@@ -66,6 +67,9 @@ def _relative_payload(ticker:str,generation:str,p:dict)->dict:
     out["data_spine"]["market_sources"]=[{"ticker":symbol,"observation":ref.index[-1].date().isoformat(),
         "retrieved_at":ref.attrs.get("retrieved_at"),"basis":"adjusted_close"}]
     out.update(status=status,reason=m["relative_method"]["industry_excess"]["reason"])
+    from src.native_tracking import enabled as native_tracking_enabled, readout as native_tracking_readout
+    if native_tracking_enabled():
+        out["industry_tracking"]=native_tracking_readout(p,symbol,ref)
     return json_value(out)
 
 relative_payload.cache_clear=_relative_payload.cache_clear

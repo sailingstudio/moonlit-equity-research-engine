@@ -89,7 +89,7 @@ export function TimingOverview({data,e,fictional=false}:{data:ResearchPayload;e:
  </div>
 }
 function reviewNotes(e:Evidence){
- return e.observations.filter(o=>['path_review_v1','model_review_v1','fundamental_review_v1','sensitivity_v1'].includes(o.id))
+ return e.observations.filter(o=>['path_review_v1','model_review_v1','expanded_risk_review_v1','challenger_review_v1','industry_tracking_v1','fundamental_review_v1','sensitivity_v1'].includes(o.id))
 }
 
 export function ReviewFocus({context,e,fictional=false}:{context:ReviewContext;e:Evidence;fictional?:boolean}){
@@ -144,13 +144,14 @@ export function ContextChecks({e,activeDetail,loading,onDetails,fictional=false}
 }
 
 // Plain-language handoff of exactly the visible evidence, not a saved decision.
-export function readingForDiscussion(e:Evidence,context:ReviewContext,dataMode?:string,manifestId?:string):string{
+export function readingForDiscussion(e:Evidence,context:ReviewContext,dataMode?:string,manifestId?:string,verdict?:{headline:string;lines:string[]}):string{
  const fictional=dataMode==='synthetic_demo'
  const bench=benchmarkName(fictional)
  const c=e.market.current,r=c?.risk,l=phase(e,fictional),b=e.business,v=e.valuation,rel=e.relative,d=e.changes.comparisons?.["5"]
  const model=e.business_model;const idsByModel:Record<string,string[]>={homebuilding:['home_sales_margin','new_orders_growth','release_quarter_eps'],asset_management:['aum','net_flows_quarter','organic_base_fee_growth'],ifrs_foundry:['annual_statutory_eps','current_quarter_statutory_eps','eps_bridge_approx']};const keyFields=(idsByModel[model?.model??'']??[]).flatMap(id=>{const x=model?.metrics?.find(y=>y.id===id);if(!x||!number(x.value)||!['observed','diagnostic'].includes(x.status))return [];const v=x.unit==='ratio'?pct(x.value,true):x.unit==='USD'?new Intl.NumberFormat('en-US',{notation:'compact',style:'currency',currency:'USD',maximumFractionDigits:2}).format(x.value):x.unit==='USD/share'?'$'+x.value.toFixed(2)+'/share':x.value+' '+x.unit;return [`${x.label}: ${x.diagnostic_only?'approx. ':''}${v} (period ${x.period_end??'unverified'}; filed ${x.filing_date??'unverified'}${x.source_kind==='furnished_earnings_release'?'; furnished earnings release':''}).`]});const lines=[`Moonlit Equity Research Engine · Sailing Studio | ${e.ticker} | ${context} review`,
     `Data type: ${dataMode==='synthetic_demo'?'FICTIONAL DEMO (generated securities, benchmark, valuation and accounting facts; no real market or filing data)':dataMode==='offline_replay'?'Offline user-supplied data':dataMode==='live_provider'?'Provider snapshot':'Unverified mode'}.`,
     `Completed market date: ${e.market_as_of??"unavailable"} (${e.market_status}); expected: ${e.expected_session??"unavailable"}.`,
+    ...(verdict?[verdict.headline,...verdict.lines]:[]),
     ...reviewNotes(e).map(o=>o.text),
     `Price: ${pct(c?.depth126)} below 126-close high; last 5 sessions ${pct(c?.return5,true)}.`,
     `Recovery: ${l[0]}; ${l[1]} Return over 20 closes ${pct(c?.return20,true)}; vs ${bench} ${pp(c?.spy_excess20)}.`,
@@ -164,7 +165,7 @@ export function readingForDiscussion(e:Evidence,context:ReviewContext,dataMode?:
     ...keyFields,
     `Evidence ID: ${e.evidence_id}. Research generation timestamp: ${e.research_generation}. Evidence Passport checksum: ${manifestId??"not supplied"}.`,
     "This is a display-rounded discussion summary, not an exact numerical verification.",
-    "Observations only; not a forecast, holding, investment decision or trade instruction. A price decline is not proof of undervaluation. Use the complete Evidence Passport to verify exact values and definitions; independently challenge the sources."];
- if(!c)lines[3]="Price: unavailable — "+(e.market.reason??"current comparable completed evidence is unavailable.");
+    "Experimental estimates concern volatility only. No return prediction, holding, investment decision or trade instruction. A price decline is not proof of undervaluation. Use the complete Evidence Passport to verify exact values and definitions; independently challenge the sources."];
+ if(!c)lines[lines.findIndex(line=>line.startsWith("Price:"))]="Price: unavailable — "+(e.market.reason??"current comparable completed evidence is unavailable.");
  return lines.map(line=>fictionalDisplay(line,fictional)??line).join("\n")
 }

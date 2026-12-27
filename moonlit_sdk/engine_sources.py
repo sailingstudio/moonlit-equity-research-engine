@@ -22,7 +22,9 @@ LEGACY_ENGINE_FILES = ('src/second_gate.py','src/second_gate_market.py','src/sec
 
 # Public-source identity is a distinct policy, never a partial private identity.
 PUBLIC_IDENTITY_VERSION_V1 = "moonlit-public-source-v1"
-PUBLIC_IDENTITY_VERSION = "moonlit-public-source-v2"
+PUBLIC_IDENTITY_VERSION_V2 = "moonlit-public-source-v2"
 PRIVATE_REFERENCE_FILES = ("src/historical_risk_reference.json", "src/risk_intelligence_context.json")
 PUBLIC_ENGINE_FILES_V1 = tuple(f for f in ENGINE_FILES if f not in PRIVATE_REFERENCE_FILES)
-PUBLIC_ENGINE_FILES = PUBLIC_ENGINE_FILES_V1 + ("src/analyst_intelligence.py", "server/analyst_intelligence_service.py")
+PUBLIC_ENGINE_FILES_V2 = PUBLIC_ENGINE_FILES_V1 + ("src/analyst_intelligence.py", "server/analyst_intelligence_service.py")
+PUBLIC_IDENTITY_VERSION = "moonlit-public-source-v3"
+PUBLIC_ENGINE_FILES = PUBLIC_ENGINE_FILES_V2 + ("src/native_tracking.py", "moonlit_sdk/verdict.py")

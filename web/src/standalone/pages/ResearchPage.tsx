@@ -93,7 +93,7 @@ export function ResearchPage() {
 
     <ResearchSectionNav active={activeTab} onSelect={selectTab}/>
 
-    <div hidden={activeTab==='fundamentals'||activeTab==='patterns'}><TimingCheck view={activeTab==='signals'?'market':activeTab==='evidence'?'evidence':'overview'} key={data.ticker} data={data} onNavigate={selectTab} onRefresh={()=>refresh.mutate({symbol:ticker,previousDate:data.data_spine?.completed_market_date})}/></div>
+    <div hidden={activeTab==='fundamentals'||activeTab==='patterns'}><TimingCheck industryTrackingEnabled={preview.data?.tracking_native===true} view={activeTab==='signals'?'market':activeTab==='evidence'?'evidence':'overview'} key={data.ticker} data={data} onNavigate={selectTab} onRefresh={()=>refresh.mutate({symbol:ticker,previousDate:data.data_spine?.completed_market_date})}/></div>
     <div hidden={activeTab!=='patterns'}><HistoricalPatterns active={activeTab==='patterns'} key={data.ticker+':'+data.fetched_at} data={data}/></div>
     {activeTab==='fundamentals'&&<FundamentalsTab data={data} valuation={valuation} valuationLoading={valuationPending} valuationError={valuationError} onRetryValuation={()=>candidate&&!valuation?query.refetch():valuationQuery.refetch()}/>}
     <DataProvenance spine={data.data_spine} busy={query.isFetching||(refresh.isPending&&refresh.variables?.symbol===ticker)} error={(refresh.variables?.symbol===ticker?refresh.error?.message:null)??query.error?.message} checked={refresh.isSuccess&&refresh.variables?.symbol===ticker?(refresh.data.data_spine?.completed_market_date===refresh.variables.previousDate?'Sources checked · same completed session':'Sources checked · market date updated'):null} onRefresh={()=>refresh.mutate({symbol:ticker,previousDate:data.data_spine?.completed_market_date})}/>

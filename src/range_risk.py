@@ -183,7 +183,209 @@ def load_model(path):
     return m, hashlib.sha256(raw).hexdigest()
 
 
-def readout(path, prices, spy, session, *, presentation=None):
+CHALLENGER_VERSION = "heritage-level-log6-blend-v1"
+LOG6 = BASE + RANGE[:3]
+
+
+def challenger_readout(path, model, model_sha, last, session, level):
+    """Local opt-in, same-origin challenger. Strict level digest binding.
+
+    Log6 uses six already-existing inputs; it is a separate fitted functional
+    form, not a 30-variable model. No interval or score change is claimed.
+    """
+    base = dict(
+        version=CHALLENGER_VERSION,
+        status="withheld",
+        as_of=session,
+        horizon=HORIZON,
+        score_effect=False,
+    )
+    try:
+        if not Path(path).is_file() or Path(path).stat().st_size > 32768:
+            raise ValueError("Invalid challenger file")
+        raw = Path(path).read_bytes()
+        c = json.loads(raw)
+        if (
+            c["version"] != CHALLENGER_VERSION
+            or c["horizon"] != HORIZON
+            or c["level_model_sha256"] != model_sha
+            or c["trained_through"] != model["trained_through"]
+            or c["trained_through"] >= session
+            or c["observations"] != model["observations"]
+            or c["weight_level"] != 0.5
+            or c["score_effect"] is not False
+        ):
+            raise ValueError("Model or origin mismatch")
+        b = c["log6"]
+        if (
+            b["fields"] != list(LOG6)
+            or any(
+                not isinstance(b[key], list)
+                or len(b[key]) != 6
+                or any(type(value) not in (int, float) for value in b[key])
+                for key in ("center", "scale", "coef")
+            )
+            or any(
+                type(b[key]) not in (int, float)
+                for key in ("intercept", "multiplicative_calibration")
+            )
+        ):
+            raise ValueError("Unsupported inputs")
+        center, scale, coef = (
+            np.array(b[k], dtype=float) for k in ("center", "scale", "coef")
+        )
+        if (
+            any(
+                x.shape != (6,) or not np.isfinite(x).all()
+                for x in (center, scale, coef)
+            )
+            or min(scale) <= 0
+        ):
+            raise ValueError("Invalid fitted parameter")
+        intercept, k = float(b["intercept"]), float(b["multiplicative_calibration"])
+        v = last[list(LOG6)].to_numpy(float)
+        if (
+            not np.isfinite(v).all()
+            or not math.isfinite(intercept)
+            or not math.isfinite(k)
+            or not 0 < k < 10
+        ):
+            raise ValueError("Invalid feature/calibration")
+        z = ((np.log(v.clip(1e-6)) - center) / scale).clip(-6, 6)
+        log6 = float(np.exp(intercept + z @ coef)[0] * k)
+        blend = 0.5 * (level + log6)
+        if not 0 < log6 < 10 or not 0 < blend < 10:
+            raise ValueError("Invalid estimate")
+        return {
+            **base,
+            "status": "estimated",
+            "level_model_sha256": model_sha,
+            "challenger_sha256": hashlib.sha256(raw).hexdigest(),
+            "training_end": c["trained_through"],
+            "level24": level,
+            "corrected_log6": log6,
+            "annualized_volatility": blend,
+            "difference_from_level": blend - level,
+            "weight_level": 0.5,
+            "historical_range": None,
+            "note": "Experimental point forecast; no separately validated error range; not a return or score.",
+        }
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        IndexError,
+        ArithmeticError,
+        RecursionError,
+    ):
+        return {
+            **base,
+            "reason": "Challenger file, level digest, cutoff or verified inputs unavailable.",
+        }
+
+
+PRIMARY_KIND = "heritage-24plus6-primary-v1"
+FALLBACK_KIND = "heritage-expanded24-fallback-v1"
+
+
+def select_primary(outlook):
+    """Select the bound equal blend as canonical forecast, or explicit level fallback.
+    The contribution breakdown always belongs to the level component.
+    """
+    from copy import deepcopy
+
+    o = deepcopy(outlook)
+    if o.get("status") != "estimated":
+        return {**o, "requested_model": PRIMARY_KIND}
+    scope = o.get("research_scope") or {}
+    if (
+        scope.get("kind") != "heritage-expanded24-research-v1"
+        or scope.get("score_effect") is not False
+    ):
+        return {
+            "version": VERSION,
+            "horizon": HORIZON,
+            "status": "unavailable",
+            "requested_model": PRIMARY_KIND,
+            "reason": "Primary configuration requires the verified local expanded24 model.",
+        }
+    c = o.get("challenger") or {}
+
+    def positive(v):
+        return type(v) in (int, float) and math.isfinite(v) and 0 < v < 10
+
+    def digest(v):
+        return (
+            isinstance(v, str)
+            and len(v) == 64
+            and all(x in "0123456789abcdef" for x in v)
+        )
+
+    v, l, g = c.get("annualized_volatility"), c.get("level24"), c.get("corrected_log6")
+    if (
+        c.get("status") == "estimated"
+        and c.get("version") == CHALLENGER_VERSION
+        and c.get("level_model_sha256") == o.get("model_sha256")
+        and digest(c.get("level_model_sha256"))
+        and digest(c.get("challenger_sha256"))
+        and c["challenger_sha256"] != c["level_model_sha256"]
+        and c.get("as_of") == o.get("as_of")
+        and c.get("training_end") == o.get("training_end")
+        and c.get("horizon") == HORIZON
+        and c.get("weight_level") == 0.5
+        and c.get("score_effect") is False
+        and all(positive(x) for x in (v, l, g, o.get("annualized_volatility")))
+        and math.isclose(l, o["annualized_volatility"], abs_tol=1e-12)
+        and math.isclose(v, 0.5 * (l + g), abs_tol=1e-12)
+    ):
+        component = {
+            "kind": "expanded24-level-component",
+            "model_sha256": o["model_sha256"],
+            "annualized_volatility": l,
+            "intercept": o.pop("intercept"),
+            "contributions": o.pop("contributions"),
+        }
+        o.update(
+            model_kind=PRIMARY_KIND,
+            requested_model=PRIMARY_KIND,
+            model_sha256=c["challenger_sha256"],
+            annualized_volatility=v,
+            level_component=component,
+            historical_range=None,
+            score_effect=False,
+        )
+        return o
+    # A missing or corrupt log branch may not masquerade as an ensemble.
+    o.update(
+        model_kind=FALLBACK_KIND,
+        requested_model=PRIMARY_KIND,
+        historical_range=None,
+        score_effect=False,
+        fallback_reason="24+6 unavailable; verified expanded24 level estimate shown instead.",
+    )
+    o["challenger"] = {
+        "version": CHALLENGER_VERSION,
+        "status": "withheld",
+        "score_effect": False,
+        "as_of": o.get("as_of"),
+        "horizon": HORIZON,
+        "reason": "Log branch or same-origin binding unavailable.",
+    }
+    return o
+
+
+def readout(
+    path,
+    prices,
+    spy,
+    session,
+    *,
+    presentation=None,
+    challenger_path=None,
+    primary_blend=False,
+):
     """An invalid or future-trained optional model never invalidates observed facts."""
     missing = dict(version=VERSION, status="unavailable", horizon=HORIZON)
     try:
@@ -226,14 +428,70 @@ def readout(path, prices, spy, session, *, presentation=None):
             k: float(effects.loc[list(v)].sum()) for k, v in groups.items()
         }
         if presentation is not None:
-            raw_values=last.iloc[0]
-            presentation.update(version="risk-explanation-v1",as_of=session,model_sha256=digest,
-                features=[{"name":name,"group":group,"value":float(raw_values[name]),
-                    "standardized_clipped":float(np.clip((raw_values[name]-model["center"][FEATURES.index(name)])/model["scale"][FEATURES.index(name)],-6,6)),
-                    "coefficient":model["coef"][FEATURES.index(name)],"contribution":float(effects[name])}
-                    for group,names in groups.items() for name in names])
+            raw_values = last.iloc[0]
+            presentation.update(
+                version="risk-explanation-v1",
+                as_of=session,
+                model_sha256=digest,
+                features=[
+                    {
+                        "name": name,
+                        "group": group,
+                        "value": float(raw_values[name]),
+                        "standardized_clipped": float(
+                            np.clip(
+                                (
+                                    raw_values[name]
+                                    - model["center"][FEATURES.index(name)]
+                                )
+                                / model["scale"][FEATURES.index(name)],
+                                -6,
+                                6,
+                            )
+                        ),
+                        "coefficient": model["coef"][FEATURES.index(name)],
+                        "contribution": float(effects[name]),
+                    }
+                    for group, names in groups.items()
+                    for name in names
+                ],
+            )
         band = model.get("error_band")
-        return dict(
+        extra = {}
+        scope = model.get("research_scope")
+        if (
+            isinstance(scope, dict)
+            and scope.get("kind") == "heritage-expanded24-research-v1"
+            and scope.get("score_effect") is False
+            and type(scope.get("training_names")) is int
+            and 0 < scope["training_names"] <= model["observations"]
+            and scope.get("training_observations") == model.get("observations")
+            and all(
+                isinstance(scope.get(k), str)
+                and len(scope[k]) == 64
+                and all(x in "0123456789abcdef" for x in scope[k])
+                for k in ("protocol_sha256", "fit_source_sha256")
+            )
+        ):
+            extra["research_scope"] = {
+                k: scope[k]
+                for k in (
+                    "kind",
+                    "training_names",
+                    "training_observations",
+                    "protocol_sha256",
+                    "fit_source_sha256",
+                    "score_effect",
+                )
+            }
+            # The prior error-band was not validated for this refitted model.
+            band = None
+        if challenger_path:
+            extra["challenger"] = challenger_readout(
+                challenger_path, model, digest, last, session, forecast
+            )
+        out = dict(
+            **extra,
             version=VERSION,
             status="estimated",
             historical_range=(
@@ -257,6 +515,7 @@ def readout(path, prices, spy, session, *, presentation=None):
             systematic63=float(last.systematic.iloc[0]),
             residual63=float(last.residual.iloc[0]),
         )
+        return select_primary(out) if primary_blend else out
     except (
         OSError,
         ValueError,
@@ -273,9 +532,26 @@ def readout(path, prices, spy, session, *, presentation=None):
         }
 
 
-def attach_outlook(market, prices, spy, path, *, presentation=None):
+def attach_outlook(
+    market,
+    prices,
+    spy,
+    path,
+    *,
+    presentation=None,
+    challenger_path=None,
+    primary_blend=False,
+):
     """Only attach to a verified current equity result. No fallback to a different model."""
     current = market.get("current") or {}
     risk = current.get("risk") or {}
     if path and risk.get("grade") and market.get("as_of"):
-        risk["outlook"] = readout(path, prices, spy, market["as_of"], presentation=presentation)
+        risk["outlook"] = readout(
+            path,
+            prices,
+            spy,
+            market["as_of"],
+            presentation=presentation,
+            challenger_path=challenger_path,
+            primary_blend=primary_blend,
+        )

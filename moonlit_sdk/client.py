@@ -95,6 +95,8 @@ def summarize(bundle: dict) -> str:
         lines.append("All displayed market and P/E inputs are simulated; the SPY reference is simulated, not actual ETF price data.")
     if market.get("reason") and not c:
         lines.append("Market evidence unavailable: "+market["reason"])
+    if review_notes := b.get('research_verdict'):
+        lines.extend(['', review_notes['headline'], *review_notes['lines']])
     lines.extend(['', 'Evidence observations:'])
     lines.extend(f'- [{x["kind"]}] {x["text"]}' for x in b['observations'])
     risk_audit=e.get('risk_intelligence') or {}

@@ -2,6 +2,10 @@
 
 **Sailing Studio · Moonlit Equity Research Engine**
 
+### Research verdict in 5.4.1
+
+Read `brief.research_verdict` in a verified bundle. The tool response also surfaces `research_verdict` at the top level. Earlier receipts can omit this field. Check the completed session and data mode before quoting anything. The three contexts share identical interpretation. `total_21` compares total risk with past volatility. Full detail may add `tracking_63` versus a named industry fund and `expectations` with the conditional MATP price, fractional gap and next-year EPS revision. Preserve missing fields, disagreement and fallback labels. A current-vintage revision is a reported lookback. Never represent it as a previously archived estimate. See [model setup and limitations](RISK-VERDICT.md).
+
 Use Moonlit when an AI or notebook needs a dated, defined equity measurement rather than an improvised calculation. Retrieve the same security evidence used by the browser through a configured local HTTP API, CLI or optional MCP host, inspect measurement coverage, and test a typed claim against its Evidence Passport.
 
 For example, an AI can verify whether a completed-session pullback exceeds 20%, compare observed recovery and recent downside risk, or identify an absent benchmark without inventing a substitute. Its value is consistent calculation and inspectable evidence across tools. The engine is an independent research measurement layer, not a substitute for the analyst's thesis.

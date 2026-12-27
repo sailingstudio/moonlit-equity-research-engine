@@ -322,7 +322,12 @@ def _build_research_payload(ticker: str, period: str, *, completed_cache_refresh
         market_evidence=compute_market_evidence(data.prices,benchmarks,spine,instrument_scope=scope,currency=str(data.info.get("currency") or "").upper(),presentation=timeline)
     except (ValueError,KeyError,TypeError,IndexError,ArithmeticError,AttributeError,ImportError):
         market_evidence=unavailable_market_evidence(spine,reason="Verified security evidence could not be computed.")
-    attach_outlook(market_evidence, data.prices, benchmarks.get("SPY"), os.getenv("MOONLIT_RISK_MODEL"),presentation=risk_explanation)
+    challenger = os.getenv("MOONLIT_RISK_CHALLENGER")
+    primary = os.getenv("MOONLIT_RISK_PRIMARY", "24plus6" if challenger else "level")
+    attach_outlook(
+        market_evidence, data.prices, benchmarks.get("SPY"), os.getenv("MOONLIT_RISK_MODEL"),
+        presentation=risk_explanation, challenger_path=challenger, primary_blend=primary=="24plus6",
+    )
     common = {
         "second_gate_market":market_evidence,
         "market_presentation":{"version":"workbench-presentation-v1","ticker":symbol,"research_generation":fetched_at.isoformat(),"as_of":spine.get("completed_market_date"),"timeline":timeline or None,"risk_explanation":risk_explanation or None},
@@ -348,6 +353,10 @@ def _build_research_payload(ticker: str, period: str, *, completed_cache_refresh
         "price_history": _price_rows(indicators, volume_context),
         "quote_currency": str(data.info.get("currency") or "").upper() or None,
     }
+
+    from src.native_tracking import enabled as native_tracking_enabled, prepare_basis
+    if native_tracking_enabled():
+        common["industry_tracking_basis"]=prepare_basis(common,data.prices,benchmarks.get("SPY"))
 
     reasons=[]
     if market_evidence["status"]!="observed":

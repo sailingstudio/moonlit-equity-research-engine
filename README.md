@@ -8,7 +8,13 @@ Moonlit is a local equity research workbench and Python toolkit. Trace a stock鈥
 
 [Run the offline example](#try-it-offline) 路 [Open the workbench](#run-the-browser-workbench) 路 [Explore the methods](docs/METHODOLOGY.md) 路 [Research workbench](docs/RESEARCH-WORKBENCH.md) 路 [Use the API](docs/AGENT-INTEGRATION.md)
 
-## Research workbench 路 5.2
+## New in 5.4.1 路 Research verdict
+
+See when forecast risk differs from recent history and when analyst target premiums conflict with earnings revisions. The workbench, SDK and AI tools share one dated interpretation. Optional local models estimate **21-session total volatility** and **63-session industry tracking volatility**. The historical risk grade and valuation weights keep their existing definitions.
+
+[Run both models offline or train your own](docs/RISK-VERDICT.md) 路 [Read the release notes](docs/RELEASE-READINESS.md)
+
+## Research workbench
 
 **A clearer way to read a stock's evidence.** Four independent instruments put price position, historical risk, volatility and annual company health at a glance. Explore the chronological market structure, conditional historical patterns, company valuation and model validation without combining them into a single recommendation.
 
@@ -76,7 +82,7 @@ A trained volatility model and its matching validation report can be configured 
 
 Moonlit keeps the original peak fixed while a pullback unfolds. Two shares can finish 19% below their highs on different paths. A move from 100 to 90 to 81 is a continuing decline. A move from 100 to 80 to 90 to 81 includes a failed rebound. The [replay code](src/market_evidence.py) tracks that distinction using only information available at each close.
 
-The [local volatility model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the price path. Its optional locally trained estimate is inspectable alongside six simpler comparisons, an empirical historical error range and additive feature contributions. The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. The existing selected-firm valuation assessment remains independent. Analyst Intelligence separately shows the recency-only consensus, half-premium and three-quarter-premium sensitivity, annual EPS estimates, revisions and eligibility reasons; these research references do not change the valuation balance or Verdict.
+The [local volatility model](docs/RANGE-RISK.md) separates market exposure, trading ranges, overnight gaps and the price path. The original level model supports historical error ranges and additive contributions. The 24+6 blend separates its two estimates and withholds an unvalidated range. The [valuation review](docs/ANALYST-TARGETS.md) shows how the conclusion changes with analyst coverage. Inspect who contributed a target, how old it is and how far the average moves when one firm is removed. Corporate financial health comes from reported accounts. The existing selected-firm valuation assessment remains independent. Analyst Intelligence separately shows the recency-only consensus, half-premium and three-quarter-premium sensitivity, annual EPS estimates, revisions and eligibility reasons; the research verdict interprets these references separately from the valuation balance.
 
 For independent testing, [run the offline study](docs/METHODOLOGY.md#offline-study) on your own daily data. It compares price stages and risk measurements against common baselines on later dates. The project makes no claim of excess returns.
 

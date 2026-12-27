@@ -148,3 +148,30 @@ def test_research_currency_enrichment_preserves_public_event_rows():
     assert [{k:v for k,v in r.items() if k != "explicit_currency"} for r in enriched] == events
     with pytest.raises(ValueError):
         research_event_currency_status(frame,DAY,events[:1])
+
+
+def test_verdict_keeps_growth_revision_and_price_gap_distinct():
+    from moonlit_sdk.verdict import expectations
+    intel = dict(targets=target(), expectations=annual_expectations(raw(),retrieved_at=NOW))
+    v, note = expectations(intel)
+    assert v["divergence"] is True and "opposite" in note
+    assert v["matp_half_premium"] == pytest.approx(107.5)
+    assert v["half_premium_gap"] == pytest.approx(.075)
+    assert v["expected_eps_growth"] > 0 > v["reported_next_year_revision_90d"]
+    intel["expectations"]["periods"][1]["analyst_count"]=1
+    v, note = expectations(intel)
+    assert v["divergence"] is None and v["reported_next_year_revision_90d"] is None
+    intel["targets"]["status"]="fragile"
+    assert expectations(intel)[0]["matp_half_premium"] is None
+
+
+def test_research_verdict_matches_all_contexts_and_tool():
+    from moonlit_sdk import invoke_tool, summarize
+    packet = invoke_tool("moonlit_demo", {"case":"showcase"})
+    verdict = packet["research_verdict"]
+    assert verdict["expectations"]["divergence"] is True
+    assert verdict["score_effect"] is False
+    bundle=packet["passport_bundle"]
+    assert all(v["research_verdict"]==verdict for v in bundle["briefs"].values())
+    assert verdict["headline"] in summarize(bundle)
+    assert invoke_tool("moonlit_demo",{"case":"missing"})["research_verdict"]["status"]=="withheld"
