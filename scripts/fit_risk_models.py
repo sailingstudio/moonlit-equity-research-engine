@@ -15,26 +15,36 @@ from src.range_risk import CHALLENGER_VERSION, LOG6, RIDGE, eligible, features, 
 
 
 def log_fit(rows, fields, equal=False):
-    """Standardized log ridge with in-sample multiplicative bias correction."""
-    x = np.log(rows[list(fields)].to_numpy(float).clip(1e-6))
+    """Research-compatible log ridge and training-only RMS ratio calibration.
+
+    Unlike the arithmetic mean ratio, the RMS ratio targets variance-scale
+    QLIKE for one positive scale factor (away from numerical loss floors).
+    Standardized training inputs are not clipped; prediction and calibration
+    use the same ±6 clipping rule as inference.
+    """
+    raw = rows[list(fields)].to_numpy(float)
+    target = rows.target.to_numpy(float)
+    if (
+        len(target) < 252
+        or not np.isfinite(raw).all()
+        or not np.isfinite(target).all()
+        or (raw < 0).any()
+        or (target < 0).any()
+    ):
+        raise ValueError("Need at least 252 mature finite nonnegative observations per fit")
+    x = np.log(raw.clip(1e-6))
     if equal:
         x = x.mean(axis=1, keepdims=True)
-    y = rows.target.to_numpy(float)
-    if (
-        len(y) < 252
-        or not np.isfinite(x).all()
-        or not np.isfinite(y).all()
-        or min(y) <= 0
-    ):
-        raise ValueError("Need at least 252 mature positive observations per fit")
-    mean, sd = x.mean(axis=0), x.std(axis=0)
-    sd[sd < 1e-10] = 1
-    z = ((x - mean) / sd).clip(-6, 6)
-    intercept = np.log(y).mean()
+    y = np.log(target.clip(1e-6))
+    mean, sd = x.mean(axis=0), x.std(axis=0).clip(1e-8)
+    z = (x - mean) / sd
+    intercept = y.mean()
     coef = np.linalg.solve(
-        z.T @ z + len(z) * RIDGE * np.eye(z.shape[1]), z.T @ (np.log(y) - intercept)
+        z.T @ z + len(z) * RIDGE * np.eye(z.shape[1]), z.T @ (y - intercept)
     )
-    k = (y / np.exp(intercept + z @ coef)).mean()
+    k = np.sqrt(np.mean(np.exp(2 * (y - intercept - z.clip(-6, 6) @ coef))))
+    if not np.isfinite(k) or k <= 0:
+        raise ValueError("Invalid training calibration")
     return dict(
         fields=list(fields),
         mean=mean.tolist(),
@@ -45,9 +55,15 @@ def log_fit(rows, fields, equal=False):
     )
 
 
+def completed_month_ends(dates):
+    """Exclude the trailing partial/unconfirmed month of the observed panel."""
+    return dates[:-1][dates[:-1].month != dates[1:].month]
+
+
 def tracking_rows(bars):
-    """Daily training examples. Fit the market leg first, then orthogonal industry."""
+    """Month-end origins, daily features and 63-session matured spread labels."""
     dates = _calendar("XNYS").sessions_in_range(bars.date.min(), bars.date.max())
+    month_ends = completed_month_ends(dates)
     blocks = []
     for ticker, group in bars.groupby("ticker"):
         if (
@@ -64,7 +80,7 @@ def tracking_rows(bars):
         m = g.spy.pct_change(fill_method=None)
         i = s.pct_change(fill_method=None)
         spread = r - i
-        t = f[list(N[-3:])].copy()
+        t = f[[*N[-3:], "vol63"]].copy()
         for n in (20, 63, 126):
             t[f"tr{n}"] = spread.rolling(n).std() * np.sqrt(252)
 
@@ -83,12 +99,20 @@ def tracking_rows(bars):
         t["own"] = np.sqrt((cov(r, r) - market - sector).clip(lower=0) * 252)
         t["target"] = spread.rolling(63).std().shift(-63) * np.sqrt(252)
         t["end"] = dates.to_series().shift(-63)
+        # Match the eligibility of the research panel, including a complete
+        # future relative-return path, without using that return as a predictor.
+        t["ret"] = (adj.shift(-63) / adj - 1) - (
+            (1 + i).rolling(63).apply(np.prod, raw=True).shift(-63) - 1
+        )
         t["ticker"] = ticker
         t["pool"] = group.pool.iloc[0]
         blocks.append(
-            t[eligible(g, adj) & (t[list(W)] > 0).all(axis=1) & t.target.gt(0)].dropna()
+            t[eligible(g, adj) & dates.isin(month_ends)].replace(
+                [np.inf, -np.inf], np.nan
+            ).dropna()
         )
-    return pd.concat(blocks)
+    return (pd.concat(blocks).rename_axis("date").reset_index()
+            .sort_values(["date", "ticker"]))
 
 
 def build(bars, cutoff):
@@ -110,7 +134,6 @@ def build(bars, cutoff):
     if bars.groupby(["date", "proxy"]).industry.nunique().gt(1).any():
         raise ValueError("Conflicting industry closes")
     data = panel(bars)
-    data = data[data.target.gt(0)]
     level = fit(data)
 
     def digest(raw):
@@ -121,7 +144,7 @@ def build(bars, cutoff):
         score_effect=False,
         training_names=int(data.ticker.nunique()),
         training_observations=len(data),
-        protocol_sha256=digest(b"local-daily-log-ridge-v1"),
+        protocol_sha256=digest(b"local-heritage-daily21-monthend63-log-rms-v2"),
         fit_source_sha256=digest(Path(__file__).read_bytes()),
     )
 
@@ -163,6 +186,8 @@ def build(bars, cutoff):
     tracking = dict(
         version="heritage-native-tracking-model-v1",
         score_effect=False,
+        fit_protocol="local-heritage-monthend63-log-rms-v2",
+        fit_source_sha256=digest(Path(__file__).read_bytes()),
         years={str(cutoff.year): fits},
     )
     return {
@@ -175,7 +200,8 @@ def build(bars, cutoff):
 def example_bars():
     from scripts.demo_range_risk import fictional_bars
 
-    bars = fictional_bars()
+    # Enough independent fictional base names for 252 month-end labels.
+    bars = fictional_bars(extra_training_names=10)
     bars["pool"] = np.where(bars.ticker == "DEMO-B", "additional", "base")
     bars["proxy"] = "XLK"
     dates = bars.date.unique()

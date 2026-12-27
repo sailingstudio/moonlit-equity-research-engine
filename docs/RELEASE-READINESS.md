@@ -1,8 +1,15 @@
 # Release status
 
-**Moonlit Equity Research Engine · 5.4.1 source edition.**
+**Moonlit Equity Research Engine · 5.4.2 source edition.**
 
 Moonlit is a reproducible security evidence engine, not a financial-data subscription, personalized investment service, or validated predictor.
+
+## Changes in 5.4.2 — Refit consistency
+
+- The optional local refit utility now uses the research-compatible log-ridge specification: unclipped standardized fit, inference-time clipping and RMS ratio calibration on mature training rows.
+- Industry tracking fits use month-end origins with 63-session matured spread labels. The 21-session level model continues to use daily origins. Existing fitted artifact inference and score-free boundaries are unchanged.
+- Refit artifacts previously generated with the 5.4.1 utility in a new directory; do not overwrite frozen forecasts. The source continues to exclude licensed data and private model parameters.
+- Local validation: 462 Python tests passed (one upstream warning), both risk-horizon fictional refits and the verified evidence demo passed, all five existing fictional Evidence Passports matched the selected source, and the locked web production build passed.
 
 ## Changes in 5.4.1 — Research verdict
 
@@ -55,7 +62,7 @@ The [offline study](METHODOLOGY.md#offline-study) compares classification and ri
 ## Included
 
 - Local browser workbench with fictional-first onboarding and five generated cases, including a complete operating-company example. Initial Watchlist security identifiers are examples only. No automatic market-provider request on initial navigation. The default Yahoo provider is available through the normal search workflow: the first real query includes an explicit rights acknowledgment, with a session-only Workbench permission separate from the isolated agent service. No market data is fetched until the operator explicitly submits the authorized research request.
-- Dependency-free Python SDK and CLI 5.4.1 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
+- Dependency-free Python SDK and CLI 5.4.2 with offline integrity and typed claim auditing. Local read-only HTTP/OpenAPI and optional MCP stdio adapters use the same calculation core.
 - Dated, separate market and business observations, explicit missing evidence, opt-in completed-bar cache and separately opt-in persistent observation history.
 - Native OHLC geometry and explicit instrument identity checks; validated provider-facing ticker inputs; bounded local state and navigation generation checks.
 - No actual market-derived cohort reference data, historical research datasets or aggregate tables are bundled. Risk bands and other current observations do not depend on them.

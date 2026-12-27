@@ -66,7 +66,7 @@ def test_local_native_parity_and_blend(local, models):
         and p["model_sha256"] == sha
         and p["historical_range"] is None
     )
-    assert p["research_scope"]["training_names"] == 2
+    assert p["research_scope"]["training_names"] == 12
     assert p["training_end"] < "2026-12-24"
     c = p["challenger"]
     assert (

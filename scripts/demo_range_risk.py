@@ -12,7 +12,7 @@ from src.market_hours import _calendar
 from src.range_risk import readout
 
 
-def fictional_bars():
+def fictional_bars(extra_training_names=0):
     dates = _calendar("XNYS").sessions_in_range("2020-01-02", "2024-12-31")
     rng = np.random.default_rng(16)
     n = len(dates)
@@ -20,7 +20,10 @@ def fictional_bars():
     market = volatility * rng.normal(size=n)
     benchmark = 100 * np.exp(np.cumsum(market))
     frames = []
-    for i, name in enumerate(("DEMO-A", "DEMO-B", "DEMO-C")):
+    names = ("DEMO-A", "DEMO-B", "DEMO-C") + tuple(
+        f"DEMO-FIT-{i:02d}" for i in range(extra_training_names)
+    )
+    for i, name in enumerate(names):
         move = (0.8 + i * 0.1) * market + volatility * rng.normal(size=n)
         close = 80 * np.exp(np.cumsum(move))
         opening = close * np.exp(-0.6 * move)

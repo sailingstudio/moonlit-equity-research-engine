@@ -74,7 +74,7 @@ def test_exact_fields_and_cutoff(pair):
     assert t["fit_receipts"]["old_nine"]["fit_identity"] == "local_fit"
     assert t["fit_receipts"]["old_nine"]["rows"] >= 252
     assert t["fit_receipts"]["expanded_three"]["rows"] >= 252
-    assert t["fit_receipts"]["expanded_three"]["names"] == 2
+    assert t["fit_receipts"]["expanded_three"]["names"] == 12
     assert not t["score_effect"] and not t["prospective_receipt"]
     spread = b["Adj Close"].pct_change() - s.pct_change()
     for j in (20, 63, 126):
