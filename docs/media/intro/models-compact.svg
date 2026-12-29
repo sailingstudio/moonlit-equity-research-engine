@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="350" viewBox="0 0 400 350" role="img" aria-labelledby="name explanation">
+<title id="name">One average, two interpretations</title><desc id="explanation">The reference is 30%. Forecasts of 28% and 38% straddle it. Forecasts of 32% and 34% both exceed it. Both means are 33%.</desc>
+<rect width="400" height="350" fill="#f4f8fd"/>
+<text x="26" y="33" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#1f64b0" font-weight="600" text-anchor="start" letter-spacing="1">02   MODEL PAIRS</text>
+<text x="374" y="33" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="end" letter-spacing="0.3">21 SESSIONS</text>
+<path d="M26 49 L374 49" fill="none" stroke="#bfd2e5" stroke-width="1"/>
+<text x="125.4" y="80" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#a5412c" font-weight="600" text-anchor="end" letter-spacing="0">Reference 30%</text>
+<text x="200.0" y="80" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1f64b0" font-weight="600" text-anchor="start" letter-spacing="0">Mean 33%</text>
+<path d="M125.4 91 L125.4 279" fill="none" stroke="#a5412c" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M200.0 91 L200.0 279" fill="none" stroke="#1f64b0" stroke-width="1.6" stroke-dasharray="2 4"/>
+<text x="26" y="111" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#112d51" font-weight="600" text-anchor="start" letter-spacing="0">Split</text>
+<path d="M26 150 L374 150" fill="none" stroke="#bfd2e5" stroke-width="1.4"/>
+<path d="M75.7 150 L324.3 150" fill="none" stroke="#112d51" stroke-width="2.7"/>
+<circle cx="75.7" cy="150" r="6" fill="white" stroke="#112d51" stroke-width="2"/>
+<text x="75.7" y="133" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#112d51" font-weight="600" text-anchor="middle" letter-spacing="0">28%</text>
+<circle cx="324.3" cy="150" r="6" fill="white" stroke="#112d51" stroke-width="2"/>
+<text x="324.3" y="133" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#112d51" font-weight="600" text-anchor="middle" letter-spacing="0">38%</text>
+<path d="M200.0 141 l9 9 -9 9 -9 -9Z" fill="#1f64b0" stroke="#f4f8fd" stroke-width="1.5"/>
+<text x="26" y="213" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#112d51" font-weight="600" text-anchor="start" letter-spacing="0">Both above</text>
+<path d="M26 252 L374 252" fill="none" stroke="#bfd2e5" stroke-width="1.4"/>
+<path d="M175.1 252 L224.9 252" fill="none" stroke="#112d51" stroke-width="2.7"/>
+<circle cx="175.1" cy="252" r="6" fill="white" stroke="#112d51" stroke-width="2"/>
+<text x="175.1" y="235" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#112d51" font-weight="600" text-anchor="end" letter-spacing="0">32%</text>
+<circle cx="224.9" cy="252" r="6" fill="white" stroke="#112d51" stroke-width="2"/>
+<text x="224.9" y="235" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#112d51" font-weight="600" text-anchor="start" letter-spacing="0">34%</text>
+<path d="M200.0 243 l9 9 -9 9 -9 -9Z" fill="#1f64b0" stroke="#f4f8fd" stroke-width="1.5"/>
+<path d="M26 292 L374 292" fill="none" stroke="#8da6bf" stroke-width="1"/>
+<path d="M26.0 292 L26.0 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="26.0" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">26%</text>
+<path d="M75.7 292 L75.7 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="75.7" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">28%</text>
+<path d="M125.4 292 L125.4 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="125.4" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">30%</text>
+<path d="M175.1 292 L175.1 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="175.1" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">32%</text>
+<path d="M224.9 292 L224.9 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="224.9" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">34%</text>
+<path d="M274.6 292 L274.6 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="274.6" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">36%</text>
+<path d="M324.3 292 L324.3 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="324.3" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">38%</text>
+<path d="M374.0 292 L374.0 297" fill="none" stroke="#405e79" stroke-width="1"/>
+<text x="374.0" y="318" font-family="Consolas, Liberation Mono, monospace" font-size="14" fill="#405e79" font-weight="400" text-anchor="middle" letter-spacing="0">40%</text>
+</svg>
