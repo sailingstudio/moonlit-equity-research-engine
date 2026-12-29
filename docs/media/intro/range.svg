@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="name explanation">
+<title id="name">The same open and close</title><desc id="explanation">For 21 days both stocks open and close at $100. Their daily lows and highs are $99 and $101, or $96 and $104.</desc>
+<rect width="900" height="340" fill="#f4f8fd"/>
+<text x="32" y="33" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#1f64b0" font-weight="600" text-anchor="start" letter-spacing="1">01   DAILY RANGE</text>
+<text x="868" y="33" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="end" letter-spacing="0.3">21 SESSIONS</text>
+<path d="M32 49 L868 49" fill="none" stroke="#bfd2e5" stroke-width="1"/>
+<text x="32" y="84" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#112d51" font-weight="600" text-anchor="start" letter-spacing="0">$99 to $101 each day</text>
+<text x="32" y="125" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">$104</text>
+<path d="M81 120 L420 120" fill="none" stroke="#bfd2e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="189" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">$100</text>
+<path d="M81 184 L420 184" fill="none" stroke="#bfd2e5" stroke-width="1"/>
+<text x="32" y="253" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">$96</text>
+<path d="M81 248 L420 248" fill="none" stroke="#bfd2e5" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M85.0 168 L85.0 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="85.0" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M101.5 168 L101.5 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="101.5" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M118.1 168 L118.1 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="118.1" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M134.7 168 L134.7 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="134.7" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M151.2 168 L151.2 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="151.2" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M167.8 168 L167.8 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="167.8" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M184.3 168 L184.3 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="184.3" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M200.8 168 L200.8 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="200.8" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M217.4 168 L217.4 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="217.4" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M233.9 168 L233.9 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="233.9" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M250.5 168 L250.5 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="250.5" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M267.1 168 L267.1 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="267.1" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M283.6 168 L283.6 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="283.6" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M300.1 168 L300.1 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="300.1" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M316.7 168 L316.7 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="316.7" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M333.2 168 L333.2 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="333.2" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M349.8 168 L349.8 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="349.8" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M366.4 168 L366.4 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="366.4" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M382.9 168 L382.9 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="382.9" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M399.4 168 L399.4 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="399.4" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M416.0 168 L416.0 200" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="416.0" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<text x="32" y="303" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">Annualized range</text>
+<text x="422" y="309" font-family="Georgia, Times New Roman, serif" font-size="45" fill="#1f64b0" font-weight="400" text-anchor="end" letter-spacing="-1">19.1%</text>
+<text x="478" y="84" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#112d51" font-weight="600" text-anchor="start" letter-spacing="0">$96 to $104 each day</text>
+<text x="478" y="125" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">$104</text>
+<path d="M527 120 L866 120" fill="none" stroke="#bfd2e5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="478" y="189" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">$100</text>
+<path d="M527 184 L866 184" fill="none" stroke="#bfd2e5" stroke-width="1"/>
+<text x="478" y="253" font-family="Consolas, Liberation Mono, monospace" font-size="17" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">$96</text>
+<path d="M527 248 L866 248" fill="none" stroke="#bfd2e5" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M531.0 120 L531.0 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="531.0" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M547.5 120 L547.5 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="547.5" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M564.1 120 L564.1 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="564.1" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M580.6 120 L580.6 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="580.6" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M597.2 120 L597.2 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="597.2" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M613.8 120 L613.8 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="613.8" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M630.3 120 L630.3 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="630.3" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M646.9 120 L646.9 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="646.9" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M663.4 120 L663.4 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="663.4" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M680.0 120 L680.0 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="680.0" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M696.5 120 L696.5 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="696.5" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M713.0 120 L713.0 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="713.0" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M729.6 120 L729.6 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="729.6" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M746.1 120 L746.1 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="746.1" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M762.7 120 L762.7 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="762.7" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M779.2 120 L779.2 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="779.2" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M795.8 120 L795.8 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="795.8" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M812.4 120 L812.4 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="812.4" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M828.9 120 L828.9 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="828.9" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M845.5 120 L845.5 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="845.5" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<path d="M862.0 120 L862.0 248" fill="none" stroke="#1f64b0" stroke-width="2.4"/>
+<circle cx="862.0" cy="184" r="3.3" fill="white" stroke="#1f64b0" stroke-width="2"/>
+<text x="478" y="303" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#405e79" font-weight="400" text-anchor="start" letter-spacing="0">Annualized range</text>
+<text x="868" y="309" font-family="Georgia, Times New Roman, serif" font-size="45" fill="#1f64b0" font-weight="400" text-anchor="end" letter-spacing="-1">76.3%</text>
+<path d="M450 70 L450 312" fill="none" stroke="#bfd2e5" stroke-width="1"/>
+</svg>
