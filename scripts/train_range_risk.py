@@ -30,7 +30,7 @@ VARIANTS = {
 }
 
 
-def panel(bars):
+def panel(bars, *, include_endpoints=False):
     """Align before making labels. Never compress missing trading days."""
     if (
         bars.empty
@@ -51,6 +51,10 @@ def panel(bars):
     for ticker, g in bars.groupby("ticker"):
         a = g.set_index("date").reindex(sessions)
         x, adj = features(a, a.spy)
+        if include_endpoints:
+            from src.path_evidence import matched_ranges
+            for n, (_, endpoint) in matched_ranges(a).items():
+                x[f"endpoint{n}"] = endpoint
         x["reference"] = x[list(BASE)].mean(axis=1, skipna=False)
         x["target"] = adj.pct_change(fill_method=None).rolling(HORIZON).std().shift(
             -HORIZON

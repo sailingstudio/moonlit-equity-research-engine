@@ -4,7 +4,8 @@ import './model-validation.css'
 type Method = 'vol63' | 'reference' | 'calibrated' | 'har' | 'market' | 'range' | 'complete'
 type Score = { method: Method; rmse: number; mae: number; gain?: number; interval_63?: [number, number]; interval_126?: [number, number]; band_dates?: number; coverage?: number; mean_width?: number }
 type Cohort = { sample: 'train' | 'check'; rows: number; dates: number; stocks: number; first_signal: string; last_signal: string; last_outcome: string; scores: Score[] }
-export type ModelValidationResult = { status: 'unavailable'; reason?: string } | { status: 'available'; version: 'range-risk-validation-v1'; model_version: string; model_sha256: string; dataset_sha256: string; dataset_digest_kind: 'csv_file' | 'source_manifest'; report_sha256: string; horizon: number; model_training_end: string; model_observations: number; data_start: string; data_end: string; first_test_year: number; training_signal_start: string | null; cohorts: Cohort[] }
+import { PairedValidation, type PairedReport } from './PairedValidation'
+export type ModelValidationResult = PairedReport | { status: 'unavailable'; reason?: string } | { status: 'available'; version: 'range-risk-validation-v1'; model_version: string; model_sha256: string; dataset_sha256: string; dataset_digest_kind: 'csv_file' | 'source_manifest'; report_sha256: string; horizon: number; model_training_end: string; model_observations: number; data_start: string; data_end: string; first_test_year: number; training_signal_start: string | null; cohorts: Cohort[] }
 
 const methods: Method[] = ['vol63','reference','calibrated','har','market','range','complete']
 const names: Record<Method,string> = {vol63:'63-return historical volatility',reference:'20/63/126 historical mean',calibrated:'Calibrated simple reference',har:'Three-window ridge',market:'Ridge + market exposures',range:'Ridge + ranges and gaps',complete:'Complete 24-input model'}
@@ -22,6 +23,7 @@ export function ModelValidation({ result }: { result?: ModelValidationResult | n
  const full = byMethod.get('complete')
  const validScores = methods.every(k=>{const s=byMethod.get(k);return !!s && finite(s.rmse) && s.rmse>=0 && finite(s.mae) && s.mae>=0})
  const max = validScores ? Math.max(...methods.map(k=>byMethod.get(k)!.rmse), .00001) : 1
+ if (result?.status==='available' && result.version==='range-risk-validation-v2') return <PairedValidation report={result}/>
  const bestReference=validScores?methods.filter(k=>k!=='complete').sort((a,b)=>byMethod.get(a)!.rmse-byMethod.get(b)!.rmse)[0]:undefined
  return <section className="mv-section" aria-labelledby="model-validation-heading">
   <div className="mv-kicker">Model validation · Volatility, not returns</div>

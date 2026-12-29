@@ -58,6 +58,8 @@ def _require(ok):
 
 def validate_report(report):
     """Strict aggregate schema; rejects unexpected fields (including raw rows)."""
+    if isinstance(report, dict) and report.get("version") == VERSION_V2:
+        return _validate_paired(report)
     _require(_keys(report, (
         "version", "model_version", "model_sha256", "dataset_sha256", "dataset_digest_kind", "horizon",
         "model_training_end", "model_observations", "data_start", "data_end",
@@ -186,3 +188,58 @@ def load_validation_report(report_path, model_sha256, *, training_end=None, as_o
         return {"status": "available", **report, "report_sha256": hashlib.sha256(raw).hexdigest()}
     except (OSError, ValueError, TypeError, KeyError, AttributeError, ArithmeticError, RecursionError):
         return unavailable("The local validation report is invalid or unavailable.")
+
+VERSION_V2 = "range-risk-validation-v2"
+METHODS_V2 = ("reference", "endpoint24", "combined15", "level24", "log6", "blend")
+
+
+def _validate_paired(r):
+    """Keep the expanded paired report bounded and completely separate from v1."""
+    _require(_keys(r, ("version", "model_version", "horizon", "fictional", "model_sha256",
+                       "level_sha256", "model_training_end", "dataset_sha256", "data_end",
+                       "first_test_year", "coverage", "cohorts")))
+    _require(r["model_version"] == MODEL_VERSION and type(r["fictional"]) is bool
+             and type(r["horizon"]) is int and r["horizon"] == 21)
+    _require(all(_sha(r[k]) for k in ("model_sha256", "level_sha256", "dataset_sha256")))
+    _require(r["model_sha256"] != r["level_sha256"])
+    _require(_day(r["model_training_end"]) and _day(r["data_end"])
+             and r["model_training_end"] <= r["data_end"] and _integer(r["first_test_year"], 1900, 2200))
+    _require(isinstance(r["cohorts"], list) and 1 <= len(r["cohorts"]) <= 2)
+    seen = set()
+    coverage = r["coverage"]
+    _require(_keys(coverage, (), ("train", "check")))
+    for counts in coverage.values():
+        _require(_keys(counts, ("supplied", "excluded")) and _integer(counts["supplied"])
+                 and _integer(counts["excluded"], 0, counts["supplied"]))
+    pairs = ("blend_minus_level", "level_minus_endpoints", "level_minus_small")
+    for c in r["cohorts"]:
+        _require(_keys(c, ("sample", "rows", "dates", "stocks", "first_signal", "last_signal",
+                           "last_outcome", "scores", *pairs)))
+        _require(c["sample"] in ("train", "check") and c["sample"] not in seen)
+        seen.add(c["sample"])
+        _require(_integer(c["rows"]) and _integer(c["dates"], 1, c["rows"])
+                 and _integer(c["stocks"], 1, c["rows"]) and c["rows"] <= c["dates"] * c["stocks"])
+        counts = coverage.get(c["sample"])
+        _require(counts and counts["supplied"] - counts["excluded"] == c["rows"])
+        _require(all(_day(c[k]) for k in ("first_signal", "last_signal", "last_outcome")))
+        _require(c["first_signal"] <= c["last_signal"] < c["last_outcome"] <= r["data_end"]
+                 and int(c["first_signal"][:4]) >= r["first_test_year"])
+        _require(isinstance(c["scores"], list) and len(c["scores"]) == len(METHODS_V2))
+        for name, s in zip(METHODS_V2, c["scores"]):
+            _require(_keys(s, ("method", "rmse", "mae", "bias", "qlike")) and s["method"] == name)
+            _require(_number(s["bias"], -1e6) and _number(s["rmse"]) and _number(s["mae"])
+                     and _number(s["qlike"], 0, 1e16) and abs(s["bias"]) <= s["mae"] + 1e-10
+                     and s["mae"] <= s["rmse"] + 1e-10)
+        for pair in pairs:
+            _require(_keys(c[pair], ("63", "126")))
+            for block in c[pair].values():
+                if c["dates"] < 378:
+                    _require(block is None)
+                    continue
+                _require(_keys(block, ("rmse", "qlike")))
+                for bounds in block.values():
+                    _require(isinstance(bounds, list) and len(bounds) == 2
+                             and all(_number(x, -1e16, 1e16) for x in bounds)
+                             and bounds[0] <= bounds[1])
+    _require(seen == {s for s, counts in coverage.items() if counts["supplied"] > counts["excluded"]})
+    return r

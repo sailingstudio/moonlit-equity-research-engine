@@ -371,7 +371,9 @@ def _build_research_payload(ticker: str, period: str, *, completed_cache_refresh
 def research_evidence_row(payload: dict[str, Any]) -> dict[str, Any]:
     """Bounded, independent current evidence only; no aggregate ranking."""
     from src.research_evidence import build_evidence
+    from moonlit_sdk.verdict import interpret
     evidence=build_evidence(payload)
+    verdict=interpret(evidence)
     spine=payload.get("data_spine") or {}
     current=(evidence.get("market") or {}).get("current") or {}
     risk=current.get("risk") or {}
@@ -392,6 +394,7 @@ def research_evidence_row(payload: dict[str, Any]) -> dict[str, Any]:
         "financial_health_period":health.get("period"),"financial_health_score":health.get("score"),
         "financial_health_coverage":health.get("coverage"),"financial_health_lower":health.get("lower"),
         "financial_health_upper":health.get("upper"),"timing_state":lifecycle.get("timing_state"),
+        "research_summary": verdict["summary"] if verdict["status"] == "observed" else None,
         "risk_grade":risk.get("grade"),"depth126":current.get("depth126"),"rsi14":current.get("rsi14"),
         "return20":current.get("return20"),"spy_excess20":current.get("spy_excess20"),"quadrant":current.get("quadrant"),
         "spine_version":spine.get("version"),**{k:identity.get(k) for k in ("model_version","control_version","component_manifest_hash","price_basis","instrument_scope")},

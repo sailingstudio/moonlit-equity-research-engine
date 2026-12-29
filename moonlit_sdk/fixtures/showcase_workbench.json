@@ -692,6 +692,35 @@
           "known_trough_date": "2026-12-07",
           "episode_start": "2026-11-04",
           "episode_ended": false
+        },
+        "path_evidence": {
+          "version": "observed-path-v1",
+          "as_of": "2026-12-24",
+          "windows": [
+            {
+              "sessions": 5,
+              "high_low": 0.0,
+              "open_close": 0.0
+            },
+            {
+              "sessions": 21,
+              "high_low": 0.0,
+              "open_close": 0.0
+            },
+            {
+              "sessions": 63,
+              "high_low": 0.0,
+              "open_close": 0.0
+            }
+          ],
+          "stabilization": {
+            "active": false,
+            "entry": false,
+            "run_sessions": 0,
+            "lower_bound": false,
+            "prior_entries_63": 1
+          },
+          "score_effect": false
         }
       },
       "prior": {
@@ -744,6 +773,35 @@
             "known_trough_date": "2026-12-07",
             "episode_start": "2026-11-04",
             "episode_ended": false
+          },
+          "path_evidence": {
+            "version": "observed-path-v1",
+            "as_of": "2026-12-23",
+            "windows": [
+              {
+                "sessions": 5,
+                "high_low": 0.0,
+                "open_close": 0.0
+              },
+              {
+                "sessions": 21,
+                "high_low": 0.0,
+                "open_close": 0.0
+              },
+              {
+                "sessions": 63,
+                "high_low": 0.0,
+                "open_close": 0.0
+              }
+            ],
+            "stabilization": {
+              "active": false,
+              "entry": false,
+              "run_sessions": 0,
+              "lower_bound": false,
+              "prior_entries_63": 1
+            },
+            "score_effect": false
           }
         },
         "5": {
@@ -795,6 +853,35 @@
             "known_trough_date": "2026-12-07",
             "episode_start": "2026-11-04",
             "episode_ended": false
+          },
+          "path_evidence": {
+            "version": "observed-path-v1",
+            "as_of": "2026-12-17",
+            "windows": [
+              {
+                "sessions": 5,
+                "high_low": 0.0,
+                "open_close": 0.0
+              },
+              {
+                "sessions": 21,
+                "high_low": 0.0,
+                "open_close": 0.0
+              },
+              {
+                "sessions": 63,
+                "high_low": 0.0,
+                "open_close": 0.0
+              }
+            ],
+            "stabilization": {
+              "active": false,
+              "entry": false,
+              "run_sessions": 0,
+              "lower_bound": false,
+              "prior_entries_63": 1
+            },
+            "score_effect": false
           }
         }
       },

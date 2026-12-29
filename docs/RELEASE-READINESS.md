@@ -1,8 +1,14 @@
 # Release status
 
-**Moonlit Equity Research Engine · 5.4.2 source edition.**
+**Moonlit Equity Research Engine · 5.5.0 source edition.**
 
 Moonlit is a reproducible security evidence engine, not a financial-data subscription, personalized investment service, or validated predictor.
+
+## Changes in 5.5.0
+
+- [Shared research verdict and matched forecasts](RESEARCH-55.md) with chronological stabilization counts, duration and comparison of highs and lows with open and close.
+- Optional six-method validation using paired dates and a separate forward outcome checker. Existing risk cutoffs, financial-health weights and the equal 24+6 blend stay in place.
+- Version 2 verdict and version 4 public source identity. Saved earlier receipts retain their original interpretation. Current demo evidence IDs reflect the additional dated fields.
 
 ## Changes in 5.4.2 — Refit consistency
 

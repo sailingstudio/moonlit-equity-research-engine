@@ -40,7 +40,8 @@ export function WatchlistPage(){
    <div className="wb-table-wrap"><table className="wb-table wb-watch-table"><thead><tr><th>Security</th><th>Price recovery stage</th><th>Below 126-close high</th><th>Return over 20 closes</th><th>Excess return vs SPY</th><th>Observed risk band</th><th>Completed date</th><th>{editing?'Remove':'Open'}</th></tr></thead><tbody>
     {all.map(({item,row,observed})=><tr key={item.ticker}>
      <td data-label="Security"><Link to={'/research/'+item.ticker} onClick={()=>{if(live)allowResearchRequest(item.ticker)}}><b>{item.ticker}</b></Link><small>{item.name||String(row?.Company??'')}</small></td>
-     <td data-label="Price recovery stage">{marketStateLabel(observed?.state)}</td>
+     <td data-label="Price recovery stage">{marketStateLabel(observed?.state)}
+      {observed && typeof row?.research_summary==='string' && <details className="wl-reading"><summary>Core verdict</summary><p>{row.research_summary}</p></details>}</td>
      <td data-label="Below 126-close high">{percentValue(observed?.depth)}</td>
      <td data-label="Return over 20 closes">{signed(observed?.absolute)}</td>
      <td data-label="Excess return vs SPY">{signed(observed?.excess,' pp')}</td>

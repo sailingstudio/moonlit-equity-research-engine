@@ -88,7 +88,7 @@ def expectations(intelligence):
     return data, " ".join(lines)
 
 
-def interpret(e):
+def interpret_v1(e):
     m = e.get("market") or {}
     current = m.get("current") or {}
     risk = current.get("risk") or {}
@@ -217,4 +217,110 @@ def interpret(e):
         lines.append(
             "Volatility describes the size of fluctuations. Return direction remains unknown."
         )
+    return result
+
+_STAGES = {
+    "active_pressure": "Selling pressure persists",
+    "stabilizing": "Price is stabilizing",
+    "early_repair": "Early price repair",
+    "confirmed_observation": "Price and relative returns have improved",
+    "extended_or_continuing": "The rebound has extended",
+    "initial_or_mixed": "The pullback is mixed",
+    "outside_pullback": "Outside a recorded pullback",
+}
+
+
+def _path_reading(current, day):
+    path = current.get("path_evidence") or {}
+    if (not isinstance(path, dict) or path.get("version") != "observed-path-v1" or path.get("as_of") != day
+            or path.get("score_effect") is not False):
+        return None
+    windows = path.get("windows")
+    s = path.get("stabilization") or {}
+    if (not isinstance(windows, list) or len(windows) > 3 or not isinstance(s, dict)
+            or not {"active", "entry", "run_sessions", "lower_bound", "prior_entries_63"} <= s.keys()):
+        return None
+    seen = set()
+    for w in windows:
+        if not isinstance(w, dict):
+            return None
+        n, hi, oc = w.get("sessions"), w.get("high_low"), w.get("open_close")
+        if (type(n) is not int or n not in (5, 21, 63) or n in seen or not number(hi)
+                or not number(oc) or not 0 <= oc <= hi):
+            return None
+        seen.add(n)
+    count, run = s.get("prior_entries_63"), s.get("run_sessions")
+    active, entry = s.get("active"), s.get("entry")
+    if (count is not None and (type(count) is not int or not 0 <= count <= 32)
+            or run is not None and (type(run) is not int or run < 0)
+            or active is not None and type(active) is not bool
+            or entry is not None and type(entry) is not bool
+            or type(s.get("lower_bound")) is not bool
+            or (active is None) != (run is None)
+            or (run is not None and bool(run) != active)
+            or (s["lower_bound"] and not active)
+            or (entry is True and (run != 1 or s["lower_bound"]))):
+        return None
+    return path
+
+
+def interpret(e):
+    """One interpretation for the browser, portable briefs and watchlist."""
+    result = interpret_v1(e)
+    result.update(version="moonlit-research-verdict-v2", path=None, stage=None,
+                  evidence_as_of=e.get("market_as_of"), cautions=[], summary=result["headline"])
+    if result["status"] != "observed":
+        return result
+    current = e["market"]["current"]
+    grade = (current.get("risk") or {}).get("grade")
+    life = current.get("lifecycle") or {}
+    stage = life.get("timing_state") if life.get("status") == "observed" else None
+    title = _STAGES.get(stage)
+    path = _path_reading(current, e["market_as_of"])
+    result.update(stage=stage, path=path)
+    lines, cautions = result["lines"], result["cautions"]
+    if title:
+        result["headline"] = title + " · " + result["headline"]
+    if stage in ("stabilizing", "early_repair", "confirmed_observation") and grade in ("R3", "R4"):
+        cautions.append("The recent improvement coexists with elevated observed risk.")
+    if path:
+        s = path["stabilization"]
+        count = s["prior_entries_63"]
+        if stage == "stabilizing" and s["active"]:
+            duration = "At least " if s["lower_bound"] else ""
+            n = s["run_sessions"]
+            lines.insert(0, f"{duration}{n} completed session{'s' if n != 1 else ''} in this stabilization spell.")
+            if s["entry"] and count:
+                cautions.append("Stabilization has recurred. Repeated entries receive no extra weight.")
+        if stage in ("stabilizing", "early_repair", "confirmed_observation"):
+            lines.append(f"Stabilization entries in the prior 63 sessions, excluding today: {count}."
+                         if count is not None else "Prior stabilization count unavailable because history is incomplete.")
+        w = next((w for w in path["windows"] if w["sessions"] == 21), None)
+        if w:
+            lines.append(f"Over 21 sessions the annualized high–low measure was {w['high_low']:.1%}, "
+                         f"versus {w['open_close']:.1%} using just opens and closes on the same scale.")
+    total = result["total_21"]
+    if total and total["components_disagree"]:
+        cautions.append("The two forecasts share price inputs and fall on different sides of the historical comparison.")
+    if total and total["model"] == "24-input fallback":
+        cautions.append("The calibrated branch is unavailable. Only the level estimate is shown.")
+    track = result["tracking_63"]
+    if total and track and {total["comparison"], track["comparison"]} == {"above", "below"}:
+        cautions.append("Total and industry-relative risk point in different directions against their own histories.")
+    val = e.get("valuation") or {}
+    classes = {r.get("class") for r in (val.get("references") or {}).values() if isinstance(r, dict)}
+    if "below" in classes and "above" in classes:
+        cautions.append("Valuation references disagree.")
+    elif "below" in classes and (grade in ("R3", "R4") or stage == "active_pressure"):
+        cautions.append("A lower valuation reference coexists with elevated market risk.")
+    balance = val.get("balance") or {}
+    without = (balance.get("without_analysts") or {}).get("label")
+    if without and "analysts" in (balance.get("weights") or {}) and balance.get("label") != without:
+        cautions.append("The valuation assessment changes when analyst targets are removed.")
+    business = e.get("business") or {}
+    if business.get("status") == "complete" and business.get("label") and business.get("period"):
+        lines.append(f"Annual financial health for {business['period']}: {business['label']}. "
+                     "Price movements do not change the eight accounting checks.")
+    result["summary"] = result["headline"] + (". " + " ".join(cautions) if cautions else "")
+    lines[:0] = cautions
     return result

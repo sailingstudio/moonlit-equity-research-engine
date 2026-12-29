@@ -4,7 +4,8 @@ from __future__ import annotations
 import hashlib
 import math
 from datetime import date
-from .verdict import interpret
+from .verdict import interpret, interpret_v1
+from .engine_sources import PUBLIC_ENGINE_FILES_V3, PUBLIC_IDENTITY_VERSION_V3
 import json
 from pathlib import Path
 from .engine_sources import ENGINE_FILES, LEGACY_ENGINE_FILES, PUBLIC_ENGINE_FILES, PUBLIC_IDENTITY_VERSION, PUBLIC_ENGINE_FILES_V1, PUBLIC_IDENTITY_VERSION_V1
@@ -118,7 +119,8 @@ def verify_bundle(bundle: Mapping) -> dict:
         _require(isinstance(version,str) and version in FULL_ONLY_BY_EVIDENCE,'Unsupported evidence schema')
         expected_keys=set(core)|SELECTED_ONLY|(FULL_ONLY_BY_EVIDENCE[version] if selected['detail_requested'] else set())
         _require(set(selected)==expected_keys, 'Unexpected or missing selected evidence fields')
-        current_format = (manifest.get('engine') or {}).get('source_identity_version') == PUBLIC_IDENTITY_VERSION
+        identity = (manifest.get('engine') or {}).get('source_identity_version')
+        current_format = identity in (PUBLIC_IDENTITY_VERSION_V3, PUBLIC_IDENTITY_VERSION)
         tracking = (selected.get('relative') or {}).get('industry_tracking') or {}
         for k, v in core.items():
             if current_format and k=='forecast_status' and selected['detail_requested'] and tracking.get('status')=='estimated':
@@ -224,7 +226,7 @@ def verify_bundle(bundle: Mapping) -> dict:
         # Order can differ, content cannot. Compare sorted canonical text from
         # exact preimages so browser roundtripping does not change semantics.
         expected = sorted(canonical(x) for x in selected.get('observations', []))
-        interpretation = interpret(selected) if current_format else None
+        interpretation = (interpret_v1(selected) if identity == PUBLIC_IDENTITY_VERSION_V3 else interpret(selected)) if current_format else None
         for context, b in all_briefs.items():
             b = _mapping(b, 'brief')
             if current_format or 'research_verdict' in b:
@@ -263,6 +265,10 @@ def verify_source(bundle: Mapping, source_root: str | Path) -> dict:
         if not recorded <= set(PUBLIC_ENGINE_FILES) or engine.get('historical_cohort_distribution') != 'not_included':
             raise VerificationError('Unsupported source identity name')
         source_files=PUBLIC_ENGINE_FILES
+    elif engine.get('source_identity_version') == PUBLIC_IDENTITY_VERSION_V3:
+        if not recorded <= set(PUBLIC_ENGINE_FILES_V3) or engine.get('historical_cohort_distribution') != 'not_included':
+            raise VerificationError('Unsupported source identity name')
+        source_files=PUBLIC_ENGINE_FILES_V3
     elif engine.get('source_identity_version') == PUBLIC_IDENTITY_VERSION_V2:
         if not recorded <= set(PUBLIC_ENGINE_FILES_V2) or engine.get('historical_cohort_distribution') != 'not_included':
             raise VerificationError('Unsupported source identity name')

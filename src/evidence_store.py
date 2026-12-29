@@ -31,7 +31,7 @@ RESEARCH_COLUMNS = (
     "market_as_of","financial_health_version","financial_health_status","financial_health_period",*HEALTH_NUMERIC_COLUMNS,
     "spine_version","market_data_status","completed_market_date","expected_market_date","exchange_timezone",
     "model_version","control_version","component_manifest_hash","price_basis","instrument_scope",
-    "timing_state","risk_grade","quadrant",*MARKET_NUMERIC_COLUMNS,
+    "timing_state","risk_grade","quadrant","research_summary",*MARKET_NUMERIC_COLUMNS,
 )
 
 

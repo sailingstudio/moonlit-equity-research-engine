@@ -42,8 +42,12 @@ def prior_projection(value):
     if "evidence_order" in old and "questions" in old:
         # Project only the new, separately validated brief extension out of the v4 wire.
         verdict = old.pop("research_verdict")
-        assert verdict["version"] == "moonlit-research-verdict-v1"
+        assert verdict["version"] == "moonlit-research-verdict-v2"
         assert verdict["score_effect"] is False
+    if "path_evidence" in old and "lifecycle" in old:
+        path = old.pop("path_evidence")
+        assert path["version"] == "observed-path-v1"
+        assert path["as_of"] == old["as_of"] and path["score_effect"] is False
     if "beta126" in old and "grade_basis" in old:
         context = old.pop("context")
         assert set(context) == {"version","driver","ewma_rms","tail_loss_5pct","intervals"}
@@ -154,7 +158,7 @@ def test_source_hashes_identify_canonical_modules_not_compatibility_wrappers(tmp
     assert not ({"src/second_gate.py","src/second_gate_market.py","src/second_gate_factors.py",
                   "server/second_gate_service.py","src/second_gate_risk_context.json"} & set(sources))
     assert verify_source(p,ROOT)["status"]=="selected_source_matches"
-    assert p["passport"]["manifest"]["engine"]["source_identity_version"]=="moonlit-public-source-v3"
+    assert p["passport"]["manifest"]["engine"]["source_identity_version"]=="moonlit-public-source-v4"
     assert "src/historical_risk_reference.json" not in sources and "src/risk_intelligence_context.json" not in sources
     # An archived receipt still parses as the original source generation. Its
     # source identities must not falsely claim to match the changed checkout.

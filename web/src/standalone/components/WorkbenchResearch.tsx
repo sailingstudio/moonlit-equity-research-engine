@@ -26,13 +26,10 @@ function Instrument({title,children,sub,detail,tone='blue',onClick}:{title:strin
  const body=<><span className="di-title">{title}</span>{children}<span className="di-sub">{sub}</span>{(detail||onClick)&&<span className="di-detail">{detail}{onClick&&<span aria-hidden="true"> ›</span>}</span>}</>
  return onClick?<button type="button" className={'di-instrument di-tone-'+tone} onClick={onClick}>{body}</button>:<article className={'di-instrument di-tone-'+tone}>{body}</article>
 }
-export function ResearchPicture({data,e,fictional,onNavigate,onCompare,comparisonPending}:{data:ResearchPayload;e:Evidence;fictional:boolean;onNavigate?:(destination:ResearchDestination)=>void;onCompare?:()=>void;comparisonPending?:boolean}){
+export function ResearchPicture({data,e,fictional,onNavigate,onCompare,comparisonPending,summary}:{summary?:string;data:ResearchPayload;e:Evidence;fictional:boolean;onNavigate?:(destination:ResearchDestination)=>void;onCompare?:()=>void;comparisonPending?:boolean}){
  const c=e.market.current,h=data.financial_health,v=e.valuation,o=c?.risk.outlook
  const estimated=e.market_status==='current'&&o?.status==='estimated'&&o.as_of===e.market_as_of&&finite(o.annualized_volatility)&&o.annualized_volatility>=0
- const refs=Object.entries(v.references??{}).filter(([,r])=>['below','near','above'].includes(r.class))
- const below=refs.some(([,r])=>r.class==='below'),above=refs.some(([,r])=>r.class==='above')
  const marketPressure=c?.lifecycle?.timing_state==='active_pressure';const highRisk=c?.risk.grade==='R4'||c?.risk.grade==='R3'
- const headline=below&&(marketPressure||highRisk)?'Lower valuation references, elevated market risk.':above&&c?.quadrant==='A'?'Price strength, higher valuation references.':marketPressure?'Market pressure persists.':c?.quadrant==='A'&&below?'Absolute and relative rebound, with lower valuation references.':c?.quadrant==='A'?'Price is rebounding and outperforming the market.':c?.quadrant==='C'?'Relative resilience without absolute price recovery.':c?.quadrant==='B'?'Positive returns, but lagging the market.':c?.quadrant==='D'?'Negative absolute and market-relative returns.':c?'Read the evidence together, not as a single score.':'Comparable market evidence is unavailable.'
  const health=h?.status==='complete'&&finite(h.score)?h.score:undefined
  const range=h?.status==='limited'&&h.checks_available>0?{lower:h.lower,upper:h.upper}:undefined
  const forward=finite(v.forward_pe)&&v.forward_pe>0
@@ -53,7 +50,7 @@ export function ResearchPicture({data,e,fictional,onNavigate,onCompare,compariso
  <Instrument title={estimated?(o.model_kind==='heritage-24plus6-primary-v1'?'Volatility outlook · 24+6':o.model_kind==='heritage-expanded24-fallback-v1'?'Volatility outlook · fallback':'Volatility outlook'):'Historical volatility'} sub={estimated?(finite(o.horizon)?`Experimental ${o.horizon}-session estimate`:'Experimental volatility estimate'):'Observed 63-return annualized volatility'} detail={estimated&&finite(o.reference)?pct(o.reference)+' trailing reference':'No verified model estimate'} tone={estimated?'model':'blue'} onClick={go('signals')}><VolatilityDial value={estimated?o.annualized_volatility:c?.risk.vol63} estimate={estimated} reference={o?.reference} lower={o?.historical_range?.lower} upper={o?.historical_range?.upper}/></Instrument>
  <Instrument title="Financial health" sub={(h?.period?'FY '+h.period.slice(0,4):'Reporting period unavailable')+(h?' · '+h.checks_available+' of '+h.checks_total+' checks':'')} detail={h?.status==='complete'?h.label+' annual evidence':h?.status==='not_applicable'?'Not applicable':h?.status==='limited'?'Incomplete annual evidence':'Annual assessment unavailable'} tone="company" onClick={go('fundamentals')}><HealthDial score={health} lower={range?.lower} upper={range?.upper}/></Instrument>
  </div>
- <div className="di-tension"><i aria-hidden="true" className={marketPressure||highRisk?'stress':''}/><p><strong>{headline}</strong> {below&&(marketPressure||highRisk)?'Relative valuation and market conditions disagree.':''}</p></div>
+ <div className="di-tension"><i aria-hidden="true" className={marketPressure||highRisk?'stress':''}/><p><strong>{summary ?? 'Current interpretation unavailable'}</strong></p></div>
  <div className="di-heading di-closer"><h3>Look closer</h3></div>
  <div className="di-mini-grid">
  <Instrument title="Recovery matrix" sub="Absolute & market-relative return" detail={finite(c?.return20)&&finite(c?.spy_excess20)?pct(c.return20,true)+' / '+pp(c.spy_excess20):'Comparable returns unavailable'} onClick={go('signals')}><RecoveryMini absolute={c?.return20} excess={c?.spy_excess20} quadrant={c?.quadrant} benchmark={benchmarkName(fictional)}/></Instrument>
