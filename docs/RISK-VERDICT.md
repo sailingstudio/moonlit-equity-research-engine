@@ -1,6 +1,6 @@
 # Research verdict and local risk models
 
-Moonlit 5.4.2 compares each forecast with its own historical reference. A high observed risk grade can coexist with a lower forecast. An equity can also move less overall while moving more independently of its sector. Neither comparison determines the sign of future returns.
+[The 5.5 guide](RESEARCH-55.md) covers matched validation and the shared verdict. Moonlit compares each forecast with its own historical reference. A high observed risk grade can coexist with a lower forecast. An equity can also move less overall while moving more independently of its sector. Neither comparison determines the sign of future returns.
 
 ## Run both models offline
 

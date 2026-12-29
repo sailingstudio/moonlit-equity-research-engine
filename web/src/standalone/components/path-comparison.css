@@ -1,0 +1,17 @@
+.path-compare .pc-grid{display:grid;grid-template-columns:.7fr 1fr 1fr;gap:16px;margin:24px 0;font-variant-numeric:tabular-nums;align-items:center}
+.pc-row{display:contents}
+.pc-grid b,.pc-history b{font-size:12px;color:#425968;line-height:1.4}
+.pc-row strong,.pc-value span{font-weight:650;font-size:16px}
+.pc-track{height:6px;border-radius:4px;background:#edf1f4;margin-top:7px;overflow:hidden}
+.pc-track i{display:block;height:100%;border-radius:4px;background:#157968}
+.pc-value:last-child .pc-track i{background:#5277b2}
+.pc-history{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:15px 0 4px;border-top:1px solid #dfe6ec}
+.pc-history p{margin:5px 0;font-size:14px;line-height:1.4}
+.wl-reading{margin-top:5px;max-width:18rem;white-space:normal;line-height:1.45;font-size:12px}
+.wl-reading summary{cursor:pointer;color:#225c82}
+.paired-grid{max-width:100%;overflow-x:auto}
+.paired-grid table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+.paired-grid th,.paired-grid td{padding:10px 6px;border-bottom:1px solid #dde4ea;text-align:right;white-space:nowrap}
+.paired-grid th:first-child{text-align:left}
+.paired-grid tr.paired-current{background:#eaf5f2;color:#164e47}
+@media(max-width:540px){.pc-history{grid-template-columns:1fr;gap:8px}.path-compare .pc-grid{gap:13px 8px}.pc-grid b{font-size:11px}.pc-row strong,.pc-value span{font-size:14px}}

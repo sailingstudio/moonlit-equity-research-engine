@@ -167,8 +167,25 @@ async def model_validation(model_sha256:str,training_end:str,as_of:str)->dict[st
         if not path or not report:return {"status":"unavailable","reason":"No matching local validation report configured."}
         try:model,digest=load_model(path)
         except (OSError,ValueError,TypeError,KeyError,AttributeError,ArithmeticError,RecursionError):return {"status":"unavailable","reason":"Configured model could not be verified."}
-        if digest!=model_sha256 or model.get("trained_through")!=training_end:return {"status":"unavailable","reason":"Configured model differs from this research generation."}
-        return load_validation_report(report,model_sha256,training_end=training_end,as_of=as_of)
+        unavailable = {"status":"unavailable","reason":"Configured model differs from this research generation."}
+        if model.get("trained_through") != training_end:
+            return unavailable
+        result = load_validation_report(report, model_sha256, training_end=training_end, as_of=as_of)
+        if result["status"] != "available":
+            return result
+        if result["version"] == "range-risk-validation-v1":
+            return result if digest == model_sha256 else unavailable
+        # The requested blend receipt and its exact component must both be installed.
+        from src.model_validation import file_sha256
+        challenger = Path(os.getenv("MOONLIT_RISK_CHALLENGER") or "")
+        try:
+            if (result["level_sha256"] != digest or not challenger.is_file()
+                    or challenger.stat().st_size > 32768 or file_sha256(challenger) != model_sha256
+                    or json.loads(challenger.read_bytes())["level_model_sha256"] != digest):
+                return unavailable
+        except (OSError, ValueError, TypeError, KeyError, RecursionError):
+            return unavailable
+        return result
     return await asyncio.to_thread(read)
 
 
@@ -279,7 +296,7 @@ async def watchlist() -> dict[str, Any]:
             row["expected_market_date"]=expected
             row["market_data_status"]="unverified" if not expected else "current" if row["completed_market_date"]==expected else "behind" if row["completed_market_date"]<expected else "unverified"
         if row.get("market_data_status")!="current":
-            for key in ("timing_state","risk_grade","depth126","rsi14","return20","spy_excess20","quadrant"):
+            for key in ("research_summary","timing_state","risk_grade","depth126","rsi14","return20","spy_excess20","quadrant"):
                 row[key]=None
     return {"items": frame_records(frame), "evidence": records,"research_history_enabled":research_history_enabled()}
 

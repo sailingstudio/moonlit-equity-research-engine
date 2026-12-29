@@ -219,6 +219,8 @@ if __name__ == "__main__":
     source.add_argument("--csv", type=Path)
     cli.add_argument("--cutoff", help="First eligible forecast date (YYYY-MM-DD)")
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--validate-from", type=int, metavar="YEAR",
+                     help="Also evaluate six methods on matched annual walk-forward origins.")
     args = cli.parse_args()
     if not args.demo and not args.cutoff:
         cli.error("--csv requires --cutoff")
@@ -229,6 +231,12 @@ if __name__ == "__main__":
     )
     cutoff = pd.Timestamp(args.cutoff or "2024-12-31")
     artifacts = build(bars, cutoff)
+    if args.validate_from is not None:
+        from scripts.validate_forecasts import create_report
+        from src.model_validation import file_sha256
+        digest = file_sha256(args.csv) if args.csv else hashlib.sha256(bars.to_csv(index=False).encode()).hexdigest()
+        report = create_report(bars, cutoff, artifacts, args.validate_from, digest, args.demo)
+        artifacts["validation.json"] = json.dumps(report, indent=2, allow_nan=False).encode()
     args.output.mkdir(parents=True, exist_ok=False, mode=0o700)
     for name, raw in artifacts.items():
         (args.output / name).write_bytes(raw)

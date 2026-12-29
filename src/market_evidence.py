@@ -14,6 +14,7 @@ import pandas as pd
 
 from src.entry_context import current_stock_evidence, wilder_rsi, completed_date_prefix, native_ohlcv_valid
 from src.path_statistics import risk_context
+from src.path_evidence import path_evidence
 from src.market_hours import _calendar
 
 VERSION = "second-gate-market-v2-completed-prefix"
@@ -269,6 +270,9 @@ def compute_market(prices:pd.DataFrame, benchmarks:dict, spine:dict, *, instrume
     path=replay_lifecycle(c,f)
     c0=_context(c,spy,path.iloc[-1])
     if c0 is None:return base
+    bars = completed_date_prefix(prices, day).reindex(c.index).loc[:, list(FIELDS)].apply(pd.to_numeric, errors="coerce")
+    bars = bars.where(ok, axis=0)
+    c0["path_evidence"] = path_evidence(bars, path["state"], day)
     if presentation is not None:
         # A bounded, display-only replay from the same chronological calculation.
         # This is deliberately separate from the existing portable evidence schema.
@@ -290,7 +294,9 @@ def compute_market(prices:pd.DataFrame, benchmarks:dict, spine:dict, *, instrume
     for nlag in (1,5):
         if len(c)>nlag:
             ctx=_context(c.iloc[:-nlag],spy.iloc[:-nlag],path.iloc[-nlag-1])
-            if ctx is not None:prior[str(nlag)]=ctx
+            if ctx is not None:
+                ctx["path_evidence"] = path_evidence(bars.iloc[:-nlag], path["state"].iloc[:-nlag], ctx["as_of"])
+                prior[str(nlag)] = ctx
     return {"version":VERSION,"status":"observed" if c0["risk"]["status"]=="observed" and c0["lifecycle"]["status"]=="observed" else "partial",
         "as_of":day,"expected_session":day,"basis":BASIS,"risk_version":LIVE_RISK_VERSION,"historical_risk_version":RISK_VERSION,"current":c0,"prior":prior,
         "history_start":str(c.index[0].date()),"history_sessions":len(c),

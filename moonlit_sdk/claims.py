@@ -151,6 +151,10 @@ def _domain(x: Decimal, name: str) -> bool:
 # synthetic receipt. Preserve their existing claim-card reconstruction only
 # for exactly these verified evidence IDs. It is not a general receipt alias.
 _LEGACY_SYNTHETIC_IDS=frozenset({
+    # Same aggregate teaching receipts, extended with matched paths in 5.5.
+    '781033e399a9f4115874b6f8fc95f3ea43732b45df0dca815f702e7c05e683eb',
+    '56a62c748aadf264295ef31465af9cda8390a57f381db7590bc4a0d2c008134b',
+    'f16050cc0fda8719389f7c08591fea0a7af78b7dcecf510ff1ce7f5ad6c60ef1',
     '0068b4c6cfdc31f959e96d5d71fbbf7ace84d9782f34864c1fb43aeab9e1839e',
     '18e4d3ced70b8b675dda97832ab0781bb5b0967b8061acb19e76f27ada423eb8',
     '4666db496ae607a68059849263a2baaa3d4c7b8cd8261010adac7214577a6b16',

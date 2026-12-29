@@ -12,6 +12,7 @@ from threading import Thread
 from urllib.parse import parse_qs, urlparse
 import json
 import os
+import pandas as pd
 from playwright.sync_api import sync_playwright
 from scripts.build_moonlit_showcase import showcase_inputs, _fictional_prices, DATE
 from scripts.demo_range_risk import fictional_bars
@@ -59,6 +60,29 @@ def cases():
     # Deliberately inconsistent server projection: even a retained outlook cannot
     # authorize private report reads when the current snapshot is not verified.
     stale=deepcopy(valid);stale['core']['evidence']['market_status']='behind';output['stale_evidence']=stale
+    # Pair the full blend with its own validation rather than a level receipt.
+    from scripts.validate_forecasts import create_report
+    from scripts.fit_risk_models import build, example_bars
+    bars = example_bars()
+    cutoff = pd.Timestamp("2024-12-31")
+    files = build(bars, cutoff)
+    paired = deepcopy(p)
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        for name, raw in files.items():
+            (root / name).write_bytes(raw)
+        attach_outlook(paired["second_gate_market"], a, spy, root/"level.json",
+                       challenger_path=root/"blend.json", primary_blend=True)
+        result = create_report(bars, cutoff, files, 2023, "b"*64, True)
+        report_path = root/"report.json"
+        report_path.write_text(json.dumps(result))
+        ui = load_validation_report(report_path, result["model_sha256"],
+                                    training_end=result["model_training_end"], as_of=DATE)
+    evidence = build_evidence(paired)
+    briefs = {key: brief(evidence,key) for key in CONTEXTS}
+    core = dict(evidence=evidence, brief=briefs["entry"], briefs=briefs,
+                factor_registry=factors, passport=attach_passport(evidence,evidence,briefs,factors,data_mode="offline_replay"))
+    output["paired"] = dict(research=paired, core=core, report=ui)
     return output
 
 
@@ -72,7 +96,7 @@ def main():
         with sync_playwright() as pw:
             exe=os.environ.get('MOONLIT_QA_CHROMIUM');b=pw.chromium.launch(**({'executable_path':exe} if exe else {}),args=['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking'])
             for name,payload in cases().items():
-                for width in ((1280,390,320) if name=='valid' else (390,)):
+                for width in ((1280,390,320) if name in ('valid','paired') else (390,)):
                     context=b.new_context(viewport={'width':width,'height':900});page=context.new_page();errors=[];queries=[]
                     page.on('pageerror',lambda e:errors.append(str(e)));p=payload['research'];symbol=p['ticker'];outlook=payload['core']['evidence']['market']['current']['risk'].get('outlook')
                     def route(r):
@@ -94,9 +118,25 @@ def main():
                     if name!='fictional':page.get_by_role('button',name='Research '+symbol,exact=True).click(timeout=15000)
                     page.get_by_role('heading',name='Research overview').wait_for(timeout=15000)
                     assert not queries,'Unexpected validation request on overview'
+                    if name=="paired":
+                        assert page.locator(".di-tension").inner_text().strip()==payload["core"]["brief"]["research_verdict"]["summary"]
+                        page.get_by_role("button",name="Market & risk").click()
+                        block=page.get_by_role("region",name="Matched daily price measures")
+                        block.wait_for()
+                        assert block.locator(".pc-row").count()==3
+                        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                        block.screenshot(path=str(out/f"path-{width}.png"))
                     page.get_by_role('button',name='Evidence & validation').click()
                     panel_ui=page.locator('.mv-section');panel_ui.wait_for(timeout=10000)
-                    if name=='valid':
+                    if name=="paired":
+                        panel_ui.get_by_role("heading",name="How did the blend compare?").wait_for()
+                        panel_ui.get_by_text("Coverage and exclusions", exact=True).click()
+                        assert "supplied stock-dates excluded" in panel_ui.inner_text()
+                        assert panel_ui.locator("tbody").first.locator("tr").count()==6
+                        panel_ui.get_by_text("How stable were the differences?", exact=True).first.click()
+                        assert panel_ui.get_by_text("Blend minus level",exact=True).first.is_visible()
+                        panel_ui.screenshot(path=str(out/f"paired-{width}.png"))
+                    elif name=='valid':
                         assert panel_ui.locator('.mv-bar-row').count()==7
                         assert panel_ui.get_by_role('button',name='Separate stocks').get_attribute('aria-pressed')=='true'
                         assert 'Held-out stocks never used in model fitting' in panel_ui.inner_text()

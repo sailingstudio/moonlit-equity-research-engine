@@ -26,5 +26,8 @@ PUBLIC_IDENTITY_VERSION_V2 = "moonlit-public-source-v2"
 PRIVATE_REFERENCE_FILES = ("src/historical_risk_reference.json", "src/risk_intelligence_context.json")
 PUBLIC_ENGINE_FILES_V1 = tuple(f for f in ENGINE_FILES if f not in PRIVATE_REFERENCE_FILES)
 PUBLIC_ENGINE_FILES_V2 = PUBLIC_ENGINE_FILES_V1 + ("src/analyst_intelligence.py", "server/analyst_intelligence_service.py")
-PUBLIC_IDENTITY_VERSION = "moonlit-public-source-v3"
-PUBLIC_ENGINE_FILES = PUBLIC_ENGINE_FILES_V2 + ("src/native_tracking.py", "moonlit_sdk/verdict.py")
+PUBLIC_IDENTITY_VERSION_V3 = "moonlit-public-source-v3"
+PUBLIC_ENGINE_FILES_V3 = PUBLIC_ENGINE_FILES_V2 + ("src/native_tracking.py", "moonlit_sdk/verdict.py")
+
+PUBLIC_IDENTITY_VERSION = "moonlit-public-source-v4"
+PUBLIC_ENGINE_FILES = PUBLIC_ENGINE_FILES_V3 + ("src/path_evidence.py",)

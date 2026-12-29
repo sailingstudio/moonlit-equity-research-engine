@@ -71,6 +71,12 @@ The NVIDIA example illustrates one firm’s target change. A single report canno
 
 </details>
 
+## New in 5.5
+
+**What did the close leave out?** Compare the daily high–low range with the move between open and close on identical dates. Check how long a stock has been stabilizing and how often it returned to that state. The same research verdict explains those observations across the workbench, Python and agent tools.
+
+[Try the offline example and compare six forecast methods](docs/RESEARCH-55.md). If you save a dated forecast, you can check it against the next 21 sessions with a local price file.
+
 ## How the research shaped Moonlit
 
 In [Phase II](docs/METHODOLOGY.md#research-foundations), Sailing Studio studied **433,648 daily observations across 175 equities** from 2017 to 2026 and audited **88 factor columns**. Even separate groups of stocks experienced many of the same market shocks. The study helped distinguish different kinds of risk, but it did not establish reliable excess returns after accounting for sector and style exposure.

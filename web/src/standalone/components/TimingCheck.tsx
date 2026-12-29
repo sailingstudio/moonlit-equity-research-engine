@@ -6,6 +6,7 @@ import type { ResearchPayload, VolatilityOutlook } from '../../lib/api'
 import { moonlitApi } from '../moonlit-api'
 import { TimingOverview, ReviewFocus, ContextChecks, readingForDiscussion } from './TimingOverview'
 import './timing-presentation.css'
+import { PathComparison, type PathEvidence } from './PathComparison'
 import { ModelValidation } from './ModelValidation'
 import { ResearchPicture, MarketStructure, RiskIntelligencePanel } from './WorkbenchResearch'
 import { PriceSignalsTab } from './ResearchEvidenceTabs'
@@ -31,7 +32,7 @@ export type Evidence={
   business:{status:string;label?:string;period?:string|null;checks_available?:number;checks_total?:number;reason?:string;flags?:Array<{title:string;severity:string}>};
   filed_context?:Filed;observations:Observation[];detail_requested:boolean;scope_note:string;forecast_status:string;
 }
-type Brief={research_verdict?:{headline:string;lines:string[]};context:ReviewContext;label:string;evidence_id:string;evidence_order:string[];observations:Observation[];questions:string[];note:string}
+type Brief={research_verdict?:{headline:string;lines:string[];summary?:string;path?:PathEvidence|null};context:ReviewContext;label:string;evidence_id:string;evidence_order:string[];observations:Observation[];questions:string[];note:string}
 export type TimingPayload={passport?:{version:string;manifest_sha256:string;manifest:{data_mode:string;integrity_scope:string;replay_scope:string}};evidence:Evidence;brief:Brief;briefs:Record<ReviewContext,Brief>;factor_registry:{version:string;exact_rank_dependency:{treatment:string};factors:Array<{id:string;role:string;unit:string;definition:string;ranking_role:string}>}}
 const n=(x:unknown)=>typeof x==='number'&&Number.isFinite(x)?x:null
 const pct=(x:unknown,signed=false)=>n(x)==null?'—':(signed&&n(x)!>0?'+':'')+(n(x)!*100).toFixed(1)+'%'
@@ -81,7 +82,7 @@ export function TimingCheck({industryTrackingEnabled=false,data,onRefresh,exampl
  const activeDetail=!!example||fullReconciled
  const fictional=chosen?.passport?.manifest.data_mode==='synthetic_demo'
  const outlook=e?.market.current?.risk.outlook
- const modelDigest=!fictional&&e?.market_status==='current'&&outlook?.status==='estimated'&&outlook.model_kind!=='heritage-24plus6-primary-v1'&&outlook.as_of===e?.market_as_of?outlook.model_sha256:undefined
+ const modelDigest=!fictional&&e?.market_status==='current'&&outlook?.status==='estimated'&&outlook.as_of===e?.market_as_of?outlook.model_sha256:undefined
  const validation=useQuery({queryKey:['moonlit-model-validation',modelDigest,outlook?.training_end,e?.market_as_of],queryFn:()=>moonlitApi.modelValidation(modelDigest!,outlook!.training_end!,e!.market_as_of!),enabled:view==='evidence'&&!!modelDigest&&!!outlook?.training_end&&!!e?.market_as_of,retry:false,staleTime:Infinity,refetchOnWindowFocus:false,refetchOnReconnect:false})
  const validationResult=validation.data?.status==='available'&&(validation.data.model_sha256!==modelDigest||validation.data.model_training_end!==outlook?.training_end||!e?.market_as_of||validation.data.data_end>e.market_as_of)?undefined:validation.data
  return <section className={"market-evidence qb-evidence qb-"+view} aria-label="Moonlit market evidence"><header className="sg-header"><div><span className="wb-index">Research workbench</span><h2>{view==='market'?'Market & risk':view==='evidence'?'Evidence & validation':'Research overview'}</h2><p>{view==='market'?'Inspect the observed price path and risk model.':view==='evidence'?'Check measurements, sources and their limitations.':'Independent observations, one research picture.'}</p></div><span className="sg-pill">{e?.market_as_of?(e.market_status==='current'?(fictional?'Frozen example date · ':'Completed market date · '):'Unverified date · ')+e.market_as_of:'Completed date unavailable'}</span></header>
@@ -89,7 +90,7 @@ export function TimingCheck({industryTrackingEnabled=false,data,onRefresh,exampl
  {!e||!b?<div className="wb-panel"><p>{q.isError||core.isError?'Market evidence is unavailable. Refresh research to retrieve matching data.':q.isLoading||core.isLoading?'Preparing market evidence…':'The market evidence does not match the current data version.'}</p>{(q.isError||core.isError||core.data&&!matches(core.data))&&<button className="wb-action" onClick={onRefresh}>Refresh research</button>}</div>:<>
  {chosen?.passport?.manifest.data_mode&&chosen.passport.manifest.data_mode!=='live_provider'&&!(example&&fictional)&&<p className={"sg-warning "+(chosen.passport.manifest.data_mode==='synthetic_demo'?'ch-fictional-mode':'')}>{chosen.passport.manifest.data_mode==='synthetic_demo'?'FICTIONAL DEMO · generated stock, benchmark and company data; no real quotes or filings':'OFFLINE CALCULATION · user-supplied data'}</p>}{e.market.current==null&&<p className="sg-warning">{e.market.reason??'Comparable completed price evidence unavailable.'}</p>}
  {view==='overview'&&<>
- <ResearchPicture data={data} e={e} fictional={fictional} onNavigate={onNavigate} onCompare={example?undefined:()=>{detail==='full'?q.refetch():setDetail('full')}} comparisonPending={detail==='full'&&q.isFetching}/>
+ <ResearchPicture summary={b.research_verdict?.summary??b.research_verdict?.headline} data={data} e={e} fictional={fictional} onNavigate={onNavigate} onCompare={example?undefined:()=>{detail==='full'?q.refetch():setDetail('full')}} comparisonPending={detail==='full'&&q.isFetching}/>
  <section className="qb-review-context" aria-label="Choose your research question"><h3>What are you reviewing?</h3><div className="sg-review-nav" role="group" aria-label="Review context">{contexts.map(([k,label,sub])=><button key={k} type="button" aria-pressed={context===k} onClick={()=>{setContext(k);setCopied(false);setReadingCopied(false)}}><b>{label}</b><small>{sub}</small></button>)}</div></section>
  <p className="sg-context-intent" aria-live="polite">{context==='entry'?'Review price position, recovery and risk separately.':context==='downside'?'Review worsening price conditions alongside your investment thesis.':'Review the rally, valuation and benchmark-relative returns.'}</p>
  {b.research_verdict&&<section className="wb-panel rw-section rw-verdict" aria-label="Research verdict"><div className="rw-kicker">Research verdict</div><h3>{b.research_verdict.headline}</h3>{b.research_verdict.lines.map(line=><p key={line}>{line}</p>)}</section>}
@@ -97,7 +98,7 @@ export function TimingCheck({industryTrackingEnabled=false,data,onRefresh,exampl
  <ContextChecks e={e} fictional={fictional} activeDetail={!!activeDetail} loading={!example&&detail==='full'&&q.isFetching} onDetails={()=>{if(!example){detail==='full'?q.refetch():setDetail('full')}}}/>
  {!example&&detail==='full'&&(q.isError||fullCandidate&&!fullReconciled)&&<p className="sg-warning">Additional data are unavailable or come from a different data version. Only matching measurements are shown. Retry or refresh research.</p>}
  </>}
- {view==='market'&&<><MarketStructure data={data} e={e} fictional={fictional}/><RiskIntelligencePanel data={data} e={e}/>
+ {view==='market'&&<><MarketStructure data={data} e={e} fictional={fictional}/><PathComparison path={b.research_verdict?.path}/><RiskIntelligencePanel data={data} e={e}/>
  {industryTrackingEnabled&&!example&&!activeDetail&&<button type="button" className="sg-detail-action" disabled={q.isFetching} onClick={()=>{if(detail==='full')void q.refetch();else setDetail('full')}}>{q.isFetching?'Loading…':'Load full industry-relative risk'}</button>}
  {activeDetail&&e.relative.industry_tracking&&<IndustryTracking r={e.relative.industry_tracking}/>}
 <details className="rw-detail"><summary>More observed market measurements</summary><TimingOverview data={data} e={e} fictional={fictional}/></details><PriceSignalsTab data={data} fictional={fictional}/></>}
