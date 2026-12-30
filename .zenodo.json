@@ -1,0 +1,28 @@
+{
+  "title": "Moonlit Equity Research Engine",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Sailing Studio"
+    }
+  ],
+  "description": "Moonlit is an open-source equity research engine for studying drawdowns, volatility forecasts, recovery and valuation. The software includes a local workbench, Python SDK and optional MCP adapter. See LICENSE-SCOPE.md for licensing of code, artwork and third-party materials.",
+  "license": "apache-2.0",
+  "keywords": [
+    "equity research",
+    "volatility forecasting",
+    "financial risk"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25723946",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25722438",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}
