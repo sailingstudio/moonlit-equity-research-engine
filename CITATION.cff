@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Cite Moonlit for the software and the relevant studies and dataset for historical results."
+type: software
+title: "Moonlit Equity Research Engine"
+authors:
+  - name: Sailing Studio
+version: "5.5.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/sailingstudio/moonlit-equity-research-engine"
+url: "https://github.com/sailingstudio/moonlit-equity-research-engine/releases/tag/v5.5.0"
+license: Apache-2.0
+keywords:
+  - equity research
+  - volatility forecasting
+  - financial risk
+references:
+  - type: unpublished
+    title: "Dissecting an Equity Volatility Forecasting Model: Predictive Information, Cross-Stock Pooling and Model Parsimony"
+    authors:
+      - family-names: Wong
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0003-4031-7424"
+    year: 2026
+    doi: "10.5281/zenodo.25723946"
+  - type: unpublished
+    title: "Beyond the Open and Close: High–Low Price Ranges and 21-Session Equity Volatility Forecasts"
+    authors:
+      - family-names: Wong
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0003-4031-7424"
+    year: 2026
+  - type: data
+    title: "Heritage 300: Data and Replication Materials for Equity Volatility Forecasting"
+    authors:
+      - family-names: Wong
+        given-names: Alan
+        orcid: "https://orcid.org/0009-0003-4031-7424"
+    year: 2026
+    doi: "10.5281/zenodo.25722438"

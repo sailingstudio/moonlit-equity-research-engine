@@ -84,6 +84,13 @@ Use the last completed exchange date. The checker verifies the receipt, then req
 
 ## Research and compatibility
 
+Cite the release you ran for software results. For the historical forecasts, cite the relevant study and the archived data. Both studies draw on the same research sample and share some analyses and figures.
+
+- **Software** · Sailing Studio (2026). [Moonlit Equity Research Engine v5.5.0](https://github.com/sailingstudio/moonlit-equity-research-engine/releases/tag/v5.5.0). [Citation metadata](../CITATION.cff).
+- **Model study** · Wong, A. (2026). [Dissecting an Equity Volatility Forecasting Model: Predictive Information, Cross-Stock Pooling and Model Parsimony](https://doi.org/10.5281/zenodo.25723946). Zenodo preprint, version 1.0.
+- **Price study** · Wong, A. (2026). *Beyond the Open and Close: High–Low Price Ranges and 21-Session Equity Volatility Forecasts*. Working paper submitted to SSRN.
+- **Dataset** · Wong, A. (2026). [Heritage 300: Data and Replication Materials for Equity Volatility Forecasting](https://doi.org/10.5281/zenodo.25722438). Zenodo, version 1.0. Start with the archive’s `README.txt` and `verify_archives.py` to check the price and research files.
+
 The matched price comparison follows Alan Wong, *Beyond the Open and Close*, §4. The nested benchmark, pooling and forecast comparison follow Wong, *Dissecting an Equity Volatility Forecasting Model*, §§5–8 and Appendix A. The signed error and variance loss can favor different methods. The historical results do not establish that 15 and 24 inputs are equivalent. The recurrence check extends the question of how much additional evidence a repeated observation supplies.
 
 New calculations produce new evidence IDs. Earlier source identities and their original verdicts remain verifiable. A source comparison requires the corresponding checkout. See [calculation code](../src/path_evidence.py), [evaluation code](../scripts/validate_forecasts.py) and [integration tests](../tests/test_research_integration.py).

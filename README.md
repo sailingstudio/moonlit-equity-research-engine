@@ -2,6 +2,8 @@
   <img src="docs/media/intro/moonlit.png" width="100%" alt="Moonlit Equity Research Engine. Bring your own thesis. Inspect the evidence. By Sailing Studio." />
 </p>
 
+[![Preprint DOI 10.5281/zenodo.25723946](https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.25723946-214963)](https://doi.org/10.5281/zenodo.25723946) [![Dataset DOI 10.5281/zenodo.25722438](https://img.shields.io/badge/Dataset-10.5281%2Fzenodo.25722438-214963)](https://doi.org/10.5281/zenodo.25722438) · [Cite Moonlit](CITATION.cff)
+
 **Moonlit Equity Research Engine** is an open-source laboratory for studying one stock at a time. It brings price history, financial statements, valuation and analyst expectations into a single dated report. You can run it locally, trace the calculations and share the evidence behind a conclusion.
 
 [Open the workbench](#run-the-browser-workbench) · [Try the offline example](#check-a-claim-yourself) · [Read the research](docs/RESEARCH-55.md) · [Python SDK](#install-the-python-sdk) · [API and MCP](docs/AGENT-INTEGRATION.md)
@@ -63,6 +65,19 @@ Only the first pair disagrees about whether volatility will exceed its reference
 | Can someone else check my work? | [Evidence & validation](docs/NUMERIC-CLAIMS.md) exports a dated record of the inputs, definitions and observations behind the report. |
 
 The browser, Python SDK, command line and AI tools share the same interpretation for the same evidence. Switch between **Entry**, **Downside** and **Upside** to change the questions you ask while holding the data fixed.
+
+## Research publications
+
+Alan Wong’s two studies share a historical test of 261,544 forecasts on 123 US-listed stocks held out from model fitting (2017–2026). They ask different questions about the same evidence.
+
+| Question | Study | Finding |
+| --- | --- | --- |
+| What does the closing price miss? | *Beyond the Open and Close* · working paper submitted to SSRN | In a 24-predictor model, replacing three open-to-close measures with high–low ranges reduced normalized QLIKE loss by 2.09% for 21-session volatility forecasts. |
+| What can one stock teach us about another? | [*Dissecting an Equity Volatility Forecasting Model*](https://doi.org/10.5281/zenodo.25723946) · Zenodo preprint | In a separate 119-stock test, pooling histories reduced root mean squared error by 17.37% versus fitting each stock separately with the same ridge penalty. |
+
+The comparison with benchmark models was inconclusive on normalized QLIKE. These retrospective tests measure volatility forecast errors, not investment returns.
+
+[Heritage 300 data and replication materials](https://doi.org/10.5281/zenodo.25722438) · [Methods, limitations and citations](docs/RESEARCH-55.md#research-and-compatibility)
 
 ## Install the Python SDK
 
