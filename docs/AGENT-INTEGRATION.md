@@ -2,7 +2,7 @@
 
 **Sailing Studio · Moonlit Equity Research Engine**
 
-### Research verdict in 5.4.1
+## Research verdict
 
 Read `brief.research_verdict` in a verified bundle. The tool response also surfaces `research_verdict` at the top level. Earlier receipts can omit this field. Check the completed session and data mode before quoting anything. The three contexts share identical interpretation. `total_21` compares total risk with past volatility. Full detail may add `tracking_63` versus a named industry fund and `expectations` with the conditional MATP price, fractional gap and next-year EPS revision. Preserve missing fields, disagreement and fallback labels. A current-vintage revision is a reported lookback. Never represent it as a previously archived estimate. See [model setup and limitations](RISK-VERDICT.md).
 
@@ -23,6 +23,17 @@ A claim audit checks what a receipt records; it does not independently establish
 | Hosted AI without local runtime access | future authorized HTTPS / remote MCP | **not available today**; needs data rights, scoped authentication, tenant isolation, quotas, observability and explicit deployment approval |
 
 Do not create a separate MCP calculation stack. MCP is an optional transport, not a proof of utility or a data entitlement. A local host must explicitly install and configure the tool; a cloud AI cannot magically access your computer's localhost. A public registry would be metadata/discovery, not installation, source validation, automatic consent or user access. No registry entry or remote deployment exists.
+
+## Install the local MCP server
+
+For a local agent that supports the Model Context Protocol (MCP), install the optional adapter in an active Python 3.10+ virtual environment.
+
+```sh
+python -m pip install "moonlit-evidence-sdk[mcp] @ https://github.com/sailingstudio/moonlit-equity-research-engine/archive/refs/tags/v5.5.0.zip"
+moonlit-mcp --help
+```
+
+Configure the host to launch the virtual environment’s `moonlit-mcp` executable over stdio. The help command checks the command-line entry point. Use the host’s tool list to confirm that it can connect. Offline verification works without a running workbench.
 
 ## 1. First success, entirely fictional and offline
 

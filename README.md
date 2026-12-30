@@ -4,7 +4,7 @@
 
 **Moonlit Equity Research Engine** is an open-source laboratory for studying one stock at a time. It brings price history, financial statements, valuation and analyst expectations into a single dated report. You can run it locally, trace the calculations and share the evidence behind a conclusion.
 
-[Open the workbench](#run-the-browser-workbench) · [Try the offline example](#check-a-claim-yourself) · [Read the research](docs/RESEARCH-55.md) · [Build with the API](docs/AGENT-INTEGRATION.md)
+[Open the workbench](#run-the-browser-workbench) · [Try the offline example](#check-a-claim-yourself) · [Read the research](docs/RESEARCH-55.md) · [Python SDK](#install-the-python-sdk) · [API and MCP](docs/AGENT-INTEGRATION.md)
 
 ## What changed besides the price?
 
@@ -63,6 +63,17 @@ Only the first pair disagrees about whether volatility will exceed its reference
 | Can someone else check my work? | [Evidence & validation](docs/NUMERIC-CLAIMS.md) exports a dated record of the inputs, definitions and observations behind the report. |
 
 The browser, Python SDK, command line and AI tools share the same interpretation for the same evidence. Switch between **Entry**, **Downside** and **Upside** to change the questions you ask while holding the data fixed.
+
+## Install the Python SDK
+
+To inspect exported reports in Python or from the command line, run these commands in an active Python 3.10+ virtual environment.
+
+```sh
+python -m pip install "moonlit-evidence-sdk @ https://github.com/sailingstudio/moonlit-equity-research-engine/archive/refs/tags/v5.5.0.zip"
+moonlit tools
+```
+
+The second command lists the available tools and their input schemas as JSON. You can verify exported reports offline. For an AI agent, follow the [local MCP setup](docs/AGENT-INTEGRATION.md#install-the-local-mcp-server). To calculate new reports, [run the workbench](#run-the-browser-workbench).
 
 ## Check a claim yourself
 
